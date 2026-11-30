@@ -49,7 +49,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Unit tests per validator rule; property tests P4, P7.
   - _Requirements: 4.1, 4.2, 4.3, 4.5_
 
-- [ ] 8. Rule engine with `leaks-mold` and `heat-hot-water` — 75 min
+- [x] 8. Rule engine with `leaks-mold` and `heat-hot-water` — 75 min
   - `lib/rules/rules.ts`, `engine.ts` (`runRules`, try/catch per record, ordering).
   - Positive and negative matcher examples from fixture rows.
   - Property tests P1, P2, P3, P5, P6.

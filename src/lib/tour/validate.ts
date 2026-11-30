@@ -3,7 +3,7 @@
  * A stop is shown only if every number and date in its text can be traced to its own evidence.
  */
 import { computeFacts, formatMonthYear } from "@/lib/tour/facts";
-import { OPEN_DATA_ORIGIN, type Stop } from "@/lib/tour/types";
+import { OPEN_DATA_ORIGIN, type EvidenceRecord, type Stop } from "@/lib/tour/types";
 
 export type Validation = { ok: true } | { ok: false; reason: string };
 
@@ -48,6 +48,19 @@ export function validateText(text: string, stop: Pick<Stop, "evidence" | "facts"
   return { ok: true };
 }
 
+/** Why a record can't be used as evidence (R4.2), or null if it can. Total: never throws on junk. */
+export function recordProblem(r: unknown): string | null {
+  if (!r || typeof r !== "object") return "evidence record is not an object";
+  const { id, date, sourceUrl } = r as Partial<Record<keyof EvidenceRecord, unknown>>;
+  if (typeof id !== "string" || !id.trim()) return "evidence record without an ID";
+  if (typeof date !== "string" || !ISO_DAY.test(date)) return `record ${id} has no valid date`;
+  if (typeof sourceUrl !== "string" || !sourceUrl.startsWith(`${OPEN_DATA_ORIGIN}/`)) {
+    return `record ${id} has no data.cityofnewyork.us link`;
+  }
+  if (!sourceUrl.includes(encodeURIComponent(id))) return `record ${id} link does not point to that record`;
+  return null;
+}
+
 export function validateStop(stop: Stop): Validation {
   // R4.1
   if (!Array.isArray(stop.evidence) || stop.evidence.length === 0) {
@@ -55,14 +68,8 @@ export function validateStop(stop: Stop): Validation {
   }
   // R4.2
   for (const r of stop.evidence) {
-    if (!r.id || !r.id.trim()) return { ok: false, reason: "evidence record without an ID" };
-    if (!ISO_DAY.test(r.date)) return { ok: false, reason: `record ${r.id} has no valid date` };
-    if (!r.sourceUrl?.startsWith(`${OPEN_DATA_ORIGIN}/`)) {
-      return { ok: false, reason: `record ${r.id} has no data.cityofnewyork.us link` };
-    }
-    if (!r.sourceUrl.includes(encodeURIComponent(r.id))) {
-      return { ok: false, reason: `record ${r.id} link does not point to that record` };
-    }
+    const problem = recordProblem(r);
+    if (problem) return { ok: false, reason: problem };
   }
   // R4.5: facts are recomputed, never trusted
   const f = computeFacts(stop.evidence);
