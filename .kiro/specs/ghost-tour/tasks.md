@@ -30,7 +30,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Unit tests on saved rows, including a row with no ID.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.6, 2.7_
 
-- [ ] 5. 311 fetcher — 45 min
+- [x] 5. 311 fetcher — 45 min
   - `lib/data/nyc311.ts` (`normalize311`, `fetch311`), agency HPD/DOHMH, last 5 years.
   - Unit tests on saved rows.
   - _Requirements: 2.1, 2.2, 2.3, 2.4_
