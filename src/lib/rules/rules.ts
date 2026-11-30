@@ -68,6 +68,57 @@ function matchesHeat(r: EvidenceRecord): boolean {
 /** At this many heat-season records, no-heat looks like a pattern rather than a one-off. */
 const HEAT_PATTERN_MIN = 3;
 
+// ---------- pests ----------
+
+const HPD_PEST = /ROACH|\bMICE\b|\bMOUSE\b|\bRATS?\b|BEDBUG|BED BUG|VERMIN|\bPESTS?\b|RODENT/;
+/** "FILE ANNUAL BEDBUG REPORT" is paperwork, not evidence of bedbugs. */
+const HPD_PEST_EXCLUDE = /BED ?BUG REPORT/;
+
+function matchesPests(r: EvidenceRecord): boolean {
+  if (r.dataset === "wvxf-dwi5") {
+    const s = text(r.summary);
+    return HPD_PEST.test(s) && !HPD_PEST_EXCLUDE.test(s);
+  }
+  if (r.dataset === "erm2-nwe9") {
+    const type = text(r.complaintType);
+    return type === "RODENT" || (type === "UNSANITARY CONDITION" && text(r.descriptor) === "PESTS");
+  }
+  return false;
+}
+
+// ---------- class-c-open ----------
+
+function matchesClassCOpen(r: EvidenceRecord): boolean {
+  return r.dataset === "wvxf-dwi5" && r.hpdClass === "C" && r.open === true;
+}
+
+// ---------- electrical-fire-gas ----------
+
+const HPD_ELEC = /ELECTRIC|OUTLET|WIRING|\bGAS\b|SMOKE DETECTOR|CARBON MONOXIDE|FIRE/;
+/**
+ * Heat-supply orders mention "GAS OR ELECTRICAL HEATING"; lead paint and sign-posting orders
+ * ("POST A NOTICE OF CARBON MONOXIDE ... REQUIREMENTS") are not about the wiring or detectors.
+ */
+const HPD_ELEC_EXCLUDE = /SUPPLY OF HEAT|LEAD-BASED PAINT|\bPOST\b.{0,40}\bNOTICE\b/;
+const ELEC_311 = new Map<string, Set<string> | "any">([
+  ["ELECTRIC", "any"],
+  ["SAFETY", new Set(["SMOKE DETECTOR", "CARBON MONOXIDE DETECTOR", "FIRE ESCAPE", "SPRINKLER"])],
+  ["GENERAL", new Set(["COOKING GAS"])],
+  ["APPLIANCE", new Set(["ELECTRIC/GAS RANGE"])],
+]);
+
+function matchesElectrical(r: EvidenceRecord): boolean {
+  if (r.dataset === "wvxf-dwi5") {
+    const s = text(r.summary);
+    return HPD_ELEC.test(s) && !HPD_ELEC_EXCLUDE.test(s);
+  }
+  if (r.dataset === "erm2-nwe9") {
+    const allowed = ELEC_311.get(text(r.complaintType));
+    return allowed === "any" || (allowed !== undefined && allowed.has(text(r.descriptor)));
+  }
+  return false;
+}
+
 // ---------- rule table (order = tie-break order, R3.7) ----------
 
 export const RULES: Rule[] = [
@@ -92,5 +143,38 @@ export const RULES: Rule[] = [
       "Check that the radiators have working valves, then run the hot tap in the kitchen and bathroom and see how long it takes to get hot.",
     ask: (f) =>
       `There ${f.count === 1 ? "is" : "are"} ${plural(f.count, "heat or hot-water record", "heat or hot-water records")}, ${f.heatSeasonCount} in heating season (Oct–May). Who do I call when the heat goes out, and how fast do they come?`,
+  },
+  {
+    id: "pests",
+    area: "Kitchen sink & cabinets",
+    icon: "bug",
+    matches: matchesPests,
+    severity: (f) => (f.openCount > 0 ? "high" : "medium"),
+    look: () =>
+      "Open the cabinet under the kitchen sink and look along the baseboards for droppings, dead roaches, gnaw marks or traps.",
+    ask: (f) =>
+      `There ${f.count === 1 ? "is" : "are"} ${plural(f.count, "pest record", "pest records")} here, the latest in ${formatMonthYear(f.lastDate)}. When was the last extermination, and how often does it happen?`,
+  },
+  {
+    id: "class-c-open",
+    area: "Ask the broker",
+    icon: "alert",
+    matches: matchesClassCOpen,
+    severity: () => "high",
+    look: () =>
+      "Open the records below and look for this flat's apartment number or floor. Check those spots in person before you leave.",
+    ask: (f) =>
+      `The city lists ${plural(f.openCount, "immediately hazardous violation", "immediately hazardous violations")} here as still open, the latest from ${formatMonthYear(f.lastDate)}. Have they been fixed, and can I see the paperwork?`,
+  },
+  {
+    id: "electrical-fire-gas",
+    area: "Smoke detector & outlets",
+    icon: "bolt",
+    matches: matchesElectrical,
+    severity: (f) => (f.openCount > 0 ? "high" : "medium"),
+    look: () =>
+      "Press the test button on the smoke and carbon monoxide detectors, look for scorch marks or loose outlets, and check that the stove burners light.",
+    ask: (f) =>
+      `The city has ${plural(f.count, "electrical, gas or fire-safety record", "electrical, gas or fire-safety records")} here, the latest in ${formatMonthYear(f.lastDate)}. Do the detectors work, and has the wiring or gas been fixed?`,
   },
 ];

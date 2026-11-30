@@ -60,7 +60,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - `build-tour.ts` (fetch → rules → validate → drop+log), `tour/page.tsx`, `loading.tsx`, `StopCard` with "Stop N of M", `EvidenceList` via `<details>`.
   - _Requirements: 4.4, 5.1, 5.2, 5.3, 5.10_
 
-- [ ] 10. Remaining rules: `pests`, `class-c-open`, `electrical-fire-gas` — 60 min
+- [x] 10. Remaining rules: `pests`, `class-c-open`, `electrical-fire-gas` — 60 min
   - Matchers + templates + matcher examples; property tests still pass.
   - _Requirements: 3.2_
 
