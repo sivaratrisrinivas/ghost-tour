@@ -24,7 +24,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Unit tests on a saved GeoSearch response.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.6_
 
-- [ ] 4. Socrata client + HPD violations fetcher — 60 min
+- [x] 4. Socrata client + HPD violations fetcher — 60 min
   - `lib/data/socrata.ts` (timeout, app token, SoQL escaping, BBL/BIN digit validation, `datasetUpdatedAt`).
   - `lib/data/hpd-violations.ts` (`normalizeHpd`, `fetchHpd`) with source URLs.
   - Unit tests on saved rows, including a row with no ID.
