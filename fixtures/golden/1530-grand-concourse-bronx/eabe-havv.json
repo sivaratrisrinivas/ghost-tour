@@ -1,0 +1,74 @@
+[
+ {
+  "complaint_number": "2276127",
+  "bin": "2007851",
+  "date_entered": "02/15/2019",
+  "complaint_category": "4B",
+  "status": "CLOSED",
+  "disposition_date": "03/13/2019"
+ },
+ {
+  "complaint_number": "2262371",
+  "bin": "2007851",
+  "date_entered": "05/24/2018",
+  "complaint_category": "4B",
+  "status": "CLOSED",
+  "disposition_date": "06/01/2018"
+ },
+ {
+  "complaint_number": "2256632",
+  "bin": "2007851",
+  "date_entered": "01/30/2018",
+  "complaint_category": "4B",
+  "status": "CLOSED",
+  "disposition_date": "02/09/2018"
+ },
+ {
+  "complaint_number": "2251537",
+  "bin": "2007851",
+  "date_entered": "10/19/2017",
+  "complaint_category": "4B",
+  "status": "CLOSED",
+  "disposition_date": "11/01/2017"
+ },
+ {
+  "complaint_number": "2228303",
+  "bin": "2007851",
+  "date_entered": "06/16/2016",
+  "complaint_category": "5G",
+  "status": "CLOSED",
+  "disposition_date": "07/14/2016"
+ },
+ {
+  "complaint_number": "2196681",
+  "bin": "2007851",
+  "date_entered": "04/03/2014",
+  "complaint_category": "31",
+  "status": "CLOSED",
+  "disposition_date": "04/04/2014"
+ },
+ {
+  "complaint_number": "2052708",
+  "bin": "2007851",
+  "date_entered": "07/01/2003",
+  "complaint_category": "74",
+  "status": "CLOSED",
+  "disposition_date": "07/14/2003"
+ },
+ {
+  "complaint_number": "2048914",
+  "bin": "2007851",
+  "date_entered": "10/28/2002",
+  "complaint_category": "95",
+  "status": "CLOSED",
+  "disposition_date": "11/06/2002"
+ },
+ {
+  "complaint_number": "2047735",
+  "bin": "2007851",
+  "date_entered": "08/28/2002",
+  "complaint_category": "05",
+  "status": "CLOSED",
+  "disposition_date": "09/04/2002"
+ }
+]

@@ -1,0 +1,345 @@
+[
+ {
+  "complaint_number": "2454201",
+  "bin": "2049433",
+  "date_entered": "11/13/2026",
+  "complaint_category": "6S",
+  "status": "ACTIVE"
+ },
+ {
+  "complaint_number": "2453099",
+  "bin": "2049433",
+  "date_entered": "10/28/2026",
+  "complaint_category": "5H",
+  "status": "CLOSED",
+  "disposition_date": "10/28/2026"
+ },
+ {
+  "complaint_number": "2452234",
+  "bin": "2049433",
+  "date_entered": "10/14/2026",
+  "complaint_category": "2F",
+  "status": "CLOSED",
+  "disposition_date": "10/14/2026"
+ },
+ {
+  "complaint_number": "2452225",
+  "bin": "2049433",
+  "date_entered": "10/14/2026",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "10/15/2026"
+ },
+ {
+  "complaint_number": "2452213",
+  "bin": "2049433",
+  "date_entered": "10/14/2026",
+  "complaint_category": "5H",
+  "status": "CLOSED",
+  "disposition_date": "10/14/2026"
+ },
+ {
+  "complaint_number": "2452201",
+  "bin": "2049433",
+  "date_entered": "10/14/2026",
+  "complaint_category": "5H",
+  "status": "CLOSED",
+  "disposition_date": "10/14/2026"
+ },
+ {
+  "complaint_number": "2451583",
+  "bin": "2049433",
+  "date_entered": "10/05/2026",
+  "complaint_category": "59",
+  "status": "CLOSED",
+  "disposition_date": "10/13/2026"
+ },
+ {
+  "complaint_number": "2449144",
+  "bin": "2049433",
+  "date_entered": "08/27/2026",
+  "complaint_category": "90",
+  "status": "CLOSED",
+  "disposition_date": "09/09/2026"
+ },
+ {
+  "complaint_number": "2447770",
+  "bin": "2049433",
+  "date_entered": "08/11/2026",
+  "complaint_category": "6S",
+  "status": "CLOSED",
+  "disposition_date": "08/18/2026"
+ },
+ {
+  "complaint_number": "2444110",
+  "bin": "2049433",
+  "date_entered": "06/27/2026",
+  "complaint_category": "7J",
+  "status": "CLOSED",
+  "disposition_date": "06/30/2026"
+ },
+ {
+  "complaint_number": "2415660",
+  "bin": "2049433",
+  "date_entered": "05/12/2025",
+  "complaint_category": "6S",
+  "status": "CLOSED",
+  "disposition_date": "11/14/2025"
+ },
+ {
+  "complaint_number": "2411628",
+  "bin": "2049433",
+  "date_entered": "03/06/2025",
+  "complaint_category": "6S",
+  "status": "CLOSED",
+  "disposition_date": "05/09/2025"
+ },
+ {
+  "complaint_number": "2396985",
+  "bin": "2049433",
+  "date_entered": "07/24/2024",
+  "complaint_category": "30",
+  "status": "CLOSED",
+  "disposition_date": "07/24/2024"
+ },
+ {
+  "complaint_number": "2389886",
+  "bin": "2049433",
+  "date_entered": "04/15/2024",
+  "complaint_category": "58",
+  "status": "CLOSED",
+  "disposition_date": "04/17/2024"
+ },
+ {
+  "complaint_number": "2379160",
+  "bin": "2049433",
+  "date_entered": "10/26/2023",
+  "complaint_category": "23",
+  "status": "CLOSED",
+  "disposition_date": "10/30/2023"
+ },
+ {
+  "complaint_number": "2379149",
+  "bin": "2049433",
+  "date_entered": "10/25/2023",
+  "complaint_category": "6S",
+  "status": "CLOSED",
+  "disposition_date": "01/18/2024"
+ },
+ {
+  "complaint_number": "2379078",
+  "bin": "2049433",
+  "date_entered": "10/24/2023",
+  "complaint_category": "23",
+  "status": "CLOSED",
+  "disposition_date": "10/30/2023"
+ },
+ {
+  "complaint_number": "2372593",
+  "bin": "2049433",
+  "date_entered": "07/21/2023",
+  "complaint_category": "6S",
+  "status": "CLOSED",
+  "disposition_date": "09/18/2023"
+ },
+ {
+  "complaint_number": "2357131",
+  "bin": "2049433",
+  "date_entered": "12/11/2022",
+  "complaint_category": "6S",
+  "status": "CLOSED",
+  "disposition_date": "02/06/2023"
+ },
+ {
+  "complaint_number": "2347314",
+  "bin": "2049433",
+  "date_entered": "06/10/2022",
+  "complaint_category": "23",
+  "status": "CLOSED",
+  "disposition_date": "08/16/2022"
+ },
+ {
+  "complaint_number": "2335236",
+  "bin": "2049433",
+  "date_entered": "04/30/2022",
+  "complaint_category": "65",
+  "status": "CLOSED",
+  "disposition_date": "05/03/2022"
+ },
+ {
+  "complaint_number": "2335235",
+  "bin": "2049433",
+  "date_entered": "04/30/2022",
+  "complaint_category": "65",
+  "status": "CLOSED",
+  "disposition_date": "05/03/2022"
+ },
+ {
+  "complaint_number": "2328698",
+  "bin": "2049433",
+  "date_entered": "12/06/2021",
+  "complaint_category": "6S",
+  "status": "CLOSED",
+  "disposition_date": "01/18/2022"
+ },
+ {
+  "complaint_number": "2305548",
+  "bin": "2049433",
+  "date_entered": "08/22/2020",
+  "complaint_category": "30",
+  "status": "CLOSED",
+  "disposition_date": "08/24/2020"
+ },
+ {
+  "complaint_number": "2216669",
+  "bin": "2049433",
+  "date_entered": "09/15/2015",
+  "complaint_category": "94",
+  "status": "CLOSED",
+  "disposition_date": "09/16/2015"
+ },
+ {
+  "complaint_number": "2210278",
+  "bin": "2049433",
+  "date_entered": "04/14/2015",
+  "complaint_category": "58",
+  "status": "CLOSED",
+  "disposition_date": "04/29/2015"
+ },
+ {
+  "complaint_number": "2180547",
+  "bin": "2049433",
+  "date_entered": "12/29/2012",
+  "complaint_category": "58",
+  "status": "CLOSED",
+  "disposition_date": "01/07/2013"
+ },
+ {
+  "complaint_number": "2180438",
+  "bin": "2049433",
+  "date_entered": "12/27/2012",
+  "complaint_category": "58",
+  "status": "CLOSED",
+  "disposition_date": "09/05/2014"
+ },
+ {
+  "complaint_number": "2180331",
+  "bin": "2049433",
+  "date_entered": "12/19/2012",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "01/23/2013"
+ },
+ {
+  "complaint_number": "2171092",
+  "bin": "2049433",
+  "date_entered": "03/31/2012",
+  "complaint_category": "58",
+  "status": "CLOSED",
+  "disposition_date": "01/10/2013"
+ },
+ {
+  "complaint_number": "2032318",
+  "bin": "2049433",
+  "date_entered": "12/01/1999",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "12/20/1999"
+ },
+ {
+  "complaint_number": "2031964",
+  "bin": "2049433",
+  "date_entered": "11/03/1999",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "11/12/1999"
+ },
+ {
+  "complaint_number": "2021873",
+  "bin": "2049433",
+  "date_entered": "05/05/1997",
+  "complaint_category": "99",
+  "status": "CLOSED",
+  "disposition_date": "05/05/1997"
+ },
+ {
+  "complaint_number": "2021817",
+  "bin": "2049433",
+  "date_entered": "04/29/1997",
+  "complaint_category": "10",
+  "status": "CLOSED",
+  "disposition_date": "04/30/1997"
+ },
+ {
+  "complaint_number": "2018175",
+  "bin": "2049433",
+  "date_entered": "03/06/1996",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "04/08/1997"
+ },
+ {
+  "complaint_number": "2018012",
+  "bin": "2049433",
+  "date_entered": "02/13/1996",
+  "complaint_category": "97",
+  "status": "CLOSED",
+  "disposition_date": "02/14/1996"
+ },
+ {
+  "complaint_number": "2017608",
+  "bin": "2049433",
+  "date_entered": "12/08/1995",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "04/08/1997"
+ },
+ {
+  "complaint_number": "2016055",
+  "bin": "2049433",
+  "date_entered": "05/03/1995",
+  "complaint_category": "43",
+  "status": "CLOSED",
+  "disposition_date": "05/17/1995"
+ },
+ {
+  "complaint_number": "2007004",
+  "bin": "2049433",
+  "date_entered": "09/11/1991",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "04/08/1997"
+ },
+ {
+  "complaint_number": "2004407",
+  "bin": "2049433",
+  "date_entered": "10/15/1990",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "04/08/1997"
+ },
+ {
+  "complaint_number": "2004106",
+  "bin": "2049433",
+  "date_entered": "09/10/1990",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "04/08/1997"
+ },
+ {
+  "complaint_number": "2004007",
+  "bin": "2049433",
+  "date_entered": "08/29/1990",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "04/08/1997"
+ },
+ {
+  "complaint_number": "2003971",
+  "bin": "2049433",
+  "date_entered": "08/27/1990",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "09/10/1990"
+ }
+]

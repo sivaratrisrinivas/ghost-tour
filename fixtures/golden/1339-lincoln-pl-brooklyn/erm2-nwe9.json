@@ -1,0 +1,1972 @@
+[
+ {
+  "unique_key": "71283557",
+  "created_date": "2026-11-27T22:29:48.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Open",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "71129348",
+  "created_date": "2026-11-14T22:31:05.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "71129066",
+  "created_date": "2026-11-14T19:01:26.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "MOLD",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "71026329",
+  "created_date": "2026-11-06T09:59:14.000",
+  "agency": "HPD",
+  "complaint_type": "DOOR/WINDOW",
+  "descriptor": "DOOR",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "70853960",
+  "created_date": "2026-10-22T10:38:27.000",
+  "agency": "HPD",
+  "complaint_type": "PLUMBING",
+  "descriptor": "BASIN/SINK",
+  "status": "Open",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "70574315",
+  "created_date": "2026-09-28T11:42:48.000",
+  "agency": "HPD",
+  "complaint_type": "APPLIANCE",
+  "descriptor": "REFRIGERATOR",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "69921123",
+  "created_date": "2026-08-01T11:02:06.000",
+  "agency": "DOHMH",
+  "complaint_type": "Rodent",
+  "descriptor": "Mouse Sighting",
+  "status": "Closed",
+  "incident_address": "1373 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "69827113",
+  "created_date": "2026-07-24T23:04:11.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "PESTS",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "69616124",
+  "created_date": "2026-07-05T09:13:27.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "69553569",
+  "created_date": "2026-07-01T11:48:12.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "MOLD",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "69558271",
+  "created_date": "2026-07-01T10:26:08.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "69556699",
+  "created_date": "2026-07-01T07:47:14.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "69558427",
+  "created_date": "2026-07-01T07:13:55.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "69544185",
+  "created_date": "2026-06-30T22:59:43.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Open",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "69474455",
+  "created_date": "2026-06-24T20:14:31.000",
+  "agency": "HPD",
+  "complaint_type": "DOOR/WINDOW",
+  "descriptor": "DOOR",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68932968",
+  "created_date": "2026-05-08T23:44:00.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "PESTS",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68764201",
+  "created_date": "2026-04-23T11:06:16.000",
+  "agency": "HPD",
+  "complaint_type": "SAFETY",
+  "descriptor": "SMOKE DETECTOR",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68679347",
+  "created_date": "2026-04-15T20:51:57.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "PESTS",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68655821",
+  "created_date": "2026-04-13T18:21:06.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "MOLD",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68655658",
+  "created_date": "2026-04-13T09:44:46.000",
+  "agency": "HPD",
+  "complaint_type": "DOOR/WINDOW",
+  "descriptor": "DOOR",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68636619",
+  "created_date": "2026-04-11T06:19:27.000",
+  "agency": "HPD",
+  "complaint_type": "DOOR/WINDOW",
+  "descriptor": "DOOR",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68617295",
+  "created_date": "2026-04-09T09:18:32.000",
+  "agency": "HPD",
+  "complaint_type": "DOOR/WINDOW",
+  "descriptor": "DOOR",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68568453",
+  "created_date": "2026-04-05T07:39:30.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "PESTS",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68380553",
+  "created_date": "2026-03-19T20:04:10.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68390026",
+  "created_date": "2026-03-19T06:07:19.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68374482",
+  "created_date": "2026-03-18T19:41:57.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68377358",
+  "created_date": "2026-03-18T11:05:10.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68357477",
+  "created_date": "2026-03-17T05:14:21.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68348201",
+  "created_date": "2026-03-16T20:50:54.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68237084",
+  "created_date": "2026-03-07T10:06:42.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68229430",
+  "created_date": "2026-03-06T17:47:48.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "68212747",
+  "created_date": "2026-03-05T21:23:45.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67849152",
+  "created_date": "2026-02-04T18:26:43.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "PESTS",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67843933",
+  "created_date": "2026-02-03T21:17:52.000",
+  "agency": "HPD",
+  "complaint_type": "DOOR/WINDOW",
+  "descriptor": "DOOR",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67842714",
+  "created_date": "2026-02-03T21:17:52.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "GARBAGE/RECYCLING STORAGE",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67832650",
+  "created_date": "2026-02-03T21:17:52.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "GARBAGE/RECYCLING STORAGE",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67735217",
+  "created_date": "2026-01-29T09:15:20.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67632052",
+  "created_date": "2026-01-26T09:29:41.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67386805",
+  "created_date": "2026-01-04T08:42:23.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67223791",
+  "created_date": "2025-12-17T23:14:53.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67210251",
+  "created_date": "2025-12-16T16:17:44.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67213892",
+  "created_date": "2025-12-16T12:36:42.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67201295",
+  "created_date": "2025-12-16T08:59:36.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67203031",
+  "created_date": "2025-12-16T08:58:33.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67203032",
+  "created_date": "2025-12-16T08:53:12.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67206747",
+  "created_date": "2025-12-16T08:51:54.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67212025",
+  "created_date": "2025-12-16T08:45:25.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67212156",
+  "created_date": "2025-12-16T08:41:05.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67214037",
+  "created_date": "2025-12-16T08:38:47.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67184336",
+  "created_date": "2025-12-15T23:40:02.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67184347",
+  "created_date": "2025-12-15T22:49:57.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67184509",
+  "created_date": "2025-12-15T22:43:29.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67184506",
+  "created_date": "2025-12-15T22:01:11.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67192856",
+  "created_date": "2025-12-15T21:16:57.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67186514",
+  "created_date": "2025-12-15T15:21:50.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67190905",
+  "created_date": "2025-12-15T10:01:14.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67188763",
+  "created_date": "2025-12-15T05:02:34.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67180268",
+  "created_date": "2025-12-14T06:45:37.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67182997",
+  "created_date": "2025-12-14T05:53:39.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67168026",
+  "created_date": "2025-12-13T02:07:12.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67145260",
+  "created_date": "2025-12-11T19:51:43.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67140759",
+  "created_date": "2025-12-11T11:43:20.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67137687",
+  "created_date": "2025-12-11T04:23:46.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67136150",
+  "created_date": "2025-12-10T14:57:45.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67136149",
+  "created_date": "2025-12-10T14:42:10.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67136144",
+  "created_date": "2025-12-10T14:36:29.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67136153",
+  "created_date": "2025-12-10T12:01:23.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67126398",
+  "created_date": "2025-12-10T11:12:59.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67119502",
+  "created_date": "2025-12-09T18:57:54.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67119507",
+  "created_date": "2025-12-09T18:22:44.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67115811",
+  "created_date": "2025-12-09T15:46:30.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67115820",
+  "created_date": "2025-12-09T15:13:28.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67119524",
+  "created_date": "2025-12-09T14:08:52.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67121310",
+  "created_date": "2025-12-09T13:58:20.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67110273",
+  "created_date": "2025-12-09T13:53:30.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67121151",
+  "created_date": "2025-12-09T12:58:31.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67117648",
+  "created_date": "2025-12-09T12:28:06.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67117645",
+  "created_date": "2025-12-09T09:36:01.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67119481",
+  "created_date": "2025-12-09T08:11:04.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67117385",
+  "created_date": "2025-12-09T07:37:32.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67113984",
+  "created_date": "2025-12-09T07:37:32.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67110018",
+  "created_date": "2025-12-09T07:37:32.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67117602",
+  "created_date": "2025-12-09T07:35:14.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67112074",
+  "created_date": "2025-12-09T06:52:03.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67112073",
+  "created_date": "2025-12-09T01:42:54.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67098293",
+  "created_date": "2025-12-08T19:57:09.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67105115",
+  "created_date": "2025-12-08T17:53:45.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67101737",
+  "created_date": "2025-12-08T17:16:25.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67101739",
+  "created_date": "2025-12-08T17:11:38.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67105123",
+  "created_date": "2025-12-08T14:52:06.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67108366",
+  "created_date": "2025-12-08T14:25:01.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67096679",
+  "created_date": "2025-12-08T13:08:47.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67103495",
+  "created_date": "2025-12-08T10:58:09.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67106531",
+  "created_date": "2025-12-08T10:54:29.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67101732",
+  "created_date": "2025-12-08T10:54:20.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67100055",
+  "created_date": "2025-12-08T10:50:42.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67108372",
+  "created_date": "2025-12-08T10:47:05.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67100041",
+  "created_date": "2025-12-08T10:41:06.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67096673",
+  "created_date": "2025-12-08T10:37:47.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67106751",
+  "created_date": "2025-12-08T10:34:23.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67108275",
+  "created_date": "2025-12-08T10:29:35.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67108373",
+  "created_date": "2025-12-08T09:26:59.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67103492",
+  "created_date": "2025-12-08T09:16:20.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67108354",
+  "created_date": "2025-12-08T08:29:38.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67096683",
+  "created_date": "2025-12-08T07:47:36.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67108377",
+  "created_date": "2025-12-08T07:34:36.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67098074",
+  "created_date": "2025-12-08T07:24:20.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67098333",
+  "created_date": "2025-12-08T06:49:07.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67101769",
+  "created_date": "2025-12-08T06:14:00.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67096687",
+  "created_date": "2025-12-08T02:02:51.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67088952",
+  "created_date": "2025-12-07T12:20:24.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67088951",
+  "created_date": "2025-12-07T09:54:06.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67090188",
+  "created_date": "2025-12-07T09:42:55.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67086301",
+  "created_date": "2025-12-07T09:36:40.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67092655",
+  "created_date": "2025-12-07T08:09:01.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67090187",
+  "created_date": "2025-12-07T08:02:01.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67092667",
+  "created_date": "2025-12-07T05:10:45.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67094011",
+  "created_date": "2025-12-07T02:25:38.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67080690",
+  "created_date": "2025-12-06T16:30:34.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67081980",
+  "created_date": "2025-12-06T16:30:00.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67074901",
+  "created_date": "2025-12-06T15:55:39.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67077872",
+  "created_date": "2025-12-06T13:37:40.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67083560",
+  "created_date": "2025-12-06T10:26:55.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67082115",
+  "created_date": "2025-12-06T09:30:17.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67074914",
+  "created_date": "2025-12-06T09:26:55.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67076400",
+  "created_date": "2025-12-06T09:19:39.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67077878",
+  "created_date": "2025-12-06T09:04:03.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67083401",
+  "created_date": "2025-12-06T08:44:57.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67077861",
+  "created_date": "2025-12-06T08:25:51.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67082142",
+  "created_date": "2025-12-06T07:59:27.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67077887",
+  "created_date": "2025-12-06T07:45:22.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67071136",
+  "created_date": "2025-12-05T22:48:15.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67067700",
+  "created_date": "2025-12-05T22:44:50.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67064158",
+  "created_date": "2025-12-05T22:40:50.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67065976",
+  "created_date": "2025-12-05T22:12:06.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67062445",
+  "created_date": "2025-12-05T21:35:16.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67073182",
+  "created_date": "2025-12-05T21:13:28.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67060622",
+  "created_date": "2025-12-05T20:50:47.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67064168",
+  "created_date": "2025-12-05T20:43:14.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67071401",
+  "created_date": "2025-12-05T09:10:53.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67060650",
+  "created_date": "2025-12-05T09:05:20.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67067580",
+  "created_date": "2025-12-05T09:01:50.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67066022",
+  "created_date": "2025-12-05T09:00:16.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67069183",
+  "created_date": "2025-12-05T07:01:15.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67052102",
+  "created_date": "2025-12-04T20:40:58.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67055586",
+  "created_date": "2025-12-04T08:45:49.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67053585",
+  "created_date": "2025-12-04T05:27:10.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "67022147",
+  "created_date": "2025-12-02T21:15:05.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "66957599",
+  "created_date": "2025-11-26T16:47:24.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "MOLD",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "66553271",
+  "created_date": "2025-10-20T14:22:20.000",
+  "agency": "HPD",
+  "complaint_type": "PAINT/PLASTER",
+  "descriptor": "WALL",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "66492621",
+  "created_date": "2025-10-15T18:39:24.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "66483456",
+  "created_date": "2025-10-14T07:42:36.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "65683902",
+  "created_date": "2025-07-27T22:28:10.000",
+  "agency": "DOHMH",
+  "complaint_type": "Rodent",
+  "descriptor": "Rat Sighting",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "65105424",
+  "created_date": "2025-05-30T17:05:44.000",
+  "agency": "HPD",
+  "complaint_type": "ELECTRIC",
+  "descriptor": "NO LIGHTING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "64826021",
+  "created_date": "2025-05-02T23:28:59.000",
+  "agency": "DOHMH",
+  "complaint_type": "Rodent",
+  "descriptor": "Rat Sighting",
+  "status": "Closed",
+  "incident_address": "1373 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "64607024",
+  "created_date": "2025-04-09T05:22:25.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "64581655",
+  "created_date": "2025-04-07T10:56:45.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "64135716",
+  "created_date": "2025-02-20T18:21:30.000",
+  "agency": "HPD",
+  "complaint_type": "DOOR/WINDOW",
+  "descriptor": "DOOR",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "64031520",
+  "created_date": "2025-02-09T18:25:42.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "64008243",
+  "created_date": "2025-02-06T13:21:36.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "63990853",
+  "created_date": "2025-02-05T00:43:53.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "63877516",
+  "created_date": "2025-01-24T02:58:19.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "63602804",
+  "created_date": "2025-01-02T18:47:06.000",
+  "agency": "HPD",
+  "complaint_type": "DOOR/WINDOW",
+  "descriptor": "DOOR",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "63504058",
+  "created_date": "2024-12-23T07:46:38.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "63303114",
+  "created_date": "2024-12-05T16:14:35.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "63234489",
+  "created_date": "2024-11-28T02:26:24.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "PESTS",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "63077365",
+  "created_date": "2024-11-14T15:14:49.000",
+  "agency": "HPD",
+  "complaint_type": "APPLIANCE",
+  "descriptor": "ELECTRIC/GAS RANGE",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "63050909",
+  "created_date": "2024-11-11T20:39:33.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "PESTS",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "63029344",
+  "created_date": "2024-11-09T17:04:03.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "63030531",
+  "created_date": "2024-11-09T14:44:15.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "62703755",
+  "created_date": "2024-10-09T19:01:47.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "62576430",
+  "created_date": "2024-09-26T20:11:49.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "62132639",
+  "created_date": "2024-08-15T12:49:55.000",
+  "agency": "HPD",
+  "complaint_type": "GENERAL",
+  "descriptor": "COOKING GAS",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "61556082",
+  "created_date": "2024-06-21T10:27:18.000",
+  "agency": "DOHMH",
+  "complaint_type": "Day Care",
+  "descriptor": "Day Care Facility",
+  "status": "Closed",
+  "incident_address": "1345 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "61139902",
+  "created_date": "2024-05-13T10:32:54.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "61121156",
+  "created_date": "2024-05-10T22:04:50.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "61057660",
+  "created_date": "2024-05-04T12:53:50.000",
+  "agency": "HPD",
+  "complaint_type": "WATER LEAK",
+  "descriptor": "DAMP SPOT",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "60948750",
+  "created_date": "2024-04-22T10:45:48.000",
+  "agency": "DOHMH",
+  "complaint_type": "Rodent",
+  "descriptor": "Rat Sighting",
+  "status": "Closed",
+  "incident_address": "1373 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "60090457",
+  "created_date": "2024-01-20T07:30:39.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "60016226",
+  "created_date": "2024-01-13T05:09:27.000",
+  "agency": "HPD",
+  "complaint_type": "WATER LEAK",
+  "descriptor": "SLOW LEAK",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "60015136",
+  "created_date": "2024-01-13T05:09:27.000",
+  "agency": "HPD",
+  "complaint_type": "PAINT/PLASTER",
+  "descriptor": "WINDOW/FRAME",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "59555352",
+  "created_date": "2023-11-26T15:11:20.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "57499130",
+  "created_date": "2023-05-03T10:42:54.000",
+  "agency": "DOHMH",
+  "complaint_type": "Day Care",
+  "descriptor": "Day Care Facility",
+  "status": "Closed",
+  "incident_address": "1345 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "57369965",
+  "created_date": "2023-04-20T04:10:13.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "57362117",
+  "created_date": "2023-04-19T06:18:33.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "57359495",
+  "created_date": "2023-04-19T04:31:07.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "56579883",
+  "created_date": "2023-01-20T08:48:44.000",
+  "agency": "HPD",
+  "complaint_type": "ELEVATOR",
+  "descriptor": "MAINTENANCE",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "56381148",
+  "created_date": "2022-12-28T10:57:56.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "56362868",
+  "created_date": "2022-12-26T15:28:06.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "56367591",
+  "created_date": "2022-12-26T10:06:44.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "56365194",
+  "created_date": "2022-12-26T02:49:32.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "56355430",
+  "created_date": "2022-12-25T21:23:11.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "56034522",
+  "created_date": "2022-11-20T20:44:24.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "55592602",
+  "created_date": "2022-10-03T00:03:58.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "54024611",
+  "created_date": "2022-04-27T20:30:23.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "APARTMENT ONLY",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "53994327",
+  "created_date": "2022-04-24T10:48:04.000",
+  "agency": "HPD",
+  "complaint_type": "APPLIANCE",
+  "descriptor": "ELECTRIC/GAS RANGE",
+  "status": "Closed",
+  "incident_address": "1339 LINCOLN PLACE",
+  "bbl": "3013840052"
+ },
+ {
+  "unique_key": "53494955",
+  "created_date": "2022-03-01T17:01:38.000",
+  "agency": "DOHMH",
+  "complaint_type": "Day Care",
+  "descriptor": "Day Care Facility",
+  "status": "Closed",
+  "incident_address": "1345 LINCOLN PLACE",
+  "bbl": "3013840052"
+ }
+]

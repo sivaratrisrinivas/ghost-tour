@@ -1,0 +1,535 @@
+{
+ "geocoding": {
+  "version": "0.2",
+  "attribution": "http://geosearch.planninglabs.nyc/attribution",
+  "query": {
+   "text": "2182 Barnes Avenue, Bronx",
+   "size": 10,
+   "private": false,
+   "lang": {
+    "name": "English",
+    "iso6391": "en",
+    "iso6393": "eng",
+    "via": "default",
+    "defaulted": true
+   },
+   "querySize": 20,
+   "parser": "pelias",
+   "parsed_text": {
+    "subject": "2182 Barnes Avenue",
+    "housenumber": "2182",
+    "street": "Barnes Avenue",
+    "locality": "Bronx",
+    "admin": "Bronx"
+   }
+  },
+  "warnings": [
+   "invalid language provided via header"
+  ],
+  "engine": {
+   "name": "Pelias",
+   "author": "Mapzen",
+   "version": "1.0"
+  },
+  "timestamp": 1796079232754
+ },
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.863561,
+     40.856141
+    ]
+   },
+   "properties": {
+    "id": "571563",
+    "gid": "nycpad:venue:571563",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "571563",
+    "country_code": "US",
+    "name": "2182 BARNES AVENUE",
+    "housenumber": "2182",
+    "street": "BARNES AVENUE",
+    "postalcode": "10462",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Pelham Parkway",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85807771",
+    "label": "2182 BARNES AVENUE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2043220025",
+      "bin": "2049433",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.862459,
+     40.84502
+    ]
+   },
+   "properties": {
+    "id": "548192",
+    "gid": "nycpad:venue:548192",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "548192",
+    "country_code": "US",
+    "name": "1719 BARNES AVENUE",
+    "housenumber": "1719",
+    "street": "BARNES AVENUE",
+    "postalcode": "10462",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Van Nest",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85853499",
+    "label": "1719 BARNES AVENUE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2040360017",
+      "bin": "2043149",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.86219,
+     40.84408
+    ]
+   },
+   "properties": {
+    "id": "548393",
+    "gid": "nycpad:venue:548393",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "548393",
+    "country_code": "US",
+    "name": "1661 BARNES AVENUE",
+    "housenumber": "1661",
+    "street": "BARNES AVENUE",
+    "postalcode": "10462",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Van Nest",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85853499",
+    "label": "1661 BARNES AVENUE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2040400010",
+      "bin": "2000000",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.862116,
+     40.843968
+    ]
+   },
+   "properties": {
+    "id": "548397",
+    "gid": "nycpad:venue:548397",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "548397",
+    "country_code": "US",
+    "name": "1653 BARNES AVENUE",
+    "housenumber": "1653",
+    "street": "BARNES AVENUE",
+    "postalcode": "10462",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Van Nest",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85853499",
+    "label": "1653 BARNES AVENUE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2040400012",
+      "bin": "2043225",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.861631,
+     40.844044
+    ]
+   },
+   "properties": {
+    "id": "548546",
+    "gid": "nycpad:venue:548546",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "548546",
+    "country_code": "US",
+    "name": "1650 BARNES AVENUE",
+    "housenumber": "1650",
+    "street": "BARNES AVENUE",
+    "postalcode": "10462",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Van Nest",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85853499",
+    "label": "1650 BARNES AVENUE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2040430013",
+      "bin": "2043270",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.862189,
+     40.845517
+    ]
+   },
+   "properties": {
+    "id": "548618",
+    "gid": "nycpad:venue:548618",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "548618",
+    "country_code": "US",
+    "name": "1732 BARNES AVENUE",
+    "housenumber": "1732",
+    "street": "BARNES AVENUE",
+    "postalcode": "10462",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Van Nest",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85853499",
+    "label": "1732 BARNES AVENUE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2040440040",
+      "bin": "2043297",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.863477,
+     40.847795
+    ]
+   },
+   "properties": {
+    "id": "549595",
+    "gid": "nycpad:venue:549595",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "549595",
+    "country_code": "US",
+    "name": "1865 BARNES AVENUE",
+    "housenumber": "1865",
+    "street": "BARNES AVENUE",
+    "postalcode": "10462",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Van Nest",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85853499",
+    "label": "1865 BARNES AVENUE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2040530043",
+      "bin": "2043638",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.863466,
+     40.847728
+    ]
+   },
+   "properties": {
+    "id": "549597",
+    "gid": "nycpad:venue:549597",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "549597",
+    "country_code": "US",
+    "name": "1863 BARNES AVENUE",
+    "housenumber": "1863",
+    "street": "BARNES AVENUE",
+    "postalcode": "10462",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Van Nest",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85853499",
+    "label": "1863 BARNES AVENUE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2040530044",
+      "bin": "2043639",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.86346,
+     40.847648
+    ]
+   },
+   "properties": {
+    "id": "549599",
+    "gid": "nycpad:venue:549599",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "549599",
+    "country_code": "US",
+    "name": "1861 BARNES AVENUE",
+    "housenumber": "1861",
+    "street": "BARNES AVENUE",
+    "postalcode": "10462",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Van Nest",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85853499",
+    "label": "1861 BARNES AVENUE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2040530045",
+      "bin": "2043640",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.863037,
+     40.874329
+    ]
+   },
+   "properties": {
+    "id": "593039",
+    "gid": "nycpad:venue:593039",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "593039",
+    "country_code": "US",
+    "name": "3363 BARNES AVENUE",
+    "housenumber": "3363",
+    "street": "BARNES AVENUE",
+    "postalcode": "10467",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Williamsbridge",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85869805",
+    "label": "3363 BARNES AVENUE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2046320024",
+      "bin": "2057037",
+      "version": "26d"
+     }
+    }
+   }
+  }
+ ],
+ "bbox": [
+  -73.863561,
+  40.843968,
+  -73.861631,
+  40.874329
+ ]
+}

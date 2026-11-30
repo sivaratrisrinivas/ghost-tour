@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "106-diamond-st-brooklyn",
+    "label": "106 DIAMOND STREET, Brooklyn",
+    "bbl": "3026520051",
+    "bin": "3066352",
+    "savedAt": "2026-11-30T22:53:54.802Z",
+    "note": "moderate: dozens of records, a few open Class C"
+  },
+  {
+    "slug": "1339-lincoln-pl-brooklyn",
+    "label": "1339 LINCOLN PLACE, Brooklyn",
+    "bbl": "3013840052",
+    "bin": "3413922",
+    "savedAt": "2026-11-30T22:53:54.802Z",
+    "note": "heat-heavy: most 311 records are HEAT/HOT WATER, no open Class C"
+  },
+  {
+    "slug": "1530-grand-concourse-bronx",
+    "label": "1530 GRAND CONCOURSE, Bronx",
+    "bbl": "2028210011",
+    "bin": "2007851",
+    "savedAt": "2026-11-30T22:53:54.802Z",
+    "note": "empty: no HPD violations or HPD/DOHMH 311 requests in the window"
+  },
+  {
+    "slug": "2182-barnes-ave-bronx",
+    "label": "2182 BARNES AVENUE, Bronx",
+    "bbl": "2043220025",
+    "bin": "2049433",
+    "savedAt": "2026-11-30T22:53:54.802Z",
+    "note": "heavy: hundreds of records, many open Class C (demo candidate)"
+  }
+]

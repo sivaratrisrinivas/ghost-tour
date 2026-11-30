@@ -35,7 +35,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Unit tests on saved rows.
   - _Requirements: 2.1, 2.2, 2.3, 2.4_
 
-- [ ] 6. Golden set fixtures + source switch — 60 min
+- [x] 6. Golden set fixtures + source switch — 60 min
   - Pick 3–5 addresses (many records / moderate / open Class C / empty).
   - `scripts/record-fixtures.ts`, `fixtures/golden/<slug>/`, `index.json`.
   - `lib/data/source.ts`: `DATA_SOURCE=live|fixtures`, `Promise.allSettled`, fixture fallback.

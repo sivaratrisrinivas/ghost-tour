@@ -1,0 +1,535 @@
+{
+ "geocoding": {
+  "version": "0.2",
+  "attribution": "http://geosearch.planninglabs.nyc/attribution",
+  "query": {
+   "text": "106 Diamond Street, Brooklyn",
+   "size": 10,
+   "private": false,
+   "lang": {
+    "name": "English",
+    "iso6391": "en",
+    "iso6393": "eng",
+    "via": "default",
+    "defaulted": true
+   },
+   "querySize": 20,
+   "parser": "pelias",
+   "parsed_text": {
+    "subject": "106 Diamond Street",
+    "housenumber": "106",
+    "street": "Diamond Street",
+    "locality": "Brooklyn",
+    "admin": "Brooklyn"
+   }
+  },
+  "warnings": [
+   "invalid language provided via header"
+  ],
+  "engine": {
+   "name": "Pelias",
+   "author": "Mapzen",
+   "version": "1.0"
+  },
+  "timestamp": 1796079238546
+ },
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.947053,
+     40.726337
+    ]
+   },
+   "properties": {
+    "id": "1043293",
+    "gid": "nycpad:venue:1043293",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "1043293",
+    "country_code": "US",
+    "name": "106 DIAMOND STREET",
+    "housenumber": "106",
+    "street": "DIAMOND STREET",
+    "postalcode": "11222",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Kings County",
+    "county_gid": "whosonfirst:county:102082361",
+    "county_a": "BK",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Brooklyn",
+    "borough_gid": "whosonfirst:borough:421205765",
+    "neighbourhood": "Greenpoint",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85823059",
+    "label": "106 DIAMOND STREET, Brooklyn, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "3026520051",
+      "bin": "3066352",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.94919,
+     40.7292
+    ]
+   },
+   "properties": {
+    "id": "1039877",
+    "gid": "nycpad:venue:1039877",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "1039877",
+    "country_code": "US",
+    "name": "205 DIAMOND STREET",
+    "housenumber": "205",
+    "street": "DIAMOND STREET",
+    "postalcode": "11222",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Kings County",
+    "county_gid": "whosonfirst:county:102082361",
+    "county_a": "BK",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Brooklyn",
+    "borough_gid": "whosonfirst:borough:421205765",
+    "neighbourhood": "Greenpoint",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85823059",
+    "label": "205 DIAMOND STREET, Brooklyn, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "3026010018",
+      "bin": "3000000",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.948639,
+     40.729259
+    ]
+   },
+   "properties": {
+    "id": "1039921",
+    "gid": "nycpad:venue:1039921",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "1039921",
+    "country_code": "US",
+    "name": "198 DIAMOND STREET",
+    "housenumber": "198",
+    "street": "DIAMOND STREET",
+    "postalcode": "11222",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Kings County",
+    "county_gid": "whosonfirst:county:102082361",
+    "county_a": "BK",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Brooklyn",
+    "borough_gid": "whosonfirst:borough:421205765",
+    "neighbourhood": "Greenpoint",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85823059",
+    "label": "198 DIAMOND STREET, Brooklyn, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "3026020008",
+      "bin": "3330087",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.948567,
+     40.729133
+    ]
+   },
+   "properties": {
+    "id": "1039922",
+    "gid": "nycpad:venue:1039922",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "1039922",
+    "country_code": "US",
+    "name": "190 DIAMOND STREET",
+    "housenumber": "190",
+    "street": "DIAMOND STREET",
+    "postalcode": "11222",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Kings County",
+    "county_gid": "whosonfirst:county:102082361",
+    "county_a": "BK",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Brooklyn",
+    "borough_gid": "whosonfirst:borough:421205765",
+    "neighbourhood": "Greenpoint",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85823059",
+    "label": "190 DIAMOND STREET, Brooklyn, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "3026020008",
+      "bin": "3337698",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.94645,
+     40.72541
+    ]
+   },
+   "properties": {
+    "id": "1043270",
+    "gid": "nycpad:venue:1043270",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "1043270",
+    "country_code": "US",
+    "name": "74 DIAMOND STREET",
+    "housenumber": "74",
+    "street": "DIAMOND STREET",
+    "postalcode": "11222",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Kings County",
+    "county_gid": "whosonfirst:county:102082361",
+    "county_a": "BK",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Brooklyn",
+    "borough_gid": "whosonfirst:borough:421205765",
+    "neighbourhood": "Greenpoint",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85823059",
+    "label": "74 DIAMOND STREET, Brooklyn, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "3026520034",
+      "bin": "3000000",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.94668,
+     40.725652
+    ]
+   },
+   "properties": {
+    "id": "1043276",
+    "gid": "nycpad:venue:1043276",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "1043276",
+    "country_code": "US",
+    "name": "84 DIAMOND STREET",
+    "housenumber": "84",
+    "street": "DIAMOND STREET",
+    "postalcode": "11222",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Kings County",
+    "county_gid": "whosonfirst:county:102082361",
+    "county_a": "BK",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Brooklyn",
+    "borough_gid": "whosonfirst:borough:421205765",
+    "neighbourhood": "Greenpoint",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85823059",
+    "label": "84 DIAMOND STREET, Brooklyn, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "3026520039",
+      "bin": "3066339",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.946725,
+     40.725735
+    ]
+   },
+   "properties": {
+    "id": "1043280",
+    "gid": "nycpad:venue:1043280",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "1043280",
+    "country_code": "US",
+    "name": "86A DIAMOND STREET",
+    "housenumber": "86A",
+    "street": "DIAMOND STREET",
+    "postalcode": "11222",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Kings County",
+    "county_gid": "whosonfirst:county:102082361",
+    "county_a": "BK",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Brooklyn",
+    "borough_gid": "whosonfirst:borough:421205765",
+    "neighbourhood": "Greenpoint",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85823059",
+    "label": "86A DIAMOND STREET, Brooklyn, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "3026520041",
+      "bin": "3066341",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.947053,
+     40.726337
+    ]
+   },
+   "properties": {
+    "id": "1043292",
+    "gid": "nycpad:venue:1043292",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "1043292",
+    "country_code": "US",
+    "name": "104 DIAMOND STREET",
+    "housenumber": "104",
+    "street": "DIAMOND STREET",
+    "postalcode": "11222",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Kings County",
+    "county_gid": "whosonfirst:county:102082361",
+    "county_a": "BK",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Brooklyn",
+    "borough_gid": "whosonfirst:borough:421205765",
+    "neighbourhood": "Greenpoint",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85823059",
+    "label": "104 DIAMOND STREET, Brooklyn, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "3026520051",
+      "bin": "3066352",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.945424,
+     40.723404
+    ]
+   },
+   "properties": {
+    "id": "1045465",
+    "gid": "nycpad:venue:1045465",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "1045465",
+    "country_code": "US",
+    "name": "14 DIAMOND STREET",
+    "housenumber": "14",
+    "street": "DIAMOND STREET",
+    "postalcode": "11222",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Kings County",
+    "county_gid": "whosonfirst:county:102082361",
+    "county_a": "BK",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Brooklyn",
+    "borough_gid": "whosonfirst:borough:421205765",
+    "neighbourhood": "Greenpoint",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85823059",
+    "label": "14 DIAMOND STREET, Brooklyn, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "3026850037",
+      "bin": "3067010",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.945704,
+     40.723911
+    ]
+   },
+   "properties": {
+    "id": "1045480",
+    "gid": "nycpad:venue:1045480",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "1045480",
+    "country_code": "US",
+    "name": "30 DIAMOND STREET",
+    "housenumber": "30",
+    "street": "DIAMOND STREET",
+    "postalcode": "11222",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Kings County",
+    "county_gid": "whosonfirst:county:102082361",
+    "county_a": "BK",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Brooklyn",
+    "borough_gid": "whosonfirst:borough:421205765",
+    "neighbourhood": "Greenpoint",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85823059",
+    "label": "30 DIAMOND STREET, Brooklyn, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "3026850052",
+      "bin": "3067019",
+      "version": "26d"
+     }
+    }
+   }
+  }
+ ],
+ "bbox": [
+  -73.94919,
+  40.723404,
+  -73.945424,
+  40.729259
+ ]
+}

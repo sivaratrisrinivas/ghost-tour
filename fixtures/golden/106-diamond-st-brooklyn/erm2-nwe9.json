@@ -1,0 +1,212 @@
+[
+ {
+  "unique_key": "67176056",
+  "created_date": "2025-12-14T21:06:11.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "66635849",
+  "created_date": "2025-10-27T12:25:22.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64855716",
+  "created_date": "2025-05-05T20:32:33.000",
+  "agency": "DOHMH",
+  "complaint_type": "Indoor Air Quality",
+  "descriptor": "Dust from Construction",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64814983",
+  "created_date": "2025-05-01T18:28:54.000",
+  "agency": "HPD",
+  "complaint_type": "FLOORING/STAIRS",
+  "descriptor": "FLOOR",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64821363",
+  "created_date": "2025-05-01T18:25:53.000",
+  "agency": "HPD",
+  "complaint_type": "FLOORING/STAIRS",
+  "descriptor": "FLOOR",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64818995",
+  "created_date": "2025-05-01T18:25:53.000",
+  "agency": "HPD",
+  "complaint_type": "PAINT/PLASTER",
+  "descriptor": "CEILING",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64817688",
+  "created_date": "2025-05-01T18:25:53.000",
+  "agency": "HPD",
+  "complaint_type": "PAINT/PLASTER",
+  "descriptor": "WALL",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64817628",
+  "created_date": "2025-05-01T18:25:53.000",
+  "agency": "HPD",
+  "complaint_type": "ELECTRIC",
+  "descriptor": "WIRING",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64816248",
+  "created_date": "2025-05-01T18:25:53.000",
+  "agency": "HPD",
+  "complaint_type": "DOOR/WINDOW",
+  "descriptor": "WINDOW PANE",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64816221",
+  "created_date": "2025-05-01T18:25:53.000",
+  "agency": "HPD",
+  "complaint_type": "DOOR/WINDOW",
+  "descriptor": "DOOR FRAME",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64398002",
+  "created_date": "2025-03-18T12:20:44.000",
+  "agency": "HPD",
+  "complaint_type": "ELECTRIC",
+  "descriptor": "NO LIGHTING",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64397806",
+  "created_date": "2025-03-18T12:20:44.000",
+  "agency": "HPD",
+  "complaint_type": "DOOR/WINDOW",
+  "descriptor": "DOOR",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64396537",
+  "created_date": "2025-03-18T12:20:44.000",
+  "agency": "HPD",
+  "complaint_type": "ELECTRIC",
+  "descriptor": "OUTLET/SWITCH",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64395413",
+  "created_date": "2025-03-18T12:20:44.000",
+  "agency": "HPD",
+  "complaint_type": "UNSANITARY CONDITION",
+  "descriptor": "MOLD",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64394023",
+  "created_date": "2025-03-18T12:20:44.000",
+  "agency": "HPD",
+  "complaint_type": "FLOORING/STAIRS",
+  "descriptor": "FLOOR",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64390118",
+  "created_date": "2025-03-18T12:20:44.000",
+  "agency": "HPD",
+  "complaint_type": "PAINT/PLASTER",
+  "descriptor": "CEILING",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "64388834",
+  "created_date": "2025-03-18T12:20:44.000",
+  "agency": "HPD",
+  "complaint_type": "PAINT/PLASTER",
+  "descriptor": "WALL",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "63836016",
+  "created_date": "2025-01-21T08:16:48.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "63397945",
+  "created_date": "2024-12-14T08:52:52.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "62804548",
+  "created_date": "2024-10-18T08:58:21.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ },
+ {
+  "unique_key": "53967131",
+  "created_date": "2022-04-20T13:32:34.000",
+  "agency": "HPD",
+  "complaint_type": "HEAT/HOT WATER",
+  "descriptor": "ENTIRE BUILDING",
+  "status": "Closed",
+  "incident_address": "106 DIAMOND STREET",
+  "bbl": "3026520051"
+ }
+]

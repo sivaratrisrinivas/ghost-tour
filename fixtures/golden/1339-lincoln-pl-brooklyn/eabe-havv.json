@@ -1,0 +1,265 @@
+[
+ {
+  "complaint_number": "3A90862",
+  "bin": "3413922",
+  "date_entered": "11/24/2026",
+  "complaint_category": "6M",
+  "status": "ACTIVE"
+ },
+ {
+  "complaint_number": "3947943",
+  "bin": "3413922",
+  "date_entered": "02/19/2024",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "03/19/2024"
+ },
+ {
+  "complaint_number": "3943981",
+  "bin": "3413922",
+  "date_entered": "01/17/2024",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "03/18/2024"
+ },
+ {
+  "complaint_number": "3909564",
+  "bin": "3413922",
+  "date_entered": "06/14/2023",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "07/28/2023"
+ },
+ {
+  "complaint_number": "3908964",
+  "bin": "3413922",
+  "date_entered": "06/10/2023",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "07/18/2023"
+ },
+ {
+  "complaint_number": "3908563",
+  "bin": "3413922",
+  "date_entered": "06/07/2023",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "07/18/2023"
+ },
+ {
+  "complaint_number": "3907055",
+  "bin": "3413922",
+  "date_entered": "05/26/2023",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "07/18/2023"
+ },
+ {
+  "complaint_number": "3896758",
+  "bin": "3413922",
+  "date_entered": "03/12/2023",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "04/25/2023"
+ },
+ {
+  "complaint_number": "3896577",
+  "bin": "3413922",
+  "date_entered": "03/10/2023",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "04/13/2023"
+ },
+ {
+  "complaint_number": "3895617",
+  "bin": "3413922",
+  "date_entered": "03/02/2023",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "04/13/2023"
+ },
+ {
+  "complaint_number": "3719315",
+  "bin": "3413922",
+  "date_entered": "08/30/2019",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "10/24/2019"
+ },
+ {
+  "complaint_number": "3672494",
+  "bin": "3413922",
+  "date_entered": "10/22/2018",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "12/03/2018"
+ },
+ {
+  "complaint_number": "3633099",
+  "bin": "3413922",
+  "date_entered": "12/29/2017",
+  "complaint_category": "6M",
+  "status": "CLOSED",
+  "disposition_date": "01/29/2018"
+ },
+ {
+  "complaint_number": "3556291",
+  "bin": "3413922",
+  "date_entered": "04/28/2016",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "05/11/2016"
+ },
+ {
+  "complaint_number": "3554187",
+  "bin": "3413922",
+  "date_entered": "04/11/2016",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "05/11/2016"
+ },
+ {
+  "complaint_number": "3545459",
+  "bin": "3413922",
+  "date_entered": "01/29/2016",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/18/2016"
+ },
+ {
+  "complaint_number": "3545458",
+  "bin": "3413922",
+  "date_entered": "01/29/2016",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/18/2016"
+ },
+ {
+  "complaint_number": "3545442",
+  "bin": "3413922",
+  "date_entered": "01/28/2016",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/18/2016"
+ },
+ {
+  "complaint_number": "3544877",
+  "bin": "3413922",
+  "date_entered": "01/22/2016",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/18/2016"
+ },
+ {
+  "complaint_number": "3541220",
+  "bin": "3413922",
+  "date_entered": "12/20/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "01/12/2016"
+ },
+ {
+  "complaint_number": "3524683",
+  "bin": "3413922",
+  "date_entered": "07/30/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/08/2016"
+ },
+ {
+  "complaint_number": "3524606",
+  "bin": "3413922",
+  "date_entered": "07/29/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/08/2016"
+ },
+ {
+  "complaint_number": "3524578",
+  "bin": "3413922",
+  "date_entered": "07/29/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/08/2016"
+ },
+ {
+  "complaint_number": "3524577",
+  "bin": "3413922",
+  "date_entered": "07/29/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/08/2016"
+ },
+ {
+  "complaint_number": "3524544",
+  "bin": "3413922",
+  "date_entered": "07/29/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/08/2016"
+ },
+ {
+  "complaint_number": "3523596",
+  "bin": "3413922",
+  "date_entered": "07/22/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/08/2016"
+ },
+ {
+  "complaint_number": "3523569",
+  "bin": "3413922",
+  "date_entered": "07/21/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/08/2016"
+ },
+ {
+  "complaint_number": "3523496",
+  "bin": "3413922",
+  "date_entered": "07/21/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/08/2016"
+ },
+ {
+  "complaint_number": "3523458",
+  "bin": "3413922",
+  "date_entered": "07/21/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/08/2016"
+ },
+ {
+  "complaint_number": "3523419",
+  "bin": "3413922",
+  "date_entered": "07/20/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/08/2016"
+ },
+ {
+  "complaint_number": "3504323",
+  "bin": "3413922",
+  "date_entered": "01/21/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/12/2015"
+ },
+ {
+  "complaint_number": "3504103",
+  "bin": "3413922",
+  "date_entered": "01/19/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/12/2015"
+ },
+ {
+  "complaint_number": "3504042",
+  "bin": "3413922",
+  "date_entered": "01/18/2015",
+  "complaint_category": "63",
+  "status": "CLOSED",
+  "disposition_date": "02/12/2015"
+ }
+]

@@ -1,0 +1,535 @@
+{
+ "geocoding": {
+  "version": "0.2",
+  "attribution": "http://geosearch.planninglabs.nyc/attribution",
+  "query": {
+   "text": "1530 Grand Concourse, Bronx",
+   "size": 10,
+   "private": false,
+   "lang": {
+    "name": "English",
+    "iso6391": "en",
+    "iso6393": "eng",
+    "via": "default",
+    "defaulted": true
+   },
+   "querySize": 20,
+   "parser": "pelias",
+   "parsed_text": {
+    "subject": "1530 Grand Concourse",
+    "housenumber": "1530",
+    "street": "Grand Concourse",
+    "locality": "Bronx",
+    "admin": "Bronx"
+   }
+  },
+  "warnings": [
+   "invalid language provided via header"
+  ],
+  "engine": {
+   "name": "Pelias",
+   "author": "Mapzen",
+   "version": "1.0"
+  },
+  "timestamp": 1796079246367
+ },
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.91166,
+     40.841696
+    ]
+   },
+   "properties": {
+    "id": "428681",
+    "gid": "nycpad:venue:428681",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "428681",
+    "country_code": "US",
+    "name": "1530 GRAND CONCOURSE",
+    "housenumber": "1530",
+    "street": "GRAND CONCOURSE",
+    "postalcode": "10457",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Claremont",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85892767",
+    "label": "1530 GRAND CONCOURSE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2028210011",
+      "bin": "2007851",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.91166,
+     40.841696
+    ]
+   },
+   "properties": {
+    "id": "428683",
+    "gid": "nycpad:venue:428683",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "428683",
+    "country_code": "US",
+    "name": "1530 THE GRAND CONCOURSE",
+    "housenumber": "1530",
+    "street": "THE GRAND CONCOURSE",
+    "postalcode": "10457",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Claremont",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85892767",
+    "label": "1530 THE GRAND CONCOURSE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2028210011",
+      "bin": "2007851",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.91166,
+     40.841696
+    ]
+   },
+   "properties": {
+    "id": "428680",
+    "gid": "nycpad:venue:428680",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "428680",
+    "country_code": "US",
+    "name": "1530 GR CONCOURSE",
+    "housenumber": "1530",
+    "street": "GR CONCOURSE",
+    "postalcode": "10457",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Claremont",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85892767",
+    "label": "1530 GR CONCOURSE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2028210011",
+      "bin": "2007851",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.91166,
+     40.841696
+    ]
+   },
+   "properties": {
+    "id": "428679",
+    "gid": "nycpad:venue:428679",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "428679",
+    "country_code": "US",
+    "name": "1530 GD CONCOURSE",
+    "housenumber": "1530",
+    "street": "GD CONCOURSE",
+    "postalcode": "10457",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Claremont",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85892767",
+    "label": "1530 GD CONCOURSE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2028210011",
+      "bin": "2007851",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.929341,
+     40.813342
+    ]
+   },
+   "properties": {
+    "id": "369100",
+    "gid": "nycpad:venue:369100",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "369100",
+    "country_code": "US",
+    "name": "206 GRAND CONCOURSE",
+    "housenumber": "206",
+    "street": "GRAND CONCOURSE",
+    "postalcode": "10451",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Mott Haven",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85835417",
+    "label": "206 GRAND CONCOURSE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2023410006",
+      "bin": "2000998",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.929341,
+     40.813342
+    ]
+   },
+   "properties": {
+    "id": "369110",
+    "gid": "nycpad:venue:369110",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "369110",
+    "country_code": "US",
+    "name": "210 GRAND CONCOURSE",
+    "housenumber": "210",
+    "street": "GRAND CONCOURSE",
+    "postalcode": "10451",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Mott Haven",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85835417",
+    "label": "210 GRAND CONCOURSE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2023410006",
+      "bin": "2000998",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.929341,
+     40.813342
+    ]
+   },
+   "properties": {
+    "id": "369135",
+    "gid": "nycpad:venue:369135",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "369135",
+    "country_code": "US",
+    "name": "220 GRAND CONCOURSE",
+    "housenumber": "220",
+    "street": "GRAND CONCOURSE",
+    "postalcode": "10451",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Mott Haven",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85835417",
+    "label": "220 GRAND CONCOURSE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2023410006",
+      "bin": "2000998",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.929341,
+     40.813342
+    ]
+   },
+   "properties": {
+    "id": "369150",
+    "gid": "nycpad:venue:369150",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "369150",
+    "country_code": "US",
+    "name": "226 GRAND CONCOURSE",
+    "housenumber": "226",
+    "street": "GRAND CONCOURSE",
+    "postalcode": "10451",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Mott Haven",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85835417",
+    "label": "226 GRAND CONCOURSE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2023410006",
+      "bin": "2000998",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.929341,
+     40.813342
+    ]
+   },
+   "properties": {
+    "id": "369155",
+    "gid": "nycpad:venue:369155",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "369155",
+    "country_code": "US",
+    "name": "228 GRAND CONCOURSE",
+    "housenumber": "228",
+    "street": "GRAND CONCOURSE",
+    "postalcode": "10451",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Mott Haven",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85835417",
+    "label": "228 GRAND CONCOURSE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2023410006",
+      "bin": "2000998",
+      "version": "26d"
+     }
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.929341,
+     40.813342
+    ]
+   },
+   "properties": {
+    "id": "369175",
+    "gid": "nycpad:venue:369175",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "369175",
+    "country_code": "US",
+    "name": "236 GRAND CONCOURSE",
+    "housenumber": "236",
+    "street": "GRAND CONCOURSE",
+    "postalcode": "10451",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "Bronx County",
+    "county_gid": "whosonfirst:county:102083063",
+    "county_a": "BX",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Bronx",
+    "borough_gid": "whosonfirst:borough:421205773",
+    "neighbourhood": "Mott Haven",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85835417",
+    "label": "236 GRAND CONCOURSE, Bronx, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "2023410006",
+      "bin": "2000998",
+      "version": "26d"
+     }
+    }
+   }
+  }
+ ],
+ "bbox": [
+  -73.929341,
+  40.813342,
+  -73.91166,
+  40.841696
+ ]
+}
