@@ -1,0 +1,82 @@
+/**
+ * "No claim without a record" (product.md, design.md §5, R4.1–4.5).
+ * A stop is shown only if every number and date in its text can be traced to its own evidence.
+ */
+import { computeFacts, formatMonthYear } from "@/lib/tour/facts";
+import { OPEN_DATA_ORIGIN, type Stop } from "@/lib/tour/types";
+
+export type Validation = { ok: true } | { ok: false; reason: string };
+
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const MONTH_YEAR = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{4})\b/g;
+/** Number words would slip past the digit check, so they are banned outright. */
+const NUMBER_WORDS =
+  /\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundreds?|thousands?|millions?|dozens?|several|once|twice|thrice|first|second|third)\b/i;
+
+export function stopText(stop: Pick<Stop, "factsLine" | "look" | "ask">): string {
+  return `${stop.factsLine}\n${stop.look}\n${stop.ask}`;
+}
+
+/** Numbers a stop's text may contain: its facts, its evidence years, its record IDs. */
+export function allowedNumbers(stop: Pick<Stop, "evidence" | "facts">): Set<string> {
+  const f = stop.facts;
+  const s = new Set<string>([String(f.count), String(f.openCount), String(f.heatSeasonCount)]);
+  for (const r of stop.evidence) {
+    s.add(r.date.slice(0, 4));
+    s.add(r.id);
+  }
+  return s;
+}
+
+export function allowedMonthYears(stop: Pick<Stop, "evidence">): Set<string> {
+  return new Set(stop.evidence.map((r) => formatMonthYear(r.date)));
+}
+
+/** Text-only checks, shared with the AI gate. */
+export function validateText(text: string, stop: Pick<Stop, "evidence" | "facts">): Validation {
+  const nums = allowedNumbers(stop);
+  for (const m of text.matchAll(/\d+/g)) {
+    if (!nums.has(m[0])) return { ok: false, reason: `number "${m[0]}" is not in the evidence` };
+  }
+  const months = allowedMonthYears(stop);
+  for (const m of text.matchAll(MONTH_YEAR)) {
+    const my = `${m[1]} ${m[2]}`;
+    if (!months.has(my)) return { ok: false, reason: `date "${my}" is not an evidence date` };
+  }
+  const w = NUMBER_WORDS.exec(text);
+  if (w) return { ok: false, reason: `number word "${w[0]}" is not allowed; use counts from evidence` };
+  return { ok: true };
+}
+
+export function validateStop(stop: Stop): Validation {
+  // R4.1
+  if (!Array.isArray(stop.evidence) || stop.evidence.length === 0) {
+    return { ok: false, reason: "stop has no evidence records" };
+  }
+  // R4.2
+  for (const r of stop.evidence) {
+    if (!r.id || !r.id.trim()) return { ok: false, reason: "evidence record without an ID" };
+    if (!ISO_DAY.test(r.date)) return { ok: false, reason: `record ${r.id} has no valid date` };
+    if (!r.sourceUrl?.startsWith(`${OPEN_DATA_ORIGIN}/`)) {
+      return { ok: false, reason: `record ${r.id} has no data.cityofnewyork.us link` };
+    }
+    if (!r.sourceUrl.includes(encodeURIComponent(r.id))) {
+      return { ok: false, reason: `record ${r.id} link does not point to that record` };
+    }
+  }
+  // R4.5: facts are recomputed, never trusted
+  const f = computeFacts(stop.evidence);
+  const g = stop.facts;
+  if (
+    !g ||
+    f.count !== g.count ||
+    f.openCount !== g.openCount ||
+    f.firstDate !== g.firstDate ||
+    f.lastDate !== g.lastDate ||
+    f.heatSeasonCount !== g.heatSeasonCount
+  ) {
+    return { ok: false, reason: "facts do not match evidence" };
+  }
+  // R4.3
+  return validateText(stopText(stop), stop);
+}

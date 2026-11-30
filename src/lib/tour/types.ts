@@ -49,3 +49,36 @@ export interface DatasetFetch {
   /** True when the API returned the per-request limit, so older rows may be missing. */
   truncated: boolean;
 }
+
+// ---------- stops and tours (design.md §3) ----------
+
+export const RULE_IDS = ["leaks-mold", "heat-hot-water", "pests", "class-c-open", "electrical-fire-gas"] as const;
+export type RuleId = (typeof RULE_IDS)[number];
+
+export type Severity = "high" | "medium" | "low";
+
+export interface StopFacts {
+  count: number;
+  openCount: number;
+  /** ISO yyyy-mm-dd of the oldest evidence record. */
+  firstDate: string;
+  /** ISO yyyy-mm-dd of the newest evidence record. */
+  lastDate: string;
+  /** Records dated October through May (NYC heat season). */
+  heatSeasonCount: number;
+}
+
+export interface Stop {
+  ruleId: RuleId;
+  area: string;
+  icon: string;
+  severity: Severity;
+  /** e.g. "14 records, Mar 2022 – Jan 2026 (3 still open)" */
+  factsLine: string;
+  look: string;
+  ask: string;
+  facts: StopFacts;
+  /** Newest first. Never empty on a validated stop. */
+  evidence: EvidenceRecord[];
+  textSource: "template" | "ai";
+}

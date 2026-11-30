@@ -44,7 +44,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
 
 ## Day 2 (Dec 2) — rule engine, evidence, first real tour (≈4.5 h)
 
-- [ ] 7. Evidence model, facts and the "no claim without a record" validator — 60 min
+- [x] 7. Evidence model, facts and the "no claim without a record" validator — 60 min
   - `lib/tour/types.ts`, `facts.ts` (`computeFacts`, `formatMonthYear`), `validate.ts`.
   - Unit tests per validator rule; property tests P4, P7.
   - _Requirements: 4.1, 4.2, 4.3, 4.5_
