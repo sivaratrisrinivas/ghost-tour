@@ -1,0 +1,117 @@
+# Tasks: Ghost Tour
+
+Budget: about 18 build hours over 4 sessions. Each task has a timebox; past it, cut scope or change approach (playbook: execution checklist).
+After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
+⚠ = ask the user before doing it (install, deploy, stack change).
+
+## Day 1 (Dec 1) — skeleton, deploy, data in (≈4.5 h)
+
+- [x] 1. Scaffold the app ⚠ (installs Next.js, Tailwind, Vitest, fast-check, tsx) — 45 min
+  - create-next-app (TypeScript, App Router, Tailwind, `src/`), add Vitest + fast-check + tsx.
+  - npm scripts: `test`, `test:rules`, `golden`, `check:submission`.
+  - MIT `LICENSE`, README stub, `KIRO_USAGE.md`, `.env.example`.
+  - `scripts/check-submission.sh` passes; `.gitignore` has no `.kiro` entry.
+  - One smoke test passes.
+  - _Requirements: 8.1, 8.2, 8.3_
+
+- [ ] 2. Deploy hello-world to Vercel ⚠ — 15 min
+  - Moved up from Day 3 per playbook ("deploy in hour one, keep main demoable").
+  - _Requirements: 8.6_
+
+- [ ] 3. Address search slice: GeoSearch → candidates → confirm — 60 min
+  - `lib/data/geosearch.ts` (`resolveAddress`, de-dupe by BIN, drop missing BBL/BIN).
+  - `/api/resolve` route; `page.tsx` search box + candidate list; selecting goes to `/tour?bbl&bin&label` (placeholder page).
+  - Unit tests on a saved GeoSearch response.
+  - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.6_
+
+- [ ] 4. Socrata client + HPD violations fetcher — 60 min
+  - `lib/data/socrata.ts` (timeout, app token, SoQL escaping, BBL/BIN digit validation, `datasetUpdatedAt`).
+  - `lib/data/hpd-violations.ts` (`normalizeHpd`, `fetchHpd`) with source URLs.
+  - Unit tests on saved rows, including a row with no ID.
+  - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.6, 2.7_
+
+- [ ] 5. 311 fetcher — 45 min
+  - `lib/data/nyc311.ts` (`normalize311`, `fetch311`), agency HPD/DOHMH, last 5 years.
+  - Unit tests on saved rows.
+  - _Requirements: 2.1, 2.2, 2.3, 2.4_
+
+- [ ] 6. Golden set fixtures + source switch — 60 min
+  - Pick 3–5 addresses (many records / moderate / open Class C / empty).
+  - `scripts/record-fixtures.ts`, `fixtures/golden/<slug>/`, `index.json`.
+  - `lib/data/source.ts`: `DATA_SOURCE=live|fixtures`, `Promise.allSettled`, fixture fallback.
+  - Tests: fixtures mode makes no network calls.
+  - _Requirements: 2.5, 2.8, 2.9_
+
+## Day 2 (Dec 2) — rule engine, evidence, first real tour (≈4.5 h)
+
+- [ ] 7. Evidence model, facts and the "no claim without a record" validator — 60 min
+  - `lib/tour/types.ts`, `facts.ts` (`computeFacts`, `formatMonthYear`), `validate.ts`.
+  - Unit tests per validator rule; property tests P4, P7.
+  - _Requirements: 4.1, 4.2, 4.3, 4.5_
+
+- [ ] 8. Rule engine with `leaks-mold` and `heat-hot-water` — 75 min
+  - `lib/rules/rules.ts`, `engine.ts` (`runRules`, try/catch per record, ordering).
+  - Positive and negative matcher examples from fixture rows.
+  - Property tests P1, P2, P3, P5, P6.
+  - _Requirements: 3.1, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9_
+
+- [ ] 9. Tour screen end to end on one golden address (unstyled) — 60 min
+  - Playbook: get one ugly end-to-end flow before adding more rules.
+  - `build-tour.ts` (fetch → rules → validate → drop+log), `tour/page.tsx`, `loading.tsx`, `StopCard` with "Stop N of M", `EvidenceList` via `<details>`.
+  - _Requirements: 4.4, 5.1, 5.2, 5.3, 5.10_
+
+- [ ] 10. Remaining rules: `pests`, `class-c-open`, `electrical-fire-gas` — 60 min
+  - Matchers + templates + matcher examples; property tests still pass.
+  - _Requirements: 3.2_
+
+- [ ] 11. Golden-set check wired to the hook — 30 min
+  - `scripts/golden-check.ts`, `fixtures/golden/expected.json`, `--update` flag.
+  - Prove the hook: break a matcher on purpose, show the hook report the lost evidence, revert (screenshot for the video).
+  - _Requirements: 8.4, 8.5_
+
+## Day 3 (Dec 3) — finish MVP, style, deploy (≈4.5 h). Feature freeze at end of day.
+
+- [ ] 12. DOB complaints — timebox 90 min, cut if over
+  - Extract category codes from the official PDF into `dob-categories.ts` (only codes present in the PDF).
+  - `lib/data/dob-complaints.ts` (BIN query, `MM/DD/YYYY` parsing, 5-year filter in code).
+  - Map verified codes into `leaks-mold`, `heat-hot-water`, `electrical-fire-gas`; update fixtures and `expected.json`.
+  - _Requirements: 2.1, 2.2, 2.3, 3.2_
+
+- [ ] 13. Summary header, freshness, notes, disclaimer — 30 min
+  - Counts by dataset and rule, per-dataset "records as of", fixture banner, truncation and failed-dataset notices, old-violations note, disclaimer.
+  - _Requirements: 2.5, 2.6, 5.4, 5.5, 5.6, 5.7_
+
+- [ ] 14. Empty and error states — 45 min
+  - "No ghosts on record. Still check these basics." + general checklist labeled as general.
+  - Error table from design §9; bad BBL/BIN guard.
+  - _Requirements: 1.3, 1.5, 4.6, 5.8_
+
+- [ ] 15. Costume styling, mobile-first — 75 min
+  - Dark theme, lantern accent, ghost icons, reduced motion, 360 px check, AA contrast.
+  - Take screenshots for Devpost as you go.
+  - _Requirements: 5.9, 7.1, 7.2_
+
+- [ ] 16. Production deploy + phone test on 3 golden addresses ⚠ — 30 min
+  - _Requirements: 8.6_
+
+## Day 4 (Dec 4) — demo, docs, submit (≈4 h). No new features.
+
+- [ ] 17. Pick the demo building and polish the screens it shows — 45 min
+
+- [ ] 18. README (setup, architecture diagram, screenshots, license) + Devpost draft — 60 min
+
+- [ ] 19. KIRO_USAGE.md write-up / blog draft (specs, steering, hooks, MCP, vibe vs spec) — 30 min
+
+- [ ] 20. Record the video (target 2:00–2:30, under 3:00) and upload to YouTube — 60 min
+  - Problem ≤ 15 s; product on screen by ~0:20; Kiro segment ~45 s; licensed or no music.
+  - Keep a full-flow screen recording as a backup.
+
+- [ ] 21. Submit on Devpost by Dec 4, 10:30 PM IST (30-min buffer before the 11 PM target) — 15 min
+  - Run `npm run check:submission` first.
+
+## Optional (only if every task above is done)
+
+- [ ]* 22. AI polish with validation ⚠ (provider and SDK choice) — timebox 90 min
+  - `lib/ai/rephrase.ts`, `AI_POLISH` flag, 5 s timeout, validator + "no new tokens" gate, template fallback.
+  - Property test: any AI output that adds a number is rejected.
+  - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_

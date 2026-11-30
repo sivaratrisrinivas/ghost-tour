@@ -1,0 +1,22 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "submission-guard",
+      "description": "Before the agent runs a shell command, block `git commit` if LICENSE is missing or .kiro is git-ignored. Other commands pass through.",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "action": { "type": "command", "command": "bash scripts/check-submission.sh --hook" },
+      "timeout": 30,
+      "enabled": true
+    },
+    {
+      "name": "submission-check-manual",
+      "description": "Manual check: LICENSE exists and .kiro (specs, steering, hooks) is tracked and not git-ignored.",
+      "trigger": "Manual",
+      "action": { "type": "command", "command": "bash scripts/check-submission.sh" },
+      "timeout": 30,
+      "enabled": true
+    }
+  ]
+}

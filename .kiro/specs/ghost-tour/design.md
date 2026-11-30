@@ -1,0 +1,240 @@
+# Design: Ghost Tour
+
+## 1. Architecture
+
+One Next.js (App Router) app on Vercel. External calls happen only on the server.
+
+```
+Phone browser
+   │  1. type address
+   ▼
+src/app/page.tsx ──fetch──▶ /api/resolve?q=…  ──▶ lib/data/geosearch.ts ──▶ geosearch.planninglabs.nyc
+   │  2. pick candidate (bbl, bin, label)
+   ▼
+src/app/tour/page.tsx  (server component, loading.tsx for the loading state)
+   │  3. buildTourForBuilding({ bbl, bin, label })
+   ▼
+lib/data/source.ts ── live | fixtures ──┬─▶ hpd-violations.ts ─┐
+                                        ├─▶ nyc311.ts ─────────┼─▶ lib/data/socrata.ts ──▶ data.cityofnewyork.us
+                                        └─▶ dob-complaints.ts ─┘
+   │  4. EvidenceRecord[] + DatasetStatus[] (freshness, errors, truncated)
+   ▼
+lib/rules/engine.ts  (pure)  ── rules.ts ──▶ CandidateStop[]
+   │  5.
+   ▼
+lib/tour/facts.ts → templates render text from facts only
+lib/tour/validate.ts  "no claim without a record"  ──✗──▶ drop stop + server log
+   │  6. Tour
+   ▼
+(optional) lib/ai/rephrase.ts ──▶ validate again ──✗──▶ keep template text
+   │
+   ▼
+Components: SummaryHeader, StopCard (+ EvidenceList toggle), EmptyState, Disclaimer
+```
+
+Why a server component for the tour instead of a client fetch to `/api/tour`: one less route, no client-side data plumbing, and the tour URL (`/tour?bbl=…&bin=…&label=…`) is shareable and works on refresh. `loading.tsx` covers R5.10.
+
+## 2. Data layer (`src/lib/data`)
+
+### 2.1 GeoSearch
+`resolveAddress(text): Promise<BuildingCandidate[]>`
+```ts
+interface BuildingCandidate { label: string; borough: string; bbl: string; bin: string }
+```
+- Calls `/v2/search?text=…&size=5`; maps `properties.addendum.pad.{bbl,bin}`.
+- Drops candidates missing BBL or BIN (R1.4) and de-duplicates by BIN (GeoSearch returns aliases such as "GRAND CONCOURSE" and "THE GRAND CONCOURSE" for the same building).
+
+### 2.2 Socrata client
+`sodaQuery(datasetId, params): Promise<Row[]>` and `datasetUpdatedAt(datasetId): Promise<string | null>`.
+- Adds `X-App-Token` when `SOCRATA_APP_TOKEN` is set.
+- 10 s timeout via `AbortController`. Uses Next `fetch` caching: rows `revalidate: 3600`, metadata `revalidate: 21600`.
+- All SoQL values are escaped (single quotes doubled); BBL and BIN are validated as digits before use (10 and 7 digits) to prevent SoQL injection from the query string.
+
+### 2.3 Fetchers and normalizers
+Each fetcher exports a pure `normalize<Dataset>(rows): EvidenceRecord[]` (unit-tested on fixtures) and an I/O `fetch<Dataset>(building)`.
+
+| Dataset | Query | id | date | status | summary | extra |
+|---|---|---|---|---|---|---|
+| HPD `wvxf-dwi5` | `bbl='…' AND (inspectiondate >= '<5y>' OR violationstatus='Open')` | `violationid` | `inspectiondate` | `violationstatus` | `novdescription` | `hpdClass` from `class` |
+| 311 `erm2-nwe9` | `bbl='…' AND agency in('HPD','DOHMH') AND created_date >= '<5y>'` | `unique_key` | `created_date` | `status` | `complaint_type — descriptor` | `complaintType`, `descriptor` |
+| DOB `eabe-havv` | `bin='…'` then filter last 5 y in code (date is text `MM/DD/YYYY`, so SoQL range compare is unreliable) | `complaint_number` | parsed `date_entered` | `status` | category label from `dob-categories.ts`, or `Category <code>` if unknown | `dobCategory` |
+
+All queries: `$order=<date> DESC`, `$limit=2000`. If 2000 rows come back, `truncated: true`.
+
+Source URL per record: `https://data.cityofnewyork.us/resource/<datasetId>.json?<idField>=<id>`. This always resolves to the exact row, which is the strongest "proof" link available for all three datasets.
+
+### 2.4 Source switch (`source.ts`)
+```ts
+interface RecordBundle {
+  records: EvidenceRecord[];
+  datasets: DatasetStatus[];   // one per dataset
+  origin: 'live' | 'fixture';
+  savedAt?: string;            // fixture capture date
+}
+interface DatasetStatus {
+  dataset: DatasetId; name: string; pageUrl: string;
+  ok: boolean; error?: string; count: number; truncated: boolean;
+  updatedAt: string | null;    // from rowsUpdatedAt
+}
+```
+- `DATA_SOURCE=fixtures` → read `fixtures/golden/<slug>/` (lookup by BBL in `fixtures/golden/index.json`).
+- `live` → fetch all three with `Promise.allSettled` (R2.5). If every dataset fails and a fixture exists, return the fixture with `origin: 'fixture'` (R2.9).
+- Fixtures store the raw API responses, not normalized records, so normalizers are exercised on real data.
+
+## 3. Evidence model (`src/lib/tour/types.ts`)
+
+```ts
+type DatasetId = 'wvxf-dwi5' | 'erm2-nwe9' | 'eabe-havv';
+
+interface EvidenceRecord {
+  dataset: DatasetId;
+  id: string;            // dataset-native record ID, never empty
+  date: string;          // ISO yyyy-mm-dd
+  status: string;        // verbatim from the record
+  summary: string;       // verbatim text from the record (or official DOB label)
+  sourceUrl: string;     // https://data.cityofnewyork.us/resource/…
+  hpdClass?: 'A' | 'B' | 'C' | 'I';
+  complaintType?: string;
+  descriptor?: string;
+  dobCategory?: string;
+}
+
+interface StopFacts {
+  count: number;
+  openCount: number;
+  firstDate: string;     // ISO
+  lastDate: string;      // ISO
+  heatSeasonCount?: number;
+}
+
+interface Stop {
+  ruleId: RuleId;
+  area: string;          // "Bathroom & ceilings"
+  icon: string;
+  severity: 'high' | 'medium' | 'low';
+  factsLine: string;     // "14 records, Mar 2022 – Jan 2026 (3 still open)"
+  look: string;
+  ask: string;
+  facts: StopFacts;
+  evidence: EvidenceRecord[];   // newest first
+  textSource: 'template' | 'ai';
+}
+
+interface Tour {
+  building: BuildingCandidate;
+  stops: Stop[];
+  countsByDataset: Record<DatasetId, number>;
+  countsByRule: Partial<Record<RuleId, number>>;
+  datasets: DatasetStatus[];
+  origin: 'live' | 'fixture';
+  savedAt?: string;
+  generatedAt: string;
+}
+```
+
+Summaries are always verbatim record text (or the official DOB label), so the evidence list never paraphrases a record.
+
+## 4. Rule engine (`src/lib/rules`)
+
+### 4.1 Rule shape
+```ts
+interface Rule {
+  id: RuleId;
+  area: string; icon: string;
+  matches(r: EvidenceRecord): boolean;           // pure, total (never throws)
+  severity(facts: StopFacts, ev: EvidenceRecord[]): Severity;
+  look(f: StopFacts): string;                    // template; numbers only from f
+  ask(f: StopFacts): string;
+}
+```
+`runRules(records) → Stop[]`: for each rule, filter records with a try/catch around `matches` (R3.8), skip if empty (R3.4), compute facts, render text, validate, sort (R3.7). Records may match more than one rule (an open Class C mold violation appears in `leaks-mold` and `class-c-open`).
+
+### 4.2 Matchers
+Matching runs on an uppercase haystack of `summary + complaintType + descriptor`.
+
+| Rule | HPD violations (`novdescription`) | 311 (`complaint_type` / `descriptor`) | DOB (`complaint_category`) | Severity |
+|---|---|---|---|---|
+| `leaks-mold` | `/LEAK|MOLD|MOULD|PLASTER|WATER DAMAGE|DAMP|SEEP/` | `WATER LEAK`; `PAINT/PLASTER`; `UNSANITARY CONDITION / MOLD`; `PLUMBING` with leak-ish descriptor | codes for plumbing/leak from the PDF (e.g. "Plumbing – Defective/Leaking"), only once verified | high if any open, else medium |
+| `heat-hot-water` | `/\bHEAT\b|HOT WATER/` | `HEAT/HOT WATER`; `PLUMBING / RADIATOR`, `STEAM PIPE/RISER` | boiler codes from the PDF | high if ≥3 in heat season, else medium |
+| `pests` | `/ROACH|MICE|MOUSE|RAT\b|RATS|BEDBUG|BED BUG|VERMIN|PEST/` | `UNSANITARY CONDITION / PESTS`; `Rodent` | none | medium (high if any open) |
+| `class-c-open` | `hpdClass === 'C' && status === 'Open'` | none | none | high |
+| `electrical-fire-gas` | `/ELECTRIC|OUTLET|WIRING|GAS|SMOKE DETECTOR|CARBON MONOXIDE|FIRE/` | `ELECTRIC`; `SAFETY / SMOKE DETECTOR`, `CARBON MONOXIDE DETECTOR`, `FIRE ESCAPE`; `GENERAL / COOKING GAS` | electrical / gas / sprinkler codes from the PDF | high if any open, else medium |
+
+Exclusions to avoid false matches: `leaks-mold` ignores "HOT WATER"; `electrical-fire-gas` ignores "LEAD-BASED PAINT" and "FIREPLACE" is not special-cased (it is a fire-safety item). The rule test suite holds one positive and one negative example per matcher, taken from real fixture rows.
+
+### 4.3 Templates
+Templates are functions of `StopFacts` only. They contain no digits. Examples:
+- `leaks-mold` look: "Look up at the bathroom and kitchen ceilings and under the sink for stains, bubbling paint or soft plaster."
+- `leaks-mold` ask: "The city has {count} leak or mold records here, the latest in {lastMonthYear}. What was fixed, and when?"
+- `heat-hot-water` ask: "There are {count} heat or hot-water records, {heatSeasonCount} in heating season. Who do I call when the heat goes out, and how fast do they come?"
+- `class-c-open` ask: "The city lists {openCount} immediately hazardous violations as still open. Have they been fixed, and can I see the paperwork?"
+
+`factsLine`: `"{count} records, {firstMonthYear} – {lastMonthYear}"` plus `" ({openCount} still open)"` when `openCount > 0`. When first and last month match: `"{count} record(s), {lastMonthYear}"`.
+
+Month-year format: `Jan 2026` (UTC, `en-US`, short month), produced only by `formatMonthYear` in `facts.ts`.
+
+### 4.4 Ordering
+Severity (high → low), then `count` descending, then the rule order above. Stops are labeled "Stop N of M" in that order.
+
+## 5. "No claim without a record" validation (`src/lib/tour/validate.ts`)
+
+`validateStop(stop): { ok: true } | { ok: false; reason: string }`
+
+1. **Evidence exists:** `evidence.length ≥ 1` (R4.1).
+2. **Evidence is traceable:** every record has non-empty `id`, an ISO `date`, and a `sourceUrl` that starts with `https://data.cityofnewyork.us/` and contains the record's `id` (R4.2).
+3. **Facts match evidence:** `stop.facts` equals `computeFacts(stop.evidence)` (recomputed, not trusted) (R4.5).
+4. **Every number in text is allowed:** extract all digit runs from `factsLine + look + ask` (regex `\d+`). Each must be in the allowed set (R4.3):
+   - `count`, `openCount`, `heatSeasonCount`;
+   - the year of every evidence date;
+   - record IDs of the stop's evidence (so a future "see violation 19495465" line is allowed).
+5. **Every month-year in text is allowed:** each `(Jan|Feb|…|Dec) \d{4}` must equal `formatMonthYear` of some evidence date.
+6. **Number words:** reject number words ("three", "dozens", "several hundred") in text, since they bypass the digit check. Templates use digits only.
+
+`buildTour` runs `validateStop` on every stop; failures are dropped and logged with `ruleId` and `reason` (R4.4). The UI only receives validated stops.
+
+The same function gates AI output (section 7), with one extra check: AI text may not contain a digit run or capitalized word sequence that is absent from the template text and facts.
+
+### Property tests (fast-check)
+Arbitraries generate `EvidenceRecord`s from realistic pools (real summaries and complaint types from fixtures) mixed with junk (empty strings, missing fields, bad dates, huge IDs, unicode).
+- P1: `runRules` never throws for any array of arbitrary (including malformed) records.
+- P2: every stop returned has `evidence.length ≥ 1` and passes `validateStop`.
+- P3: every digit run in stop text is in the allowed set (independent re-implementation of rule 4 in the test).
+- P4: `facts.count === evidence.length` and `lastDate` is the max evidence date.
+- P5: determinism: `runRules(xs)` deep-equals `runRules(shuffle(xs))` after sorting evidence.
+- P6: a rule with no matching records produces no stop.
+- P7 (validator negative): injecting any extra number into a valid stop's text makes `validateStop` fail.
+
+## 6. Golden set
+- 3–5 real addresses chosen on Day 1: one with many records across categories (demo building), one moderate, one with Class C open, one with no matching records (empty state).
+- `scripts/record-fixtures.ts <address>…` saves the GeoSearch response, the three raw dataset responses and dataset metadata to `fixtures/golden/<slug>/`, plus `index.json` (slug, BBL, BIN, label, savedAt).
+- `scripts/golden-check.ts` (`npm run golden`) runs fixtures through `runRules` and compares, per building and rule, the set of evidence IDs to `fixtures/golden/expected.json`. It reports: stops that disappeared, stops that lost evidence IDs (listing them), and new stops. Exit 1 on any loss. `npm run golden -- --update` rewrites `expected.json` after a deliberate change.
+
+## 7. Optional AI polish (`src/lib/ai/rephrase.ts`, last task)
+- Off unless `AI_POLISH=1` and an API key are set. Provider chosen with the user before building.
+- Input: the stop's template `look`, `ask` and `facts` only (no raw records, no address). Output: JSON `{ look, ask }`.
+- 5 s timeout per tour (one batched call). Each stop's AI text goes through `validateStop` plus the "no new tokens" check. Any failure → template text for that stop, `textSource: 'template'`.
+
+## 8. UI
+- `/`: search box, candidate list as large tap targets, golden-set demo links underneath.
+- `/tour`: `SummaryHeader` (address, BBL, BIN, counts by dataset and by stop, per-dataset "records as of", fixture banner, failed-dataset notices, truncation notice), `StopCard` list, `EmptyState` with the general basics checklist, `Disclaimer` and the "old violations may still show as open" note.
+- `EvidenceList` uses `<details>/<summary>` ("🔗 see records") so it works without JavaScript and is accessible by default. Shows the 10 newest records with a "show all N" control.
+- Costume: dark slate background, warm lantern-amber accent, a small ghost SVG per stop, a soft radial "flashlight" glow behind the header. Contrast checked to WCAG AA. Animations respect `prefers-reduced-motion`.
+
+## 9. Errors
+
+| Case | Behaviour |
+|---|---|
+| Address resolves to nothing | R1.3 message |
+| GeoSearch down | R1.5 message + golden-set links |
+| BBL/BIN in query string not digits | 400-style "That building link looks broken" page, no API calls |
+| One dataset fails | Tour from the rest + notice (R2.5) |
+| All datasets fail, fixture exists | Fixture tour with banner (R2.9) |
+| All datasets fail, no fixture | "City records are not reachable right now" + retry |
+| Stop fails validation | Dropped, server log (R4.4) |
+
+## 10. Kiro hooks (`.kiro/hooks/`, v1 JSON)
+- `test-on-save.json`: `PostFileSave` on `src/lib/(data|rules|tour)/` → `npm test --silent`.
+- `golden-on-rule-change.json`: `PostFileSave` on `src/lib/rules/` → `npm run golden`.
+- `submission-guard.json`: `PreToolUse` on shell → `scripts/check-submission.sh --hook` (only acts on `git commit`; exit 2 blocks it). Also exposed as `npm run check:submission` and a `Manual` hook.
+
+Note: Kiro file hooks fire on agent-made changes, not manual edits. For manual edits, run `npm test` / `npm run golden` directly.

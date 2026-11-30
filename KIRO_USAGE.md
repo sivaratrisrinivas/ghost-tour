@@ -1,0 +1,8 @@
+# How Kiro was used
+
+One line per step: what was done · Kiro feature · surprise.
+
+- 2026-11-30 · Playbook scope check · MCP `hackathon-playbook` (`get_checklist` building/pitching/submitting, `get_page` /playbook/execution and /playbook/submission, `search_playbook` on demo videos) · Playbook pushed deploy from Day 3 to Day 1, an ugly end-to-end tour before the last three rules, cutting the optional datasets, and a feature freeze at the end of Day 3.
+- 2026-11-30 · Spec + steering + hooks written before any code · Specs (EARS requirements, design, tasks), steering (product/tech/structure), `introspect` subagent for the current v1 hook schema · Dataset IDs verified live: 311 `erm2-nwe9` has no BIN column and DOB `eabe-havv` has no BBL and stores dates as `MM/DD/YYYY` text, so the design queries each dataset by a different key. The `.kiro.hook` format turned out to be legacy, so the hooks use v1 JSON.
+- 2026-11-30 · Submission guard hook · Agent hook (`PreToolUse` on shell) · It fired on its own first test: the test command contained the text "git commit" and LICENSE didn't exist yet, so the hook blocked the command before it ran.
+- 2026-11-30 · Task 1 scaffold (spec-driven) · Steering `tech.md` fixed the stack, so no stack questions came up mid-task · create-next-app 16.4 turns on `cacheComponents` by default and ships an AGENTS.md telling agents to read the bundled docs, so the agent read `node_modules/next/dist/docs` first and switched Cache Components off for a fully dynamic tour page. Vitest 5 also refused `@types/node@20`; bumping the types to v24 fixed it without `--force`.

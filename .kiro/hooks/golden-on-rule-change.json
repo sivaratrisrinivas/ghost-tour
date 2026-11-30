@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "golden-on-rule-change",
+      "description": "When the agent changes a rule, re-run the golden-set check and report any stop that lost its evidence.",
+      "trigger": "PostFileSave",
+      "matcher": "src/lib/rules/.*\\.ts$",
+      "action": { "type": "command", "command": "npm run golden --silent" },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

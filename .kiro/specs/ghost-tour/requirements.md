@@ -1,0 +1,89 @@
+# Requirements: Ghost Tour
+
+EARS patterns used: Ubiquitous ("THE SYSTEM SHALL"), Event-driven ("WHEN … THE SYSTEM SHALL"), State-driven ("WHILE …"), Unwanted behaviour ("IF … THEN THE SYSTEM SHALL"), Optional feature ("WHERE …").
+
+## R1. Address search and building confirmation
+**User story:** As a renter about to view a flat, I want to type the address and confirm the right building, so that the tour is about the building I'm standing in.
+
+1.1 WHEN the user submits an address of 3 or more characters, THE SYSTEM SHALL query NYC GeoSearch and show up to 5 candidate buildings, each with its label, borough, BBL and BIN.
+1.2 WHEN the user selects a candidate, THE SYSTEM SHALL open the tour for that candidate's BBL and BIN.
+1.3 IF GeoSearch returns no candidates, THEN THE SYSTEM SHALL say no NYC building matched and suggest including the borough or ZIP.
+1.4 IF a candidate has no BBL or no BIN, THEN THE SYSTEM SHALL not offer it for selection.
+1.5 IF GeoSearch is unreachable or errors, THEN THE SYSTEM SHALL show a plain error and offer the golden-set demo addresses.
+1.6 THE SYSTEM SHALL call GeoSearch only from the server.
+
+## R2. Fetch building records
+**User story:** As a renter, I want the city's records for this building pulled automatically, so that I don't have to search three city websites.
+
+2.1 WHEN a tour is requested for a BBL and BIN, THE SYSTEM SHALL fetch, in parallel, HPD violations (`wvxf-dwi5`) by BBL, 311 requests (`erm2-nwe9`) by BBL with agency HPD or DOHMH, and DOB complaints (`eabe-havv`) by BIN.
+2.2 THE SYSTEM SHALL limit HPD violations to those inspected in the last 5 years or still open, and limit 311 and DOB records to the last 5 years.
+2.3 THE SYSTEM SHALL normalize every fetched row into an evidence record with dataset, record ID, date, status, a verbatim summary from the record, and a source URL that resolves to that exact record.
+2.4 IF a row has no record ID, THEN THE SYSTEM SHALL drop that row and never use it as evidence.
+2.5 IF one dataset fails, THEN THE SYSTEM SHALL still build the tour from the other datasets and say which dataset could not be loaded.
+2.6 IF a dataset returns the per-request row limit, THEN THE SYSTEM SHALL say that only the most recent records are shown.
+2.7 WHERE `SOCRATA_APP_TOKEN` is set, THE SYSTEM SHALL send it as the `X-App-Token` header.
+2.8 WHILE `DATA_SOURCE=fixtures`, THE SYSTEM SHALL read saved golden-set responses and make no network calls.
+2.9 IF a live call fails and a golden fixture exists for that building, THEN THE SYSTEM SHALL serve the fixture and label it "saved records from <date>".
+
+## R3. Rule engine (deterministic, no AI)
+**User story:** As a renter, I want records turned into specific places to look and questions to ask, so that I can act during a 10-minute viewing.
+
+3.1 THE SYSTEM SHALL turn evidence records into stops using only deterministic rules (keyword, complaint-type and code matching), with no AI involvement.
+3.2 THE SYSTEM SHALL support these rules:
+  - `leaks-mold`: leak, water damage, mold or plaster records → "Bathroom & ceilings" stop.
+  - `heat-hot-water`: no-heat or no-hot-water records → "Radiators & hot water" stop.
+  - `pests`: roaches, mice, rats, bedbugs or vermin records → "Kitchen sink & cabinets" stop.
+  - `class-c-open`: open HPD Class C (immediately hazardous) violations → "Ask the broker" stop.
+  - `electrical-fire-gas`: electrical, gas, smoke/CO detector or fire-safety records → "Smoke detector & outlets" stop.
+3.3 WHEN a rule matches one or more records, THE SYSTEM SHALL create exactly one stop for that rule with area, what to look at, a question to ask, a severity, and the matched evidence.
+3.4 WHEN a rule matches zero records, THE SYSTEM SHALL not create a stop for that rule.
+3.5 THE SYSTEM SHALL state, for each stop, the record count, the most recent record's month and year, and the time window (for example "14 records, Mar 2022 – Jan 2026").
+3.6 WHEN the `heat-hot-water` stop is created, THE SYSTEM SHALL also state how many of its records fall in heat season (October–May).
+3.7 THE SYSTEM SHALL order stops by severity (high first), then by record count, then by rule order.
+3.8 IF a record has missing, empty or malformed fields, THEN THE SYSTEM SHALL skip that record for the affected rule and never throw.
+3.9 THE SYSTEM SHALL return the same stops for the same input records (pure function).
+
+## R4. No claim without a record (validation)
+**User story:** As a renter (and as the builder facing legal risk), I want every statement about a building to be provable, so that I can trust and repeat it.
+
+4.1 THE SYSTEM SHALL reject any stop with zero evidence records.
+4.2 THE SYSTEM SHALL reject any stop whose evidence records lack a record ID or a source URL on `data.cityofnewyork.us`.
+4.3 THE SYSTEM SHALL reject any stop whose text contains a number or date that is not among the stop's derived facts (counts, open counts, month-year labels and years of its evidence dates).
+4.4 IF a stop fails validation, THEN THE SYSTEM SHALL omit it from the tour and log the rule ID and reason on the server.
+4.5 THE SYSTEM SHALL compute every number and date shown in a stop from that stop's evidence, never from constants in templates.
+4.6 THE SYSTEM SHALL label the "basics" checklist as general advice that is not about this building.
+
+## R5. Tour screen
+**User story:** As a renter in a hallway with a phone, I want a short, ordered, readable script, so that I can follow it while the broker talks.
+
+5.1 THE SYSTEM SHALL show stops as an ordered list labeled "Stop N of M".
+5.2 THE SYSTEM SHALL show for each stop: area, severity, the facts line, "Look:" text and "Ask:" text.
+5.3 WHEN the user taps "see records" under a stop, THE SYSTEM SHALL reveal that stop's evidence: dataset, record ID, date, status, verbatim summary and a link to the source record.
+5.4 THE SYSTEM SHALL show a summary header with the address, BBL, BIN and record counts by dataset and by stop category.
+5.5 THE SYSTEM SHALL show "records as of <date>" for each dataset, using the dataset's last-updated time.
+5.6 THE SYSTEM SHALL show a note that old violations may still show as open even if they were fixed.
+5.7 THE SYSTEM SHALL show a short disclaimer that this is public-record information and not legal advice.
+5.8 WHEN no rule produces a stop, THE SYSTEM SHALL show "No ghosts on record. Still check these basics." followed by the general checklist.
+5.9 THE SYSTEM SHALL be usable at 360 px width, with body text of at least 16 px and WCAG AA contrast on the dark theme.
+5.10 WHILE records are loading, THE SYSTEM SHALL show a loading state.
+
+## R6. Optional AI polish
+**User story:** As a renter, I'd like friendlier wording, but never at the cost of accuracy.
+
+6.1 WHERE an LLM API key is configured and AI polish is enabled, THE SYSTEM SHALL ask the LLM to rephrase each stop's "Look" and "Ask" text only.
+6.2 THE SYSTEM SHALL validate AI text with the same rules as R4.3 and also reject AI text that adds any number, date, record ID or proper noun not present in the template text or facts.
+6.3 IF AI text fails validation, times out (over 5 s) or errors, THEN THE SYSTEM SHALL use the template text for that stop.
+6.4 WHERE no LLM API key is configured, THE SYSTEM SHALL use template text and work fully.
+6.5 THE SYSTEM SHALL never send anything to the LLM beyond the template text and the stop's derived facts.
+
+## R7. Costume
+7.1 THE SYSTEM SHALL use a dark theme with subtle ghost and lantern/flashlight motifs that never reduce readability below R5.9.
+7.2 WHERE the user prefers reduced motion, THE SYSTEM SHALL disable decorative animation.
+
+## R8. Submission and Kiro artefacts
+8.1 THE repository SHALL include an MIT LICENSE, a README, KIRO_USAGE.md, and the `.kiro` folder (specs, steering, hooks).
+8.2 THE repository SHALL never list `.kiro` (or any path inside it) in `.gitignore`.
+8.3 WHEN a `git commit` is attempted through the agent, THE submission-guard hook SHALL block it if LICENSE is missing or `.kiro` is git-ignored.
+8.4 WHEN the agent saves a file under `src/lib/data`, `src/lib/rules` or `src/lib/tour`, THE test hook SHALL run unit and property tests.
+8.5 WHEN the agent saves a file under `src/lib/rules`, THE golden hook SHALL run the golden-set check and report every stop that lost evidence.
+8.6 THE deployed app SHALL work on a phone for at least 3 golden-set addresses.

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-on-save",
+      "description": "When the agent saves a data-layer, rule-engine or tour file, run the unit and property tests.",
+      "trigger": "PostFileSave",
+      "matcher": "src/lib/(data|rules|tour)/.*\\.ts$",
+      "action": { "type": "command", "command": "npm test --silent" },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}
