@@ -18,7 +18,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Moved up from Day 3 per playbook ("deploy in hour one, keep main demoable").
   - _Requirements: 8.6_
 
-- [ ] 3. Address search slice: GeoSearch → candidates → confirm — 60 min
+- [x] 3. Address search slice: GeoSearch → candidates → confirm — 60 min
   - `lib/data/geosearch.ts` (`resolveAddress`, de-dupe by BIN, drop missing BBL/BIN).
   - `/api/resolve` route; `page.tsx` search box + candidate list; selecting goes to `/tour?bbl&bin&label` (placeholder page).
   - Unit tests on a saved GeoSearch response.
