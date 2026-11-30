@@ -14,7 +14,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - One smoke test passes.
   - _Requirements: 8.1, 8.2, 8.3_
 
-- [ ] 2. Deploy hello-world to Vercel ⚠ — 15 min
+- [x] 2. Deploy hello-world to Vercel ⚠ — 15 min
   - Moved up from Day 3 per playbook ("deploy in hour one, keep main demoable").
   - _Requirements: 8.6_
 

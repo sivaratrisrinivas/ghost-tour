@@ -4,6 +4,8 @@ Before you view a rental flat in NYC, Ghost Tour turns the building's public rec
 
 Built for Kiroween 2026 (Frankenstein track). Work in progress.
 
+Live: https://ghost-tour-rho.vercel.app
+
 ## Run locally
 
 ```bash
