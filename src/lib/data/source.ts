@@ -79,7 +79,8 @@ function normalizeFor(dataset: DatasetId, rows: Row[]): EvidenceRecord[] {
 }
 
 export async function loadFixtureBundle(entry: FixtureIndexEntry, root = FIXTURE_ROOT): Promise<RecordBundle> {
-  const dir = path.join(root, entry.slug);
+  // Fixture files are shipped via outputFileTracingIncludes in next.config.ts, so skip whole-project tracing here.
+  const dir = path.join(/*turbopackIgnore: true*/ root, entry.slug);
   const meta = JSON.parse(await readFile(path.join(dir, "meta.json"), "utf8")) as FixtureMeta;
   const records: EvidenceRecord[] = [];
   const datasets: DatasetStatus[] = [];
