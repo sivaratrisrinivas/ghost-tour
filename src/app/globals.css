@@ -18,4 +18,55 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-size: 16px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keyboard focus stays visible on the dark background. */
+:focus-visible {
+  outline: 2px solid #fcd34d;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/*
+ * Lantern/flashlight glow behind a header (R7.1). Purely decorative: it sits under the text
+ * at low opacity, so text contrast is measured against the plain background.
+ */
+.flashlight::before {
+  content: "";
+  position: absolute;
+  inset: -4rem -2rem auto -2rem;
+  height: 16rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at 30% 35%, rgb(252 211 77 / 0.1), transparent 70%);
+}
+.flashlight {
+  isolation: isolate;
+}
+
+/* A slow, small float for the ghost mark. Off when the user prefers reduced motion (R7.2). */
+@keyframes ghost-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.ghost-float {
+  animation: ghost-float 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghost-float {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

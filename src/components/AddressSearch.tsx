@@ -54,7 +54,7 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
           placeholder="e.g. 1530 Grand Concourse, Bronx"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="w-full rounded-xl border border-slate-600 bg-slate-900 px-4 py-3 text-lg text-slate-50 placeholder:text-slate-500 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/40"
+          className="w-full rounded-xl border border-slate-600 bg-slate-900 px-4 py-3 text-lg text-slate-50 placeholder:text-slate-400 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/40"
         />
         <button
           type="submit"

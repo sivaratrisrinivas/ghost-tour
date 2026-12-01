@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -16,6 +16,11 @@ export const metadata: Metadata = {
   title: "Ghost Tour: NYC building records as a viewing script",
   description:
     "Before you view a NYC rental, get a 10-minute walkthrough: where to look and what to ask, each line linked to the city record behind it.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b1020",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

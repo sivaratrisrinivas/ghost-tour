@@ -86,7 +86,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Error table from design §9; bad BBL/BIN guard.
   - _Requirements: 1.3, 1.5, 4.6, 5.8_
 
-- [ ] 15. Costume styling, mobile-first — 75 min
+- [x] 15. Costume styling, mobile-first — 75 min
   - Dark theme, lantern accent, ghost icons, reduced motion, 360 px check, AA contrast.
   - Take screenshots for Devpost as you go.
   - _Requirements: 5.9, 7.1, 7.2_
