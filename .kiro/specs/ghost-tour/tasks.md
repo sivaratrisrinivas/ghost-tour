@@ -91,7 +91,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Take screenshots for Devpost as you go.
   - _Requirements: 5.9, 7.1, 7.2_
 
-- [ ] 16. Production deploy + phone test on 3 golden addresses ⚠ — 30 min
+- [x] 16. Production deploy + phone test on 3 golden addresses ⚠ — 30 min
   - _Requirements: 8.6_
 
 ## Day 4 (Dec 4) — demo, docs, submit (≈4 h). No new features.
