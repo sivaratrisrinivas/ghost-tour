@@ -3,7 +3,7 @@
  * A stop is shown only if every number and date in its text can be traced to its own evidence.
  */
 import { computeFacts, formatMonthYear } from "@/lib/tour/facts";
-import { OPEN_DATA_ORIGIN, type EvidenceRecord, type Stop } from "@/lib/tour/types";
+import { OPEN_DATA_ORIGIN, type EvidenceRecord, type Stop, type StopFacts } from "@/lib/tour/types";
 
 export type Validation = { ok: true } | { ok: false; reason: string };
 
@@ -21,6 +21,13 @@ export function stopText(stop: Pick<Stop, "factsLine" | "look" | "ask">): string
 export function allowedNumbers(stop: Pick<Stop, "evidence" | "facts">): Set<string> {
   const f = stop.facts;
   const s = new Set<string>([String(f.count), String(f.openCount), String(f.heatSeasonCount)]);
+  // R10: the winters count and the years of each recent winter that has a record.
+  const winters = Array.isArray(f.winterStarts) ? f.winterStarts : [];
+  s.add(String(winters.length));
+  for (const y of winters) {
+    s.add(String(y));
+    s.add(String(y + 1));
+  }
   for (const r of stop.evidence) {
     s.add(r.date.slice(0, 4));
     s.add(r.id);
@@ -61,7 +68,23 @@ export function recordProblem(r: unknown): string | null {
   return null;
 }
 
-export function validateStop(stop: Stop): Validation {
+function sameFacts(f: StopFacts, g: StopFacts | undefined): boolean {
+  return (
+    !!g &&
+    f.count === g.count &&
+    f.openCount === g.openCount &&
+    f.firstDate === g.firstDate &&
+    f.lastDate === g.lastDate &&
+    f.heatSeasonCount === g.heatSeasonCount &&
+    f.asOf === g.asOf &&
+    f.oldestOpenDate === g.oldestOpenDate &&
+    Array.isArray(g.winterStarts) &&
+    f.winterStarts.join(",") === g.winterStarts.join(",")
+  );
+}
+
+/** `asOf`, when given, is the tour day: a stop computed for another day is rejected. */
+export function validateStop(stop: Stop, asOf?: string): Validation {
   // R4.1
   if (!Array.isArray(stop.evidence) || stop.evidence.length === 0) {
     return { ok: false, reason: "stop has no evidence records" };
@@ -71,17 +94,12 @@ export function validateStop(stop: Stop): Validation {
     const problem = recordProblem(r);
     if (problem) return { ok: false, reason: problem };
   }
-  // R4.5: facts are recomputed, never trusted
-  const f = computeFacts(stop.evidence);
-  const g = stop.facts;
-  if (
-    !g ||
-    f.count !== g.count ||
-    f.openCount !== g.openCount ||
-    f.firstDate !== g.firstDate ||
-    f.lastDate !== g.lastDate ||
-    f.heatSeasonCount !== g.heatSeasonCount
-  ) {
+  // R4.5, R10.5: facts are recomputed, never trusted. Only the reference day comes from the stop.
+  const day = stop.facts?.asOf;
+  if (typeof day !== "string" || !ISO_DAY.test(day) || (asOf !== undefined && day !== asOf)) {
+    return { ok: false, reason: "facts were not computed for the tour day" };
+  }
+  if (!sameFacts(computeFacts(stop.evidence, day), stop.facts)) {
     return { ok: false, reason: "facts do not match evidence" };
   }
   // R4.3

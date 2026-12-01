@@ -3,6 +3,8 @@
  * `assembleTour` is pure. `buildTourForBuilding` adds the one I/O step (loading records).
  */
 import { runRules } from "@/lib/rules/engine";
+import { RULES } from "@/lib/rules/rules";
+import { todayIso } from "@/lib/tour/facts";
 import { buildFlatStop } from "@/lib/rules/flat";
 import { FLAT_NO_MATCH } from "@/lib/tour/flat";
 import { summarize, type TourSummary } from "@/lib/tour/summary";
@@ -50,11 +52,12 @@ export function assembleTour(
   opts: TourOptions = {},
 ): Tour {
   const apt = opts.apt ?? null;
-  const flatStop = apt ? buildFlatStop(bundle.records, apt) : null;
+  const asOf = todayIso(now);
+  const flatStop = apt ? buildFlatStop(bundle.records, apt, asOf) : null;
   const stops: Stop[] = [];
   // R9.3: the flat stop goes first, and is validated like every other stop.
-  for (const stop of [...(flatStop ? [flatStop] : []), ...runRules(bundle.records)]) {
-    const v = validateStop(stop);
+  for (const stop of [...(flatStop ? [flatStop] : []), ...runRules(bundle.records, RULES, asOf)]) {
+    const v = validateStop(stop, asOf);
     if (v.ok) stops.push(stop);
     else log({ ruleId: stop.ruleId, reason: v.reason }); // R4.4
   }

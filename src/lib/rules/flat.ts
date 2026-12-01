@@ -4,7 +4,7 @@
  * and dates from StopFacts only and never print the apartment, so validation is unchanged.
  */
 import { dedupe, usable } from "@/lib/rules/engine";
-import { computeFacts, formatMonthYear, renderFactsLine, sortEvidence } from "@/lib/tour/facts";
+import { computeFacts, formatMonthYear, renderFactsLine, sortEvidence, todayIso } from "@/lib/tour/facts";
 import { FLAT_AREA, FLAT_SCOPE, sameApt } from "@/lib/tour/flat";
 import { FLAT_STOP_ID, type EvidenceRecord, type Stop } from "@/lib/tour/types";
 
@@ -14,10 +14,10 @@ export function flatRecords(records: readonly unknown[], apt: string): EvidenceR
 }
 
 /** null when no HPD record names this apartment. */
-export function buildFlatStop(records: readonly unknown[], apt: string): Stop | null {
+export function buildFlatStop(records: readonly unknown[], apt: string, asOf: string = todayIso()): Stop | null {
   const evidence = flatRecords(records, apt);
   if (evidence.length === 0) return null;
-  const f = computeFacts(evidence);
+  const f = computeFacts(evidence, asOf);
   const n = f.count === 1 ? "HPD violation" : "HPD violations";
   const open = f.openCount > 0 ? `, and lists ${f.openCount} as still open` : "";
   return {

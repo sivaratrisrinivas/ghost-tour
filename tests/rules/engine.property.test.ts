@@ -37,6 +37,19 @@ describe("rule engine properties", () => {
           const f = computeFacts(s.evidence);
           const allowed = new Set([f.count, f.openCount, f.heatSeasonCount].map(String));
           for (const r of s.evidence) allowed.add(r.date.slice(0, 4)).add(r.id);
+          // R10: recent winters with a record, rebuilt here from the dates and the tour day.
+          const y = Number(s.facts.asOf.slice(0, 4));
+          const m = Number(s.facts.asOf.slice(5, 7));
+          const latest = m >= 10 ? y : y - 1;
+          const winters = new Set<number>();
+          for (const r of s.evidence) {
+            const ry = Number(r.date.slice(0, 4));
+            const rm = Number(r.date.slice(5, 7));
+            const start = rm >= 10 ? ry : rm <= 5 ? ry - 1 : null;
+            if (start !== null && start >= latest - 2 && start <= latest && r.date <= s.facts.asOf) winters.add(start);
+          }
+          allowed.add(String(winters.size));
+          for (const w of winters) allowed.add(String(w)).add(String(w + 1));
           const months = new Set(s.evidence.map((r) => formatMonthYear(r.date)));
           const txt = [s.factsLine, s.look, s.ask].join("\n");
           for (const [d] of txt.matchAll(/\d+/g)) if (!allowed.has(d)) return false;

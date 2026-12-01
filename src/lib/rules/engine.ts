@@ -4,7 +4,7 @@
  * tests check that everything this returns passes the validator.
  */
 import { RULES, type Rule } from "@/lib/rules/rules";
-import { computeFacts, renderFactsLine, sortEvidence } from "@/lib/tour/facts";
+import { computeFacts, renderFactsLine, sortEvidence, todayIso } from "@/lib/tour/facts";
 import { recordProblem } from "@/lib/tour/validate";
 import { DATASETS, type EvidenceRecord, type Severity, type Stop } from "@/lib/tour/types";
 
@@ -43,9 +43,9 @@ function safeMatch(rule: Rule, r: EvidenceRecord): boolean {
   }
 }
 
-function buildStop(rule: Rule, matched: EvidenceRecord[]): Stop {
+function buildStop(rule: Rule, matched: EvidenceRecord[], asOf: string): Stop {
   const evidence = sortEvidence(matched);
-  const facts = computeFacts(evidence);
+  const facts = computeFacts(evidence, asOf);
   return {
     ruleId: rule.id,
     area: rule.area,
@@ -60,14 +60,14 @@ function buildStop(rule: Rule, matched: EvidenceRecord[]): Stop {
   };
 }
 
-export function runRules(records: readonly unknown[], rules: readonly Rule[] = RULES): Stop[] {
+export function runRules(records: readonly unknown[], rules: readonly Rule[] = RULES, asOf: string = todayIso()): Stop[] {
   const input = Array.isArray(records) ? records : [];
   const clean = dedupe(input.filter(usable));
   const stops: { stop: Stop; order: number }[] = [];
   rules.forEach((rule, order) => {
     const matched = clean.filter((r) => safeMatch(rule, r));
     if (matched.length === 0) return; // R3.4
-    stops.push({ stop: buildStop(rule, matched), order });
+    stops.push({ stop: buildStop(rule, matched, asOf), order });
   });
   // R3.7: severity, then record count, then rule order
   stops.sort(

@@ -4,7 +4,7 @@
  * Templates get numbers and dates only from StopFacts (R4.5). They contain no digits and no
  * number words; the validator rejects both.
  */
-import { formatMonthYear } from "@/lib/tour/facts";
+import { formatMonthYear, renderWinters } from "@/lib/tour/facts";
 import type { EvidenceRecord, RuleId, Severity, StopFacts } from "@/lib/tour/types";
 
 export interface Rule {
@@ -88,7 +88,8 @@ function matchesHeat(r: EvidenceRecord): boolean {
 }
 
 /** At this many heat-season records, no-heat looks like a pattern rather than a one-off. */
-const HEAT_PATTERN_MIN = 3;
+/** Records in this many recent winters make the heat stop high priority (R10.3). */
+const HEAT_PATTERN_WINTERS = 2;
 
 // ---------- pests ----------
 
@@ -160,11 +161,11 @@ export const RULES: Rule[] = [
     area: "Radiators & hot water",
     icon: "flame",
     matches: matchesHeat,
-    severity: (f) => (f.heatSeasonCount >= HEAT_PATTERN_MIN ? "high" : "medium"),
+    severity: (f) => (f.winterStarts.length >= HEAT_PATTERN_WINTERS ? "high" : "medium"),
     look: () =>
       "Check that the radiators have working valves, then run the hot tap in the kitchen and bathroom and see how long it takes to get hot.",
     ask: (f) =>
-      `There ${f.count === 1 ? "is" : "are"} ${plural(f.count, "heat or hot-water record", "heat or hot-water records")}, ${f.heatSeasonCount} in heating season (Oct–May). Who do I call when the heat goes out, and how fast do they come?`,
+      `There ${f.count === 1 ? "is" : "are"} ${plural(f.count, "heat or hot-water record", "heat or hot-water records")}, ${renderWinters(f)}. Who do I call when the heat goes out, and how fast do they come?`,
   },
   {
     id: "pests",

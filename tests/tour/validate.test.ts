@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeFacts, formatMonthYear, inHeatSeason, renderFactsLine, sortEvidence } from "@/lib/tour/facts";
+import { computeFacts, formatMonthYear, heatSeasonStart, inHeatSeason, recentWinterStarts, renderFactsLine, sortEvidence, winterLabel } from "@/lib/tour/facts";
 import { validateStop } from "@/lib/tour/validate";
 import { recordUrl, type EvidenceRecord, type Stop } from "@/lib/tour/types";
 
@@ -35,18 +35,21 @@ function stop(over: Partial<Stop> = {}): Stop {
 
 describe("facts", () => {
   it("computes count, open count, window and heat season", () => {
-    expect(computeFacts(ev)).toEqual({
+    expect(computeFacts(ev, "2026-02-01")).toEqual({
       count: 3,
       openCount: 2,
       firstDate: "2022-03-02",
       lastDate: "2026-01-14",
       heatSeasonCount: 2, // Jan and Mar, not Jul
+      asOf: "2026-02-01",
+      oldestOpenDate: "2024-07-09",
+      winterStarts: [2025], // Mar 2022 is outside the 3 recent winters
     });
   });
 
   it("formats month-year and facts line", () => {
     expect(formatMonthYear("2026-01-14")).toBe("Jan 2026");
-    expect(renderFactsLine(computeFacts(ev))).toBe("3 records, Mar 2022 – Jan 2026 (2 still open)");
+    expect(renderFactsLine(computeFacts(ev))).toBe("3 records, Mar 2022 – Jan 2026 (2 still open). Oldest still open: since Jul 2024.");
     expect(renderFactsLine(computeFacts([ev[1]]))).toBe("1 record, Mar 2022");
   });
 
@@ -92,5 +95,41 @@ describe("validateStop: no claim without a record", () => {
 
   it("R4.3 allows evidence years, record IDs and open counts", () => {
     expect(validateStop(stop({ look: "Ask about violation 19429109 from 2024; 2 are open." })).ok).toBe(true);
+  });
+});
+
+describe("ghost age (R10)", () => {
+  it("picks the 3 recent heat seasons as of a day", () => {
+    expect(recentWinterStarts("2026-02-01")).toEqual([2023, 2024, 2025]); // mid-season
+    expect(recentWinterStarts("2026-08-01")).toEqual([2023, 2024, 2025]); // summer: the season that ended in May
+    expect(recentWinterStarts("2026-10-01")).toEqual([2024, 2025, 2026]); // new season started
+    expect(heatSeasonStart("2026-05-31")).toBe(2025);
+    expect(heatSeasonStart("2026-06-01")).toBeNull();
+    expect(winterLabel(2025)).toBe("2025–2026");
+  });
+
+  it("finds the oldest open record, or none", () => {
+    expect(computeFacts(ev).oldestOpenDate).toBe("2024-07-09");
+    expect(computeFacts([ev[1]]).oldestOpenDate).toBe("");
+    expect(renderFactsLine(computeFacts([ev[1]]))).not.toContain("Oldest");
+  });
+
+  it("ignores records dated after the tour day", () => {
+    expect(computeFacts([rec("1", "2026-01-14")], "2025-12-01").winterStarts).toEqual([]);
+  });
+
+  it("rejects tampered ghost-age facts or a stop computed for another day (R10.5)", () => {
+    const s = stop();
+    expect(validateStop({ ...s, facts: { ...s.facts, oldestOpenDate: "2022-03-02" } }).ok).toBe(false);
+    expect(validateStop({ ...s, facts: { ...s.facts, winterStarts: [2023, 2024, 2025] } }).ok).toBe(false);
+    expect(validateStop({ ...s, facts: { ...s.facts, asOf: "Jan 2026" } }).ok).toBe(false);
+    expect(validateStop(s, s.facts.asOf)).toEqual({ ok: true });
+    expect(validateStop(s, "1999-01-01").ok).toBe(false);
+  });
+
+  it("allows season years only for winters that have a record", () => {
+    const s = stop({ facts: computeFacts(ev, "2026-02-01") });
+    expect(validateStop({ ...s, ask: "Spread over 1 recent winter (2025–2026)." })).toEqual({ ok: true });
+    expect(validateStop({ ...s, ask: "Spread over 1 recent winter (2023–2024)." }).ok).toBe(false);
   });
 });

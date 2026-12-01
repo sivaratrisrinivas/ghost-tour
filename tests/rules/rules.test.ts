@@ -156,17 +156,25 @@ describe("runRules", () => {
 
   it("states count, window and latest month in the facts line (R3.5)", () => {
     const [s] = runRules([make({ id: "1", date: "2022-03-04" }), make({ id: "2", date: "2026-01-14", open: true })]);
-    expect(s.factsLine).toBe("2 records, Mar 2022 – Jan 2026 (1 still open)");
+    expect(s.factsLine).toBe("2 records, Mar 2022 – Jan 2026 (1 still open). Oldest still open: since Jan 2026.");
     expect(s.ask).toContain("the latest in Jan 2026");
   });
 
-  it("states heat-season count on the heat stop (R3.6)", () => {
+  it("states the recent-winters pattern on the heat stop (R3.6, R10.3)", () => {
     const heat = (id: string, date: string) => make({ id, date, summary: "PROVIDE AN ADEQUATE SUPPLY OF HEAT" });
-    const [s] = runRules([heat("1", "2025-01-10"), heat("2", "2025-07-10"), heat("3", "2025-11-10")]);
+    const [s] = runRules([heat("1", "2025-01-10"), heat("2", "2025-07-10"), heat("3", "2025-11-10")], undefined, "2026-02-01");
     expect(s.ruleId).toBe("heat-hot-water");
     expect(s.facts.heatSeasonCount).toBe(2);
-    expect(s.ask).toContain("3 heat or hot-water records, 2 in heating season");
-    expect(s.severity).toBe("medium");
+    expect(s.ask).toContain("3 heat or hot-water records, spread over 2 recent winters (2024–2025, 2025–2026).");
+    expect(s.ask).not.toContain("heating season");
+    expect(s.severity).toBe("high");
+
+    const [one] = runRules([heat("1", "2025-11-10"), heat("2", "2025-07-10")], undefined, "2026-02-01");
+    expect(one.ask).toContain("spread over 1 recent winter (2025–2026).");
+    expect(one.severity).toBe("medium");
+
+    const [old] = runRules([heat("1", "2019-01-10")], undefined, "2026-02-01");
+    expect(old.ask).toContain("none of them in the recent winters");
   });
 
   it("uses singular wording for a single record", () => {

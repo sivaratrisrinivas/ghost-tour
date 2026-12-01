@@ -3,7 +3,7 @@ import { BASICS, BASICS_HEADING, BASICS_LABEL } from "@/lib/tour/basics";
 import { tourHref } from "@/lib/tour/href";
 import { validateText } from "@/lib/tour/validate";
 
-const NO_EVIDENCE = { evidence: [], facts: { count: 0, openCount: 0, firstDate: "", lastDate: "", heatSeasonCount: 0 } };
+const NO_EVIDENCE = { evidence: [], facts: { count: 0, openCount: 0, firstDate: "", lastDate: "", heatSeasonCount: 0, asOf: "2026-12-01", oldestOpenDate: "", winterStarts: [] } };
 
 describe("general basics checklist (R4.6, R5.8)", () => {
   it("uses the required empty-state heading", () => {

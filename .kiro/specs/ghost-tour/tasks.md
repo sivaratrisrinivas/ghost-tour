@@ -122,7 +122,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Property test: every record in the This-flat stop has that apartment.
   - _Requirements: 9.1–9.7_
 
-- [ ]* 24. Ghost age fix — timebox 1 h, cut if over
+- [x]* 24. Ghost age fix — timebox 1 h, cut if over
   - `oldestOpenDate` and `winters` in `StopFacts`, `computeFacts` and the validator recompute.
   - Heat line shows the winters pattern; facts line adds "Oldest still open: since <Mon YYYY>". Month-year only.
   - _Requirements: 10.1–10.5_

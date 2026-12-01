@@ -72,6 +72,12 @@ export interface StopFacts {
   lastDate: string;
   /** Records dated October through May (NYC heat season). */
   heatSeasonCount: number;
+  /** ISO yyyy-mm-dd the facts were computed for (the tour day). Sets which winters are "recent". */
+  asOf: string;
+  /** ISO yyyy-mm-dd of the oldest open evidence record, or "" when none is open (R10.1). */
+  oldestOpenDate: string;
+  /** Start years of the heat seasons, among the 3 most recent as of `asOf`, with at least 1 record. Ascending. */
+  winterStarts: number[];
 }
 
 export interface Stop {
