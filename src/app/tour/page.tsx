@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Disclaimer from "@/components/Disclaimer";
 import StopCard from "@/components/StopCard";
+import SummaryHeader from "@/components/SummaryHeader";
 import { isValidBbl, isValidBin } from "@/lib/data/geosearch";
 import { NoFixtureError, loadRecords } from "@/lib/data/source";
 import { buildTourForBuilding, type Tour } from "@/lib/tour/build-tour";
@@ -54,15 +56,7 @@ export default async function TourPage(props: PageProps<"/tour">) {
   const { stops } = tour;
   return (
     <Shell>
-      <h1 className="text-2xl font-bold text-slate-50">{label || "Selected building"}</h1>
-      <p className="mt-1 text-sm text-slate-400">
-        BBL {bbl} · BIN {bin}
-      </p>
-      {tour.origin === "fixture" && tour.savedAt && (
-        <p className="mt-3 rounded border border-amber-400/40 p-2 text-base text-amber-200">
-          Saved records from {tour.savedAt.slice(0, 10)}.
-        </p>
-      )}
+      <SummaryHeader label={label} bbl={bbl} bin={bin} summary={tour.summary} />
 
       {stops.length === 0 ? (
         <p className="mt-6 text-lg text-slate-300">No ghosts on record for this building.</p>
@@ -73,6 +67,7 @@ export default async function TourPage(props: PageProps<"/tour">) {
           ))}
         </ol>
       )}
+      <Disclaimer />
     </Shell>
   );
 }

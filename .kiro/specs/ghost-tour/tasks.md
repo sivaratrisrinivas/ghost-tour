@@ -77,7 +77,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Map verified codes into `leaks-mold`, `heat-hot-water`, `electrical-fire-gas`; update fixtures and `expected.json`.
   - _Requirements: 2.1, 2.2, 2.3, 3.2_
 
-- [ ] 13. Summary header, freshness, notes, disclaimer — 30 min
+- [x] 13. Summary header, freshness, notes, disclaimer — 30 min
   - Counts by dataset and rule, per-dataset "records as of", fixture banner, truncation and failed-dataset notices, old-violations note, disclaimer.
   - _Requirements: 2.5, 2.6, 5.4, 5.5, 5.6, 5.7_
 

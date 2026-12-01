@@ -7,8 +7,8 @@
  *
  * Only codes whose full label could be read from the PDF are listed. Left out on purpose:
  * 2, 6, 1E and 1H (label text incomplete in the PDF's text layer). The PDF prints single-digit
- * codes as "1".."9" while eabe-havv stores "01".."09"; those are not mapped, so they show as
- * "Category 05" rather than a guessed label. Never add a code from memory.
+ * codes as "1".."9" while eabe-havv stores "01".."09"; `dobCategoryLabel` reads "05" as "5".
+ * Never add a code from memory.
  */
 export const DOB_CATEGORIES: Readonly<Record<string, string>> = {
   "1": "ACCIDENT Construction/Plumbing",
@@ -189,7 +189,11 @@ export const DOB_CATEGORIES: Readonly<Record<string, string>> = {
   "99": "Other",
 };
 
-/** Official label for a code, or "Category <code>" if the PDF table doesn't list it. */
+/**
+ * Official label for a code, or "Category <code>" if the PDF table doesn't list it.
+ * The dataset zero-pads single-digit codes ("05") that the PDF prints without the zero ("5").
+ */
 export function dobCategoryLabel(code: string): string {
-  return DOB_CATEGORIES[code] ?? `Category ${code}`;
+  const key = /^0[1-9]$/.test(code) ? code.slice(1) : code;
+  return DOB_CATEGORIES[key] ?? `Category ${code}`;
 }

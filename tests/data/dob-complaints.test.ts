@@ -81,9 +81,12 @@ describe("normalizeDob (R2.2, R2.3, R2.4)", () => {
 });
 
 describe("dobCategoryLabel", () => {
-  it("uses the official label, or names the code when the PDF table doesn't list it", () => {
+  it("uses the official label (reading zero-padded \"05\" as \"5\"), or names the code when the PDF table doesn't list it", () => {
     expect(dobCategoryLabel("94")).toBe("Plumbing: Defective/Leaking/Not Maintained");
-    expect(dobCategoryLabel("05")).toBe("Category 05");
+    expect(dobCategoryLabel("05")).toBe("Permit None (Building/PA/Demo etc.)");
+    expect(dobCategoryLabel("01")).toBe("ACCIDENT Construction/Plumbing");
+    expect(dobCategoryLabel("02")).toBe("Category 02"); // left out of the table: label incomplete in the PDF
+    expect(dobCategoryLabel("00")).toBe("Category 00");
     expect(dobCategoryLabel("ZZ")).toBe("Category ZZ");
   });
 });
