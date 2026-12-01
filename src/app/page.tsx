@@ -13,7 +13,7 @@ export default async function Home() {
   return (
     <main className="safe-page mx-auto w-full max-w-xl flex-1">
       <header className="flashlight relative">
-        <Icon name="ghost" className="ghost-float h-12 w-12 text-slate-200" />
+        <Icon name="ghost" className="h-12 w-12 text-slate-200" />
         <h1 className="mt-3 text-3xl font-bold text-slate-50">Ghost Tour</h1>
         <p className="mt-2 mb-8 text-lg text-slate-300">
           Turn a NYC building&apos;s public records into a 10-minute viewing script: where to look,
@@ -23,9 +23,9 @@ export default async function Home() {
       {demo && (
         <Link
           href={tourHref({ ...demo, apt: DEMO.apt })}
-          className="mb-8 flex items-center gap-3 rounded-xl border border-amber-300/50 bg-amber-300/10 px-4 py-3 hover:border-amber-300"
+          className="press mb-8 flex items-center gap-3 rounded-card border border-amber-300/50 bg-amber-300/10 px-4 py-3 hover:border-amber-300"
         >
-          <Icon name="lantern" className="h-6 w-6 shrink-0 text-amber-300" />
+          <Icon name="lantern" className="lantern-swing h-6 w-6 shrink-0 text-amber-300" />
           <span>
             <span className="block text-lg font-semibold text-amber-200">Take the demo tour</span>
             <span className="block text-sm text-slate-300">

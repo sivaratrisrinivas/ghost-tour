@@ -2,6 +2,7 @@ import Card from "@/components/Card";
 import EvidenceList from "@/components/EvidenceList";
 import { GuidedStop } from "@/components/GuidedTour";
 import Icon from "@/components/Icon";
+import OpenBar from "@/components/OpenBar";
 import { stopDomId } from "@/lib/tour/progress";
 import type { Stop } from "@/lib/tour/types";
 
@@ -58,6 +59,7 @@ export default function StopCard({
         </p>
       )}
       <p className="mt-1 text-base text-slate-300">{stop.factsLine}</p>
+      <OpenBar facts={stop.facts} />
       <dl className="mt-3 flex flex-col gap-3">
         {(["Look", "Ask"] as const).map((k) => (
           <div key={k} className="rounded-lg bg-slate-800/60 p-3">
@@ -70,7 +72,7 @@ export default function StopCard({
     </>
   );
   return (
-    <Card as="li" tone={stop.severity} id={stopDomId(stop.ruleId)} data-severity={stop.severity} className="scroll-mt-4">
+    <Card as="li" tone={stop.severity} id={stopDomId(stop.ruleId)} data-severity={stop.severity} className="stop-card scroll-mt-4">
       <GuidedStop id={stop.ruleId} area={stop.area} head={head} body={body} />
     </Card>
   );

@@ -278,7 +278,21 @@ Note: Kiro file hooks fire on agent-made changes, not manual edits. For manual e
 - `lib/tour/viz.ts`: `stopViz(facts)` → `{ openPct, oldestOpen: { pct, label } | null }`. `pct` places `oldestOpenDate` between `firstDate` and `asOf`; `label` is `formatMonthYear(oldestOpenDate)`, which the facts line already shows. The bar caption is "`openCount` of `count` still open", so no new number appears.
 - CSS-only motion (no animation library), all inside `@media (prefers-reduced-motion: no-preference)`. Animations use `transform` and `opacity` only and never `pointer-events: none`.
 - `loading.tsx` renders skeleton cards; `EmptyState` gets an inline SVG illustration.
-- `AddressSearch` suggests after 300 ms of no typing, with an `AbortController` per request.
+- `AddressSearch` suggests after 300 ms of no typing, with an `AbortController` per request. Suggestions appear with no animation (they change on every pause in typing).
+
+Timeline (ease-out `cubic-bezier(0.23, 1, 0.32, 1)` throughout):
+
+| Event | Element | Role | Starts | Duration | Motion |
+|---|---|---|---|---|---|
+| Tour load | Stop 1 | Lead | 0 ms | 300 ms | fade + 10 px rise |
+| Tour load | Stop 2 | Support | 50 ms | 260 ms | fade + 6 px rise |
+| Tour load | Stop 3 | Support | 80 ms | 240 ms | fade + 4 px rise |
+| Done tap | Tick | Lead | 40 ms | 220 ms | stroke draws in |
+| Done tap | Ring fill, flashlight glow on next stop | Decoration | 0 ms | 180 / 240 ms | fade only |
+| Home idle | Demo-link lantern | Attention loop | 2.5 s, every 8 s | ~1 s | damped 8° swing, paused on hover/focus |
+| Loading | Lantern | Decoration | 0 ms | 1.1 s alternate | ±6° sway |
+
+Static on purpose: the header and the list container (one entrance per container), stops 4+ (already below the fold), the collapsing card body (leaves at once so the next stop takes its place), the data bars (functional data), skeleton cards (the lantern is the one moving thing), address suggestions (high frequency).
 
 ## 17. Read-aloud and print (task 29, R15)
 - Client `ReadAloud` buttons get `{ area, look, ask }` from validated stops only; support is checked after mount (`"speechSynthesis" in window`), so the server render has no button.

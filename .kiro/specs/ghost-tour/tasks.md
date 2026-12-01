@@ -146,7 +146,7 @@ Feature freeze for tasks 23–25: end of Dec 3.
   - `@theme` severity/spacing/radius tokens; `Card`, `Disclosure`, `TextLink` replace repeated markup; high cards dominant; inline SVG room icons.
   - _Requirements: 13.1–13.3_
 
-- [ ] 28. Motion + data view — timebox 1.5 h, cut if over
+- [x] 28. Motion + data view — timebox 1.5 h, cut if over
   - Load skill `choreograph` first; cast lead/support roles before timing; one entrance per container; no uniform stagger; nothing blocks a tap; survives interruption; all off under reduced motion.
   - Flashlight glow on current stop, card entrance, checkmark morph, lantern swing; open-vs-closed bar + oldest-open marker from `lib/tour/viz.ts`; skeleton cards; illustrated empty state; debounced address suggestions.
   - Before committing: ask the user to run `/review-animations` on the diff; fix every finding or say why not.

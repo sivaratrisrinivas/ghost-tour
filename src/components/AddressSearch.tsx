@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import DemoLinks, { type DemoBuilding } from "@/components/DemoLinks";
 import type { BuildingCandidate } from "@/lib/data/geosearch";
 import { tourHref } from "@/lib/tour/href";
@@ -15,17 +15,28 @@ type State =
 export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }) {
   const [q, setQ] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inflight = useRef<AbortController | null>(null);
 
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (q.trim().length < 3) {
-      setState({ kind: "error", message: "Type at least a street number and name." });
-      return;
-    }
-    setState({ kind: "loading" });
+  // Nothing left running after the user leaves the page.
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+      inflight.current?.abort();
+    },
+    [],
+  );
+
+  /** One lookup at a time: a newer keystroke or submit aborts the older request, so its answer never lands (R14.6). */
+  async function lookup(text: string, submitted: boolean) {
+    inflight.current?.abort();
+    const ctrl = new AbortController();
+    inflight.current = ctrl;
+    if (submitted) setState({ kind: "loading" });
     try {
-      const res = await fetch(`/api/resolve?q=${encodeURIComponent(q)}`);
+      const res = await fetch(`/api/resolve?q=${encodeURIComponent(text)}`, { signal: ctrl.signal });
       const body = (await res.json()) as { candidates?: BuildingCandidate[]; error?: string };
+      if (ctrl.signal.aborted) return;
       if (body.error === "geosearch_unavailable") {
         setState({
           kind: "error",
@@ -35,8 +46,31 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
       }
       setState({ kind: "results", candidates: body.candidates ?? [] });
     } catch {
+      if (ctrl.signal.aborted) return;
       setState({ kind: "error", message: "Couldn't reach the server. Check your connection and try again." });
     }
+  }
+
+  function onChange(text: string) {
+    setQ(text);
+    if (timer.current) clearTimeout(timer.current);
+    if (text.trim().length < 3) {
+      inflight.current?.abort();
+      setState({ kind: "idle" });
+      return;
+    }
+    // Suggest once typing pauses, not on every key.
+    timer.current = setTimeout(() => void lookup(text, false), 300);
+  }
+
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (timer.current) clearTimeout(timer.current);
+    if (q.trim().length < 3) {
+      setState({ kind: "error", message: "Type at least a street number and name." });
+      return;
+    }
+    void lookup(q, true);
   }
 
   return (
@@ -53,13 +87,13 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
           enterKeyHint="search"
           placeholder="e.g. 1530 Grand Concourse, Bronx"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => onChange(e.target.value)}
           className="w-full rounded-xl border border-slate-600 bg-slate-900 px-4 py-3 text-lg text-slate-50 placeholder:text-slate-400 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/40"
         />
         <button
           type="submit"
           disabled={state.kind === "loading"}
-          className="rounded-xl bg-amber-300 px-4 py-3 text-lg font-semibold text-slate-950 hover:bg-amber-200 disabled:opacity-60"
+          className="press min-h-11 rounded-card bg-amber-300 px-4 py-3 text-lg font-semibold text-slate-950 hover:bg-amber-200 disabled:opacity-60"
         >
           {state.kind === "loading" ? "Searching…" : "Find building"}
         </button>

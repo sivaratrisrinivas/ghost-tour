@@ -126,7 +126,11 @@ export function GuidedStop({ id, area, head, body }: { id: string; area: string;
             done ? "border border-slate-600 text-slate-200" : "bg-slate-800 text-amber-200 ring-1 ring-amber-300/40"
           }`}
         >
-          <span aria-hidden="true">{done ? "↺" : "✓"}</span>
+          {/* R14.1 checkmark morph: the ring fills and the tick draws in on the tap that clears the stop. */}
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="9" className={`check-ring ${done ? "check-ring-done" : ""}`} />
+            {done && <path className="check-draw" d="M8 12.5l2.7 2.7L16.2 9.6" pathLength={1} />}
+          </svg>
           {done ? "Cleared · Reopen" : "Done looking"}
         </button>
       )}
