@@ -294,6 +294,13 @@ Timeline (ease-out `cubic-bezier(0.23, 1, 0.32, 1)` throughout):
 
 Static on purpose: the header and the list container (one entrance per container), stops 4+ (already below the fold), the collapsing card body (leaves at once so the next stop takes its place), the data bars (functional data), skeleton cards (the lantern is the one moving thing), address suggestions (high frequency).
 
-## 17. Read-aloud and print (task 29, R15)
-- Client `ReadAloud` buttons get `{ area, look, ask }` from validated stops only; support is checked after mount (`"speechSynthesis" in window`), so the server render has no button.
+## 17. Read-aloud and print (task 30, R15)
+- Client `ReadAloud` button, on the open stop only, gets `{ area, look, ask }` from validated stops only; support is checked after mount (`"speechSynthesis" in window`), so the server render has no button.
 - `@media print`: hide `[data-print="hide"]` and stops with `data-severity` other than `high`; white background, black text; a print-only line says "High-priority stops only."
+
+## 18. Focus pass (task 29, R16)
+- Tap paths: home → type → tap a suggestion → tour (1 tap). Home → demo link → tour (1 tap). Tour → apt → Show (1 tap). Tour → Done looking → next stop opens (1 tap). Proof: open stop → "See the records" → record (2 taps).
+- `GuidedStop`: body shown when `!ready || id === current`. A closed stop's title row gets a full-row overlay `<button aria-expanded="false">` that makes it current. Cleared stops show a tick in the row. The open stop's button reads "Done looking", or "Mark not done" when it is cleared.
+- Card meta row: "1/6 · High priority" (the sticky bar carries "Stop N of M" with JavaScript; the row keeps it for the no-JS list).
+- `OpenBar`: one 6 px bar, aria-hidden, no text; the facts line carries the numbers. `stopViz` keeps `openPct` only.
+- Home: title, one-line pitch, search, then "No address handy? Take the demo tour". `DemoLinks` render inside `AddressSearch` only on the lookup-failed error.

@@ -14,6 +14,7 @@ type Guide = {
   cleared: string[];
   current: string | null;
   setDone: (id: string, done: boolean) => void;
+  open: (id: string) => void;
   goNext: () => void;
 };
 
@@ -63,8 +64,9 @@ export default function GuidedTour({ bin, order, children }: { bin: string; orde
   const cleared = parseCleared(raw, order);
   const [picked, setPicked] = useState<string | null>(null);
   // The current stop is the one "Next stop" went to, else the first one not yet cleared.
+  // The open stop (R16.3): the one the user picked, else the first not yet cleared; none once all are cleared.
   // A picked stop that is no longer on the tour (the flat stop after the apt changed) is dropped.
-  const current = (picked !== null && order.includes(picked) ? picked : null) ?? nextStop(order, cleared, null) ?? order[0] ?? null;
+  const current = (picked !== null && order.includes(picked) ? picked : null) ?? nextStop(order, cleared, null);
 
   const guide: Guide = {
     ready,
@@ -75,16 +77,17 @@ export default function GuidedTour({ bin, order, children }: { bin: string; orde
       const next = toggleCleared(order, cleared, id, done);
       writeStorage(key, next);
       if (done) {
+        // Done opens the next stop. Keep the just-cleared row (and its tick) at the top of the screen,
+        // with the next stop opening right under it.
         setPicked(nextStop(order, next, id));
-        // The card just collapsed; if its title row went above the screen, bring it back so the
-        // next stop sits right under the finger instead of somewhere off screen.
         requestAnimationFrame(() => {
-          const el = document.getElementById(stopDomId(id));
-          if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+          document.getElementById(stopDomId(id))?.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
         });
-      } else {
-        setPicked(id);
       }
+    },
+    open(id) {
+      setPicked(id);
+      requestAnimationFrame(() => showStop(id));
     },
     goNext() {
       const target = nextStop(order, cleared, current);
@@ -93,7 +96,7 @@ export default function GuidedTour({ bin, order, children }: { bin: string; orde
         return;
       }
       setPicked(target);
-      showStop(target);
+      requestAnimationFrame(() => showStop(target));
     },
   };
 
@@ -106,34 +109,53 @@ function useGuide(): Guide {
   return g;
 }
 
-/** Wraps one server-rendered stop: hides its body once cleared and adds Done looking / Reopen (R12.3). */
+/**
+ * Wraps one server-rendered stop (R12.3, R16.3). With JavaScript only the current stop is open; the
+ * others keep their title row, which opens them on tap. Without JavaScript every stop is open.
+ */
 export function GuidedStop({ id, area, head, body }: { id: string; area: string; head: React.ReactNode; body: React.ReactNode }) {
   const g = useGuide();
   const done = g.ready && g.cleared.includes(id);
-  const isCurrent = g.ready && g.current === id && !done;
+  const isOpen = !g.ready || g.current === id;
   return (
-    <div data-current={isCurrent || undefined} data-cleared={done || undefined}>
-      {head}
-      <div hidden={done}>{body}</div>
-      {g.ready && (
-        <button
-          type="button"
-          onClick={() => g.setDone(id, !done)}
-          aria-pressed={done}
-          aria-label={done ? `Reopen ${area}` : `Done looking at ${area}`}
-          data-print="hide"
-          className={`press mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 text-base font-semibold ${
-            done ? "border border-slate-600 text-slate-200" : "bg-slate-800 text-amber-200 ring-1 ring-amber-300/40"
-          }`}
-        >
-          {/* R14.1 checkmark morph: the ring fills and the tick draws in on the tap that clears the stop. */}
+    <div data-current={(g.ready && isOpen) || undefined} data-cleared={done || undefined}>
+      <div className="relative">
+        {head}
+        {!isOpen && (
+          <button
+            type="button"
+            onClick={() => g.open(id)}
+            aria-expanded="false"
+            aria-label={`Open ${area}${done ? ", cleared" : ""}`}
+            className="absolute -inset-2 rounded-card"
+          />
+        )}
+      </div>
+      {done && (
+        <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-amber-200">
+          {/* R14.1 checkmark morph: the ring fills and the tick draws in where the eye is, on the collapsing row. */}
           <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="9" className={`check-ring ${done ? "check-ring-done" : ""}`} />
-            {done && <path className="check-draw" d="M8 12.5l2.7 2.7L16.2 9.6" pathLength={1} />}
+            <circle cx="12" cy="12" r="9" className="check-ring check-ring-done" />
+            <path className="check-draw" d="M8 12.5l2.7 2.7L16.2 9.6" pathLength={1} />
           </svg>
-          {done ? "Cleared · Reopen" : "Done looking"}
-        </button>
+          Cleared
+        </p>
       )}
+      <div hidden={!isOpen}>
+        {body}
+        {g.ready && (
+          <button
+            type="button"
+            onClick={() => g.setDone(id, !done)}
+            data-print="hide"
+            className={`press mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 text-base font-semibold ${
+              done ? "border border-slate-600 text-slate-200" : "bg-slate-800 text-amber-200 ring-1 ring-amber-300/40"
+            }`}
+          >
+            {done ? "Mark not done" : "Done looking"}
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -152,7 +174,7 @@ export function ProgressBar() {
       <div className="flex items-center gap-3">
         <p className="min-w-0 flex-1 text-sm text-slate-300" aria-live="polite">
           <span className="block font-semibold text-slate-50">
-            {allDone ? `All ${total} stops cleared` : `Stop ${stopNumber(g.order, g.current)} of ${total}`}
+            {allDone || g.current === null ? `All ${total} stops cleared` : `Stop ${stopNumber(g.order, g.current)} of ${total}`}
           </span>
           <span className="block">
             {g.cleared.length}/{total} cleared

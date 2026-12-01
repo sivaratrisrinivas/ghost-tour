@@ -38,8 +38,7 @@ export default function StopCard({
   const head = (
     <>
       <div className="flex items-center justify-between gap-2 text-sm">
-        <span className="flex items-center gap-1.5 text-slate-400">
-          <Icon name="ghost" className="h-4 w-4" />
+        <span className="text-slate-400">
           Stop {n} of {total}
         </span>
         <span className={`rounded-full px-2 py-0.5 font-medium ring-1 ${sev.badge}`}>{sev.label}</span>

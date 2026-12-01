@@ -134,7 +134,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
 
 Feature freeze for tasks 23–25: end of Dec 3.
 
-## Design pass (user-requested, Dec 1). Build 26–29 in order before task 18. Feature freeze end of Dec 3.
+## Design pass (user-requested, Dec 1). Build 26–30 in order before task 18. Feature freeze end of Dec 3.
 
 - [x] 26. Guided tour + checklist — timebox 2 h, cut if over
   - Load skill `mobile-native` first; apply its fixes to the sticky bar, tap targets, safe areas and the apt input.
@@ -152,8 +152,14 @@ Feature freeze for tasks 23–25: end of Dec 3.
   - Before committing: ask the user to run `/review-animations` on the diff; fix every finding or say why not.
   - _Requirements: 14.1–14.6_
 
-- [ ] 29. Read-aloud + print — timebox 45 min, cut if over
-  - "Read this stop" / "Read the tour" (Web Speech API, hidden when unsupported, validated Look/Ask only); print stylesheet with high-priority stops only.
+- [x] 29. Focus pass: one core thing per screen, under 3 taps (user-requested, Dec 1) — timebox 1.5 h, cut if over
+  - Home: the address search is the screen; one demo link under it; the demo-building list only when the address lookup fails.
+  - Tour: with JavaScript, only the current stop is open (accordion); the others are title rows that open on tap. Done looking opens the next stop.
+  - Strip duplicates: BBL/BIN/HPD Online move into the "records checked" disclosure; one meta row per card; the data view shrinks to one thin bar (its caption, marker and timeline repeated the facts line); jump link and apt autofocus go; the apt form is one compact row.
+  - _Requirements: 16.1–16.5_
+
+- [ ] 30. Read-aloud + print — timebox 45 min, cut if over
+  - "Read this stop" on the open stop only (Web Speech API, hidden when unsupported, validated Look/Ask only); print stylesheet with high-priority stops only.
   - _Requirements: 15.1–15.3_
 
 Skipped by decision: sound, persistent recent buildings, floorplan/3D/AR, an invented "scariest" ranking.

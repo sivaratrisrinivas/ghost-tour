@@ -23,18 +23,6 @@ export default function SummaryHeader({
         Ghost Tour
       </Link>
       <h1 className="mt-2 text-2xl font-bold text-slate-50">{label || "Selected building"}</h1>
-      <p className="mt-1 text-sm text-slate-400">
-        BBL {bbl} · BIN {bin}
-        {summary.hpdOnlineUrl && (
-          <>
-            {" · "}
-            <TextLink href={summary.hpdOnlineUrl} external>
-              HPD Online
-            </TextLink>
-          </>
-        )}
-      </p>
-
       {summary.notices.length > 0 && (
         <ul className="mt-3 flex flex-col gap-2">
           {summary.notices.map((n) => (
@@ -46,7 +34,18 @@ export default function SummaryHeader({
       )}
 
       <Disclosure className="mt-4" summary={<>{summary.totalRecords} city {summary.totalRecords === 1 ? "record" : "records"} checked</>}>
-        <ul className="mt-1 flex flex-col gap-1 text-sm text-slate-300">
+        <p className="mt-1 text-sm text-slate-400">
+          BBL {bbl} · BIN {bin}
+          {summary.hpdOnlineUrl && (
+            <>
+              {" · "}
+              <TextLink href={summary.hpdOnlineUrl} external>
+                HPD Online
+              </TextLink>
+            </>
+          )}
+        </p>
+        <ul className="mt-2 flex flex-col gap-1 text-sm text-slate-300">
           {summary.datasets.map((d) => (
             <li key={d.dataset}>
               <TextLink href={d.pageUrl} external>

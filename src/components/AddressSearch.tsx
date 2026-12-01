@@ -10,7 +10,7 @@ type State =
   | { kind: "idle" }
   | { kind: "loading" }
   | { kind: "results"; candidates: BuildingCandidate[] }
-  | { kind: "error"; message: string };
+  | { kind: "error"; message: string; lookupDown?: boolean };
 
 export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }) {
   const [q, setQ] = useState("");
@@ -41,6 +41,7 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
         setState({
           kind: "error",
           message: "The city's address lookup isn't answering right now. Try again, or use a demo address below.",
+          lookupDown: true,
         });
         return;
       }
@@ -131,7 +132,8 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
         )}
       </div>
 
-      <DemoLinks demos={demos} />
+      {/* R16.2: the demo list is a way out when the lookup is down, not something to read every time. */}
+      {state.kind === "error" && state.lookupDown && <DemoLinks demos={demos} />}
     </section>
   );
 }

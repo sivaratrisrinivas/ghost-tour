@@ -136,12 +136,21 @@ EARS patterns used: Ubiquitous ("THE SYSTEM SHALL"), Event-driven ("WHEN … THE
 ## R14. Motion and data view (task 28)
 14.1 THE SYSTEM SHALL animate only the card entrance, the current-stop flashlight glow, the "Done looking" checkmark and the lantern swing, and nothing SHALL block a tap while it moves.
 14.2 WHERE the user prefers reduced motion, THE SYSTEM SHALL turn all of these animations off (R7.2).
-14.3 THE SYSTEM SHALL show, per stop, a bar of open versus not-open records and, when a record is open, a marker for the oldest open record on the stop's date range; every number and position SHALL come from `StopFacts` through a pure function in `lib/tour`, never computed in the UI.
+14.3 THE SYSTEM SHALL show, per stop, a bar of open versus not-open records; every position SHALL come from `StopFacts` through a pure function in `lib/tour`, never computed in the UI. (The oldest-open marker was cut in task 29: the facts line already states it.)
 14.4 WHILE the tour loads, THE SYSTEM SHALL show skeleton stop cards (R5.10).
 14.5 WHEN no rule produces a stop, THE SYSTEM SHALL show an illustrated empty state with the R5.8 text.
 14.6 WHEN the user has typed 3 or more characters and paused, THE SYSTEM SHALL suggest buildings from `/api/resolve`, discarding answers to older keystrokes.
 
 ## R15. Read-aloud and print (task 29)
-15.1 WHERE the browser supports the Web Speech API, THE SYSTEM SHALL offer "Read this stop" on each stop and "Read the tour" once, and SHALL hide both where it is not supported.
+15.1 WHERE the browser supports the Web Speech API, THE SYSTEM SHALL offer "Read this stop" on the open stop, and SHALL hide it where it is not supported. ("Read the tour" was cut in task 29: one stop at a time.)
 15.2 THE SYSTEM SHALL read only the stop's area and its validated Look and Ask text, and a second tap SHALL stop reading.
 15.3 WHEN the tour is printed, THE SYSTEM SHALL print only high-priority stops, on a light background, without the guided-tour and form controls, and SHALL say that only high-priority stops are printed.
+
+## R16. Focus: one core thing per screen (task 29)
+**User story:** As a renter with 10 minutes and a broker waiting, I want each screen to show one thing to do, so that I reach the script without reading around it.
+
+16.1 THE home screen SHALL lead with the address search, and a renter SHALL reach a tour in at most 2 taps after typing (pick a suggestion), or 1 tap from the demo link.
+16.2 THE home screen SHALL show the demo-building list only when the address lookup fails (R1.5); otherwise one demo link.
+16.3 WHILE JavaScript is running, THE tour screen SHALL keep only the current stop open; other stops SHALL show their title row and open on tap; "Done looking" SHALL open the next stop that is not cleared.
+16.4 THE SYSTEM SHALL NOT show the same fact twice on a card, and SHALL keep building identifiers (BBL, BIN, HPD Online) inside the "records checked" disclosure (R5.4).
+16.5 THE tour screen SHALL NOT move focus or open the keyboard on load.

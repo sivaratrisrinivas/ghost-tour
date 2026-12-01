@@ -5,7 +5,6 @@ import FlatForm from "@/components/FlatForm";
 import GuidedTour, { ProgressBar } from "@/components/GuidedTour";
 import StopCard from "@/components/StopCard";
 import SummaryHeader from "@/components/SummaryHeader";
-import TextLink from "@/components/TextLink";
 import { Shell } from "@/components/TourMessage";
 import { loadTour } from "./load-tour";
 
@@ -23,12 +22,6 @@ export default async function TourPage(props: PageProps<"/tour">) {
         <p role="status" className="mt-3 rounded-lg border border-slate-600 bg-slate-800/60 p-3 text-base text-slate-200">
           Apt {tour.flat.apt}: {tour.flat.note}
         </p>
-      )}
-
-      {stops.length > 0 && (
-        <TextLink href="#comebacks-heading" tap className="mt-4 text-base">
-          Broker brushing it off? Jump to what to say ↓
-        </TextLink>
       )}
 
       {stops.length === 0 ? (
