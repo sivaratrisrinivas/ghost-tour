@@ -6,6 +6,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { BuildingCandidate } from "@/lib/data/geosearch";
 import { HPD_DATASET, fetchHpd, hpdBuildingId, normalizeHpd } from "@/lib/data/hpd-violations";
+import { DOB_DATASET, fetchDob, normalizeDob } from "@/lib/data/dob-complaints";
 import { NYC311_DATASET, fetch311, normalize311 } from "@/lib/data/nyc311";
 import { ROW_LIMIT, datasetUpdatedAt, type FetchLike, type Row } from "@/lib/data/socrata";
 import { DATASETS, datasetPageUrl, type DatasetId, type EvidenceRecord } from "@/lib/tour/types";
@@ -33,8 +34,8 @@ export interface RecordBundle {
   hpdBuildingId: string | null;
 }
 
-/** Datasets currently wired in. DOB (eabe-havv) is added in task 12. */
-export const ACTIVE_DATASETS: DatasetId[] = [HPD_DATASET, NYC311_DATASET];
+/** Datasets wired in, in display order. */
+export const ACTIVE_DATASETS: DatasetId[] = [HPD_DATASET, NYC311_DATASET, DOB_DATASET];
 
 // ---------- fixtures ----------
 
@@ -67,12 +68,15 @@ export async function findFixture(b: Pick<Building, "bbl" | "bin">, root = FIXTU
   return index.find((e) => e.bin === b.bin && e.bbl === b.bbl) ?? null;
 }
 
-function normalizeFor(dataset: DatasetId, rows: Row[]): EvidenceRecord[] {
+/** `now` is the 5-year cutoff reference for DOB, whose window is applied in code. */
+function normalizeFor(dataset: DatasetId, rows: Row[], now: Date): EvidenceRecord[] {
   switch (dataset) {
     case HPD_DATASET:
       return normalizeHpd(rows);
     case NYC311_DATASET:
       return normalize311(rows);
+    case DOB_DATASET:
+      return normalizeDob(rows, now);
     default:
       return [];
   }
@@ -93,7 +97,8 @@ export async function loadFixtureBundle(entry: FixtureIndexEntry, root = FIXTURE
     } catch {
       ok = false;
     }
-    const recs = normalizeFor(ds, rows);
+    // Use the capture time, so saved DOB records do not age out of the window.
+    const recs = normalizeFor(ds, rows, new Date(meta.savedAt));
     if (ds === HPD_DATASET) hpdId = hpdBuildingId(rows);
     records.push(...recs);
     datasets.push(status(ds, { ok, count: recs.length, truncated: rows.length >= ROW_LIMIT, updatedAt: meta.updatedAt[ds] ?? null, error: ok ? undefined : "not in saved set" }));
@@ -108,11 +113,13 @@ function status(dataset: DatasetId, s: Omit<DatasetStatus, "dataset" | "name" | 
 }
 
 async function loadLiveBundle(b: Building, now: Date, fetchImpl?: FetchLike): Promise<RecordBundle> {
-  const [hpd, s311, hpdUpdated, s311Updated] = await Promise.allSettled([
+  const [hpd, s311, dob, hpdUpdated, s311Updated, dobUpdated] = await Promise.allSettled([
     fetchHpd(b.bbl, now, fetchImpl),
     fetch311(b.bbl, now, fetchImpl),
+    fetchDob(b.bin, now, fetchImpl),
     datasetUpdatedAt(HPD_DATASET, fetchImpl),
     datasetUpdatedAt(NYC311_DATASET, fetchImpl),
+    datasetUpdatedAt(DOB_DATASET, fetchImpl),
   ]);
   const updated = (r: PromiseSettledResult<string | null>) => (r.status === "fulfilled" ? r.value : null);
   const records: EvidenceRecord[] = [];
@@ -132,6 +139,7 @@ async function loadLiveBundle(b: Building, now: Date, fetchImpl?: FetchLike): Pr
   };
   add(HPD_DATASET, hpd, hpdUpdated);
   add(NYC311_DATASET, s311, s311Updated);
+  add(DOB_DATASET, dob, dobUpdated);
   return {
     records,
     datasets,

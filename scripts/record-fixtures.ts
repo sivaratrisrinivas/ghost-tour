@@ -7,9 +7,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { GEOSEARCH_URL, parseGeoSearch } from "@/lib/data/geosearch";
+import { dobQueryParams } from "@/lib/data/dob-complaints";
 import { hpdQueryParams } from "@/lib/data/hpd-violations";
 import { nyc311QueryParams } from "@/lib/data/nyc311";
-import { ROW_LIMIT, datasetUpdatedAt, soqlString, sodaQuery } from "@/lib/data/socrata";
+import { datasetUpdatedAt, sodaQuery } from "@/lib/data/socrata";
 import type { FixtureIndexEntry, FixtureMeta } from "@/lib/data/source";
 
 const ROOT = path.join(process.cwd(), "fixtures", "golden");
@@ -23,13 +24,8 @@ async function record(slug: string, address: string, now: Date): Promise<Fixture
   const [hpd, s311, dob] = await Promise.all([
     sodaQuery("wvxf-dwi5", hpdQueryParams(c.bbl, now)),
     sodaQuery("erm2-nwe9", nyc311QueryParams(c.bbl, now)),
-    // DOB dates are MM/DD/YYYY text, so the 5-year filter happens in code (task 12).
-    sodaQuery("eabe-havv", {
-      $select: "complaint_number,bin,date_entered,complaint_category,status,disposition_date",
-      $where: `bin=${soqlString(c.bin)}`,
-      $order: "complaint_number DESC",
-      $limit: String(ROW_LIMIT),
-    }),
+    // DOB dates are MM/DD/YYYY text; the exact 5-year cutoff is applied in normalizeDob.
+    sodaQuery("eabe-havv", dobQueryParams(c.bin, now)),
   ]);
   const meta: FixtureMeta = {
     savedAt: now.toISOString(),

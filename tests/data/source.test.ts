@@ -54,6 +54,7 @@ describe("loadRecords, live mode", () => {
     expect(b.datasets.map((d) => [d.dataset, d.ok, d.updatedAt])).toEqual([
       ["wvxf-dwi5", true, "2026-11-30T16:01:16.000Z"],
       ["erm2-nwe9", true, "2026-11-30T16:01:16.000Z"],
+      ["eabe-havv", true, "2026-11-30T16:01:16.000Z"],
     ]);
   });
 

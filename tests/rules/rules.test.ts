@@ -8,6 +8,7 @@ import { goldenRecords, rec } from "./golden-records";
 const rule = (id: RuleId) => RULES.find((r) => r.id === id)!;
 const HPD = "wvxf-dwi5";
 const S311 = "erm2-nwe9";
+const DOB = "eabe-havv";
 
 /** Positive and negative matcher examples, all real fixture rows (design.md §4.2). */
 const EXAMPLES: Partial<Record<RuleId, { yes: [string, string, string][]; no: [string, string, string][] }>> = {
@@ -23,6 +24,7 @@ const EXAMPLES: Partial<Record<RuleId, { yes: [string, string, string][]; no: [s
       [S311, "64395413", "311 UNSANITARY CONDITION — MOLD"],
     ],
     no: [
+      [DOB, "2379160", "DOB 23 sidewalk shed"],
       [HPD, "16102814", "roach infestation"],
       [HPD, "19383649", "lead-based paint hazard"],
       [HPD, "17794183", "paint walls a light color"],
@@ -38,6 +40,7 @@ const EXAMPLES: Partial<Record<RuleId, { yes: [string, string, string][]; no: [s
       [HPD, "18510787", "provide an adequate supply of heat"],
       [HPD, "19044457", "provide hot water at all fixtures"],
       [S311, "69616124", "311 HEAT/HOT WATER — APARTMENT ONLY"],
+      [DOB, "2389886", "DOB 58 Boiler: Defective/Inoperative/No Permit"],
     ],
     no: [
       [HPD, "15112771", "paint metal heat riser (a paint order)"],
@@ -45,6 +48,7 @@ const EXAMPLES: Partial<Record<RuleId, { yes: [string, string, string][]; no: [s
       [HPD, "16102814", "roach infestation"],
       [S311, "70641706", "311 PLUMBING — WATER SUPPLY"],
       [S311, "62132639", "311 GENERAL — COOKING GAS"],
+      [DOB, "2451583", "DOB 59 electrical wiring (not a boiler)"],
     ],
   },
   pests: {
@@ -87,6 +91,8 @@ const EXAMPLES: Partial<Record<RuleId, { yes: [string, string, string][]; no: [s
       [S311, "68764201", "311 SAFETY — SMOKE DETECTOR"],
       [S311, "62132639", "311 GENERAL — COOKING GAS"],
       [S311, "63077365", "311 APPLIANCE — ELECTRIC/GAS RANGE"],
+      [DOB, "2451583", "DOB 59 Electrical Wiring: Defective/Exposed"],
+      [DOB, "2335236", "DOB 65 Gas Hook-Up/Piping Illegal or Defective"],
     ],
     no: [
       [HPD, "18510787", "heat supply order mentioning gas or electrical heating"],
@@ -95,6 +101,8 @@ const EXAMPLES: Partial<Record<RuleId, { yes: [string, string, string][]; no: [s
       [HPD, "16102814", "roach infestation"],
       [S311, "69616124", "311 HEAT/HOT WATER"],
       [S311, "69827113", "311 UNSANITARY CONDITION — PESTS"],
+      [DOB, "2454201", "DOB 6S elevator"],
+      [DOB, "2389886", "DOB 58 boiler (a heat record)"],
     ],
   },
 };
@@ -232,4 +240,19 @@ describe("runRules on the golden set", () => {
       for (const s of stops) expect(validateStop(s)).toEqual({ ok: true });
     });
   }
+});
+
+describe("DOB code mapping", () => {
+  it("maps only codes that the official DOB table labels", async () => {
+    const { DOB_CATEGORIES } = await import("@/lib/data/dob-categories");
+    const { DOB_RULE_CODES } = await import("@/lib/rules/rules");
+    for (const codes of Object.values(DOB_RULE_CODES)) for (const c of codes) expect(DOB_CATEGORIES[c]).toBeTruthy();
+  });
+
+  it("does not match a DOB record without a category, or a code on another dataset", () => {
+    const dob = rec(DOB, "2451583");
+    const r = rule("electrical-fire-gas");
+    expect(r.matches({ ...dob, dobCategory: undefined })).toBe(false);
+    expect(r.matches({ ...rec(HPD, "16102814"), dobCategory: "59" })).toBe(false);
+  });
 });

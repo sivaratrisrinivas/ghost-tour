@@ -71,7 +71,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
 
 ## Day 3 (Dec 3) — finish MVP, style, deploy (≈4.5 h). Feature freeze at end of day.
 
-- [ ] 12. DOB complaints — timebox 90 min, cut if over
+- [x] 12. DOB complaints — timebox 90 min, cut if over
   - Extract category codes from the official PDF into `dob-categories.ts` (only codes present in the PDF).
   - `lib/data/dob-complaints.ts` (BIN query, `MM/DD/YYYY` parsing, 5-year filter in code).
   - Map verified codes into `leaks-mold`, `heat-hot-water`, `electrical-fire-gas`; update fixtures and `expected.json`.

@@ -1,5 +1,6 @@
 /** Real evidence records from the golden-set fixtures, loaded through the same normalizers as the app. */
 import { readFileSync } from "node:fs";
+import { normalizeDob } from "@/lib/data/dob-complaints";
 import { normalizeHpd } from "@/lib/data/hpd-violations";
 import { normalize311 } from "@/lib/data/nyc311";
 import type { EvidenceRecord } from "@/lib/tour/types";
@@ -17,7 +18,12 @@ function rows(slug: string, dataset: string) {
 }
 
 export function goldenRecords(slug: string): EvidenceRecord[] {
-  return [...normalizeHpd(rows(slug, "wvxf-dwi5")), ...normalize311(rows(slug, "erm2-nwe9"))];
+  const savedAt = new Date(JSON.parse(readFileSync(`fixtures/golden/${slug}/meta.json`, "utf8")).savedAt);
+  return [
+    ...normalizeHpd(rows(slug, "wvxf-dwi5")),
+    ...normalize311(rows(slug, "erm2-nwe9")),
+    ...normalizeDob(rows(slug, "eabe-havv"), savedAt),
+  ];
 }
 
 const ALL = GOLDEN_SLUGS.flatMap(goldenRecords);

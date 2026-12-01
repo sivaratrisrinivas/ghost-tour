@@ -15,6 +15,9 @@ const SUMMARIES = [
   "ELECTRIC — WIRING",
   "GENERAL — COOKING GAS",
   "Rodent — Rat Sighting",
+  "Plumbing: Defective/Leaking/Not Maintained",
+  "Boiler: Defective/Inoperative/No Permit",
+  "Electrical Wiring: Defective/Exposed In Progress",
   "",
 ];
 
@@ -22,7 +25,7 @@ export const isoDate = fc
   .date({ min: new Date("2015-01-01T00:00:00Z"), max: new Date("2026-12-31T00:00:00Z"), noInvalidDate: true })
   .map((d) => d.toISOString().slice(0, 10));
 
-const dataset = fc.constantFrom<DatasetId>("wvxf-dwi5", "erm2-nwe9");
+const dataset = fc.constantFrom<DatasetId>("wvxf-dwi5", "erm2-nwe9", "eabe-havv");
 
 /** A well-formed evidence record as the normalizers produce it. */
 export const evidenceRecord: fc.Arbitrary<EvidenceRecord> = fc
@@ -33,8 +36,9 @@ export const evidenceRecord: fc.Arbitrary<EvidenceRecord> = fc
     open: fc.boolean(),
     summary: fc.constantFrom(...SUMMARIES),
     hpdClass: fc.constantFrom("A", "B", "C", "I", undefined),
+    dobCategory: fc.constantFrom("94", "58", "59", "65", "6S", "05", undefined),
   })
-  .map(({ dataset, id, date, open, summary, hpdClass }) => {
+  .map(({ dataset, id, date, open, summary, hpdClass, dobCategory }) => {
     const [complaintType, descriptor] = summary.includes(" — ") ? summary.split(" — ") : [undefined, undefined];
     return {
       dataset,
@@ -46,6 +50,7 @@ export const evidenceRecord: fc.Arbitrary<EvidenceRecord> = fc
       sourceUrl: recordUrl(dataset, id),
       ...(dataset === "wvxf-dwi5" && hpdClass ? { hpdClass } : {}),
       ...(dataset === "erm2-nwe9" && complaintType ? { complaintType, descriptor } : {}),
+      ...(dataset === "eabe-havv" && dobCategory ? { dobCategory } : {}),
     } as EvidenceRecord;
   });
 

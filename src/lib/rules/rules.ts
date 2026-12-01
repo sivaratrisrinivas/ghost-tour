@@ -23,6 +23,28 @@ function text(v: unknown): string {
   return typeof v === "string" ? v.toUpperCase() : "";
 }
 
+/**
+ * DOB complaint category codes per rule. Each label was checked against the official DOB table
+ * in src/lib/data/dob-categories.ts; codes whose label doesn't name the condition are left out.
+ */
+export const DOB_RULE_CODES = {
+  /** 94 Plumbing: Defective/Leaking/Not Maintained */
+  "leaks-mold": new Set(["94"]),
+  /** 58 Boiler: Defective/Inoperative/No Permit */
+  "heat-hot-water": new Set(["58"]),
+  /**
+   * 3A Unlicensed/ILLEGAL/Improper Electrical Work in Progress, 52 Sprinkler System Inadequate,
+   * 56 Boiler: Fumes/Smoke/Carbon Monoxide, 59 Electrical Wiring: Defective/Exposed In Progress,
+   * 60 Electrical Work: Improper, 61 Electrical Work: Unlicensed, In-Progress,
+   * 65 Gas Hook-Up/Piping Illegal or Defective
+   */
+  "electrical-fire-gas": new Set(["3A", "52", "56", "59", "60", "61", "65"]),
+} as const;
+
+function dobIn(r: EvidenceRecord, codes: ReadonlySet<string>): boolean {
+  return r.dataset === "eabe-havv" && typeof r.dobCategory === "string" && codes.has(r.dobCategory.toUpperCase());
+}
+
 function plural(n: number, one: string, many: string): string {
   return `${n} ${n === 1 ? one : many}`;
 }
@@ -43,7 +65,7 @@ function matchesLeak(r: EvidenceRecord): boolean {
       (type === "PLUMBING" && /LEAK|DAMP/.test(desc))
     );
   }
-  return false; // DOB codes are mapped in task 12, only once verified against the PDF.
+  return dobIn(r, DOB_RULE_CODES["leaks-mold"]);
 }
 
 // ---------- heat-hot-water ----------
@@ -62,7 +84,7 @@ function matchesHeat(r: EvidenceRecord): boolean {
     const type = text(r.complaintType);
     return type === "HEAT/HOT WATER" || (type === "PLUMBING" && HEAT_311_PLUMBING.has(text(r.descriptor)));
   }
-  return false;
+  return dobIn(r, DOB_RULE_CODES["heat-hot-water"]);
 }
 
 /** At this many heat-season records, no-heat looks like a pattern rather than a one-off. */
@@ -116,7 +138,7 @@ function matchesElectrical(r: EvidenceRecord): boolean {
     const allowed = ELEC_311.get(text(r.complaintType));
     return allowed === "any" || (allowed !== undefined && allowed.has(text(r.descriptor)));
   }
-  return false;
+  return dobIn(r, DOB_RULE_CODES["electrical-fire-gas"]);
 }
 
 // ---------- rule table (order = tie-break order, R3.7) ----------

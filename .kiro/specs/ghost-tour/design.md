@@ -57,7 +57,7 @@ Each fetcher exports a pure `normalize<Dataset>(rows): EvidenceRecord[]` (unit-t
 |---|---|---|---|---|---|---|
 | HPD `wvxf-dwi5` | `bbl='…' AND (inspectiondate >= '<5y>' OR violationstatus='Open')` | `violationid` | `inspectiondate` | `violationstatus` | `novdescription` | `hpdClass` from `class` |
 | 311 `erm2-nwe9` | `bbl='…' AND agency in('HPD','DOHMH') AND created_date >= '<5y>'` | `unique_key` | `created_date` | `status` | `complaint_type — descriptor` | `complaintType`, `descriptor` |
-| DOB `eabe-havv` | `bin='…'` then filter last 5 y in code (date is text `MM/DD/YYYY`, so SoQL range compare is unreliable) | `complaint_number` | parsed `date_entered` | `status` | category label from `dob-categories.ts`, or `Category <code>` if unknown | `dobCategory` |
+| DOB `eabe-havv` | `bin='…' AND (date_entered like '%/<year>' OR …)` for the 6 calendar years in the window, then the exact 5-year cutoff in code (date is text `MM/DD/YYYY`, so SoQL range compare is unreliable). Ordered by `complaint_number DESC`, re-sorted by date in code | `complaint_number` | parsed `date_entered` | `status` | category label from `dob-categories.ts`, or `Category <code>` if unknown | `dobCategory` |
 
 All queries: `$order=<date> DESC`, `$limit=2000`. If 2000 rows come back, `truncated: true`.
 
@@ -154,11 +154,11 @@ Matching runs on an uppercase haystack of `summary + complaintType + descriptor`
 
 | Rule | HPD violations (`novdescription`) | 311 (`complaint_type` / `descriptor`) | DOB (`complaint_category`) | Severity |
 |---|---|---|---|---|
-| `leaks-mold` | `/LEAK|MOLD|MOULD|PLASTER|WATER DAMAGE|DAMP|SEEP/` | `WATER LEAK`; `PAINT/PLASTER`; `UNSANITARY CONDITION / MOLD`; `PLUMBING` with leak-ish descriptor | codes for plumbing/leak from the PDF (e.g. "Plumbing – Defective/Leaking"), only once verified | high if any open, else medium |
-| `heat-hot-water` | `/\bHEAT\b|HOT WATER/` | `HEAT/HOT WATER`; `PLUMBING / RADIATOR`, `STEAM PIPE/RISER` | boiler codes from the PDF | high if ≥3 in heat season, else medium |
+| `leaks-mold` | `/LEAK|MOLD|MOULD|PLASTER|WATER DAMAGE|DAMP|SEEP/` | `WATER LEAK`; `PAINT/PLASTER`; `UNSANITARY CONDITION / MOLD`; `PLUMBING` with leak-ish descriptor | `94` Plumbing: Defective/Leaking/Not Maintained | high if any open, else medium |
+| `heat-hot-water` | `/\bHEAT\b|HOT WATER/` | `HEAT/HOT WATER`; `PLUMBING / RADIATOR`, `STEAM PIPE/RISER` | `58` Boiler: Defective/Inoperative/No Permit | high if ≥3 in heat season, else medium |
 | `pests` | `/ROACH|MICE|MOUSE|RAT\b|RATS|BEDBUG|BED BUG|VERMIN|PEST/` | `UNSANITARY CONDITION / PESTS`; `Rodent` | none | medium (high if any open) |
 | `class-c-open` | `hpdClass === 'C' && status === 'Open'` | none | none | high |
-| `electrical-fire-gas` | `/ELECTRIC|OUTLET|WIRING|GAS|SMOKE DETECTOR|CARBON MONOXIDE|FIRE/` | `ELECTRIC`; `SAFETY / SMOKE DETECTOR`, `CARBON MONOXIDE DETECTOR`, `FIRE ESCAPE`; `GENERAL / COOKING GAS` | electrical / gas / sprinkler codes from the PDF | high if any open, else medium |
+| `electrical-fire-gas` | `/ELECTRIC|OUTLET|WIRING|GAS|SMOKE DETECTOR|CARBON MONOXIDE|FIRE/` | `ELECTRIC`; `SAFETY / SMOKE DETECTOR`, `CARBON MONOXIDE DETECTOR`, `FIRE ESCAPE`; `GENERAL / COOKING GAS` | `3A`, `59`, `60`, `61` (electrical), `65` (gas piping), `56` (boiler fumes/CO), `52` (sprinkler) | high if any open, else medium |
 
 Exclusions to avoid false matches: `leaks-mold` ignores "HOT WATER"; `electrical-fire-gas` ignores "LEAD-BASED PAINT" and "FIREPLACE" is not special-cased (it is a fire-safety item). The rule test suite holds one positive and one negative example per matcher, taken from real fixture rows.
 

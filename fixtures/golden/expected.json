@@ -822,6 +822,9 @@
    "wvxf-dwi5:19383649"
   ],
   "electrical-fire-gas": [
+   "eabe-havv:2335235",
+   "eabe-havv:2335236",
+   "eabe-havv:2451583",
    "erm2-nwe9:56499388",
    "erm2-nwe9:56504947",
    "erm2-nwe9:56651548",
@@ -1117,6 +1120,7 @@
    "wvxf-dwi5:19369515"
   ],
   "heat-hot-water": [
+   "eabe-havv:2389886",
    "erm2-nwe9:53026820",
    "erm2-nwe9:53071135",
    "erm2-nwe9:53078628",
