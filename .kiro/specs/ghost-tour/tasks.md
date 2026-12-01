@@ -158,7 +158,7 @@ Feature freeze for tasks 23–25: end of Dec 3.
   - Strip duplicates: BBL/BIN/HPD Online move into the "records checked" disclosure; one meta row per card; the data view shrinks to one thin bar (its caption, marker and timeline repeated the facts line); jump link and apt autofocus go; the apt form is one compact row.
   - _Requirements: 16.1–16.5_
 
-- [ ] 30. Read-aloud + print — timebox 45 min, cut if over
+- [x] 30. Read-aloud + print — timebox 45 min, cut if over
   - "Read this stop" on the open stop only (Web Speech API, hidden when unsupported, validated Look/Ask only); print stylesheet with high-priority stops only.
   - _Requirements: 15.1–15.3_
 

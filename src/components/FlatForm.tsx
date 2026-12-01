@@ -7,7 +7,7 @@ import Form from "next/form";
  */
 export default function FlatForm({ bbl, bin, label, apt }: { bbl: string; bin: string; label: string; apt: string | null }) {
   return (
-    <Form action="/tour" scroll={false} className="mt-4 flex items-center gap-2">
+    <Form action="/tour" scroll={false} data-print="hide" className="mt-4 flex items-center gap-2">
       <input type="hidden" name="bbl" value={bbl} />
       <input type="hidden" name="bin" value={bin} />
       <input type="hidden" name="label" value={label} />

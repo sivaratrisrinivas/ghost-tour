@@ -27,14 +27,17 @@ export default async function TourPage(props: PageProps<"/tour">) {
       {stops.length === 0 ? (
         <EmptyState />
       ) : (
-        <GuidedTour bin={bin} order={stops.map((s) => s.ruleId)}>
-          <ol className="stop-list mt-6 flex flex-col gap-4">
-            {stops.map((s, i) => (
-              <StopCard key={s.ruleId} stop={s} n={i + 1} total={stops.length} building={{ bbl, bin, label, apt }} />
-            ))}
-          </ol>
-          <ProgressBar />
-        </GuidedTour>
+        <>
+          <p className="mt-6 hidden text-base font-semibold print:block">High-priority stops only.</p>
+          <GuidedTour bin={bin} order={stops.map((s) => s.ruleId)}>
+            <ol className="stop-list mt-6 flex flex-col gap-4">
+              {stops.map((s, i) => (
+                <StopCard key={s.ruleId} stop={s} n={i + 1} total={stops.length} building={{ bbl, bin, label, apt }} />
+              ))}
+            </ol>
+            <ProgressBar />
+          </GuidedTour>
+        </>
       )}
       <Comebacks comebacks={tour.comebacks} />
       <Disclaimer />

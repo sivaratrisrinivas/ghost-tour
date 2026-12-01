@@ -256,3 +256,26 @@ summary,
     scroll-behavior: auto !important;
   }
 }
+
+/* R15.3 print: high-priority stops only, dark on white, no controls. Closed stops print open. */
+@media print {
+  *,
+  *::before,
+  *::after {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+  [data-print="hide"],
+  .stop-list > li:not([data-severity="high"]) {
+    display: none !important;
+  }
+  .stop-card [hidden] {
+    display: block !important;
+  }
+  .stop-card {
+    break-inside: avoid;
+    border-color: #000 !important;
+  }
+}

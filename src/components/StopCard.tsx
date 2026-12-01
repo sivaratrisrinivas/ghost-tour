@@ -3,6 +3,7 @@ import EvidenceList from "@/components/EvidenceList";
 import { GuidedStop } from "@/components/GuidedTour";
 import Icon from "@/components/Icon";
 import OpenBar from "@/components/OpenBar";
+import ReadAloud from "@/components/ReadAloud";
 import { stopDomId } from "@/lib/tour/progress";
 import type { Stop } from "@/lib/tour/types";
 
@@ -67,6 +68,7 @@ export default function StopCard({
           </div>
         ))}
       </dl>
+      <ReadAloud area={stop.area} look={stop.look} ask={stop.ask} />
       <EvidenceList evidence={stop.evidence} ruleId={stop.ruleId} building={building} />
     </>
   );
