@@ -11,7 +11,7 @@ import { DATASETS, type EvidenceRecord, type Severity, type Stop } from "@/lib/t
 const SEVERITY_RANK: Record<Severity, number> = { high: 0, medium: 1, low: 2 };
 
 /** A record the engine can trust: traceable (R4.2) and with fields of the right type (R3.8). */
-function usable(r: unknown): r is EvidenceRecord {
+export function usable(r: unknown): r is EvidenceRecord {
   if (recordProblem(r)) return false;
   const x = r as Record<string, unknown>;
   return (
@@ -24,7 +24,7 @@ function usable(r: unknown): r is EvidenceRecord {
 }
 
 /** One copy per dataset + ID. If inputs disagree, keep a canonical one so output doesn't depend on order (R3.9). */
-function dedupe(records: EvidenceRecord[]): EvidenceRecord[] {
+export function dedupe(records: EvidenceRecord[]): EvidenceRecord[] {
   const byKey = new Map<string, { r: EvidenceRecord; json: string }>();
   for (const r of records) {
     const key = `${r.dataset}:${r.id}`;

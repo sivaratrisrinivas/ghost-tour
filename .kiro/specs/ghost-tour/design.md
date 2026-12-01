@@ -238,3 +238,23 @@ Arbitraries generate `EvidenceRecord`s from realistic pools (real summaries and 
 - `submission-guard.json`: `PreToolUse` on shell → `scripts/check-submission.sh --hook` (only acts on `git commit`; exit 2 blocks it). Also exposed as `npm run check:submission` and a `Manual` hook.
 
 Note: Kiro file hooks fire on agent-made changes, not manual edits. For manual edits, run `npm test` / `npm run golden` directly.
+
+## 11. "This flat" filter (task 23, R9)
+- `normalizeHpd` adds `apartment` and `story` (trimmed, verbatim, omitted when empty) to `EvidenceRecord`. The evidence list shows them ("Apt 154 · Story 1").
+- `parseApt(raw)` (`lib/tour/flat.ts`): trims, returns `null` unless it is 1–12 chars of `[A-Za-z0-9 /-]` (R9.6). It never reaches SoQL; filtering is in code.
+- `buildFlatStop(records, apt)` (pure, `lib/rules/flat.ts`): HPD records whose `apartment.trim().toUpperCase()` equals `apt.toUpperCase()`, deduped and sorted; `ruleId: "this-flat"`, `area: "This flat"`, `scope: "HPD violations for this unit"`; severity high if any open, else medium. Templates use `StopFacts` only and never print the apartment number, so the validator needs no new allowed numbers.
+- `assembleTour(..., { apt })` validates the flat stop like any other and puts it first. `tour.flat = { apt, note }`, where `note` is `"No unit-level records. The building stops still apply."` when nothing matched (R9.5), else `null`.
+- `StopId = RuleId | "this-flat"`. Tour and records links carry `apt`.
+- Golden: `golden-check.ts` adds a unit case `2182-barnes-ave-bronx@154`, compared like any building.
+
+## 12. Ghost age (task 24, R10)
+- `StopFacts` gains `asOf` (tour day, ISO), `oldestOpenDate` (ISO or `""`) and `winterStarts` (sorted start years of heat seasons with ≥1 record, among the 3 most recent seasons as of `asOf`). `winters = winterStarts.length`.
+- Heat season with start year Y runs Oct 1 Y – May 31 Y+1. The most recent season as of a date is the current one (Oct–May) or the one that ended in May (Jun–Sep).
+- `computeFacts(evidence, asOf)`. `validateStop(stop, asOf?)` recomputes all facts with `stop.facts.asOf` and, when `asOf` is given, rejects a stop computed for another day. `allowedNumbers` adds `winters` and both years of each season in `winterStarts` (derived from evidence dates).
+- Facts line: `"… (3 still open). Oldest still open: since Mar 2022."` Heat ask: `"… in 2 recent winters (2024–2025, 2025–2026)."` or `"none in the recent winters."`. Heat severity: high when `winters ≥ 2`.
+
+## 13. Broker comebacks (task 25, R11)
+- `lib/tour/comebacks.ts`, pure: `buildComebacks(stops) → Comeback[]` (`{ id, line, reply, stopArea | null }`), stored on `Tour`.
+- Target stop per line: "That was fixed" → stop with most open records, else the top stop; "All old buildings have that" → top stop; "We never had a heat problem" → `heat-hot-water`; "It's just dust" → `pests`, else `leaks-mold`; "The landlord is great" → stop with most open records.
+- Each reply is a question built from the target stop's facts, run through `validateText(reply, stop)`; no target or a failed check → `"No record either way, so just ask for proof."` (R11.4). Property test: every number and month-year in every reply is allowed by its target stop.
+- UI: an "If the broker says…" section with a `<details>` per line, so it works without JavaScript.

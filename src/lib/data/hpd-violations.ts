@@ -38,6 +38,8 @@ export function normalizeHpd(rows: Row[]): EvidenceRecord[] {
     if (!id || !date) continue;
     const status = str(row, "violationstatus");
     const cls = str(row, "class").toUpperCase();
+    const apartment = str(row, "apartment").trim();
+    const story = str(row, "story").trim();
     out.push({
       dataset: HPD_DATASET,
       id,
@@ -47,6 +49,8 @@ export function normalizeHpd(rows: Row[]): EvidenceRecord[] {
       summary: str(row, "novdescription"),
       sourceUrl: recordUrl(HPD_DATASET, id),
       ...(CLASSES.has(cls) ? { hpdClass: cls as HpdClass } : {}),
+      ...(apartment ? { apartment } : {}),
+      ...(story ? { story } : {}),
     });
   }
   return out;

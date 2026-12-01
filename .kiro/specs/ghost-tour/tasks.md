@@ -115,3 +115,21 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - `lib/ai/rephrase.ts`, `AI_POLISH` flag, 5 s timeout, validator + "no new tokens" gate, template fallback.
   - Property test: any AI output that adds a number is rejected.
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
+
+- [x]* 23. "This flat" filter — timebox 2 h, cut if over (user-requested, Dec 1)
+  - Keep HPD `apartment`/`story` on `EvidenceRecord`; `?apt=` input; "This flat" stop first, HPD-only, own template, validated.
+  - No-match note "No unit-level records. The building stops still apply." Golden case apt 154 at 2182 Barnes Ave.
+  - Property test: every record in the This-flat stop has that apartment.
+  - _Requirements: 9.1–9.7_
+
+- [ ]* 24. Ghost age fix — timebox 1 h, cut if over
+  - `oldestOpenDate` and `winters` in `StopFacts`, `computeFacts` and the validator recompute.
+  - Heat line shows the winters pattern; facts line adds "Oldest still open: since <Mon YYYY>". Month-year only.
+  - _Requirements: 10.1–10.5_
+
+- [ ]* 25. Broker comebacks — timebox 2 h, cut if over
+  - 5 broker lines, template replies from the target stop's facts, `validateText`, no number words, fallback line.
+  - Property test: every number and date in a reply is in the stop's evidence.
+  - _Requirements: 11.1–11.4_
+
+Feature freeze for tasks 23–25: end of Dec 3.

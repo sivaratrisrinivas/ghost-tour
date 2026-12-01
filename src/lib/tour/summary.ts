@@ -4,7 +4,7 @@
  */
 import { ROW_LIMIT } from "@/lib/data/socrata";
 import type { DatasetStatus, RecordBundle } from "@/lib/data/source";
-import { DATASETS, type DatasetId, type RuleId, type Stop } from "@/lib/tour/types";
+import { DATASETS, type DatasetId, type StopId, type Stop } from "@/lib/tour/types";
 
 export interface DatasetLine {
   dataset: DatasetId;
@@ -19,7 +19,7 @@ export interface DatasetLine {
 }
 
 export interface StopLine {
-  ruleId: RuleId;
+  ruleId: StopId;
   area: string;
   count: number;
 }

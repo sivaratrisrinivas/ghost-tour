@@ -10,6 +10,8 @@ export function EvidenceItem({ r }: { r: EvidenceRecord }) {
       <p className="text-sm text-slate-400">
         {DATASETS[r.dataset].short} · #{r.id} · {r.date}
         {r.status ? ` · ${r.status}` : ""}
+        {r.apartment ? ` · Apt ${r.apartment}` : ""}
+        {r.story ? ` · Story ${r.story}` : ""}
       </p>
       <p className="mt-1 break-words text-base text-slate-200">{r.summary || "(no description on the record)"}</p>
       <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block py-1 text-amber-300 underline underline-offset-4">
@@ -30,7 +32,7 @@ export default function EvidenceList({
 }: {
   evidence: EvidenceRecord[];
   ruleId: string;
-  building: { bbl: string; bin: string; label: string };
+  building: { bbl: string; bin: string; label: string; apt: string | null };
 }) {
   const p = evidencePreview(evidence);
   return (

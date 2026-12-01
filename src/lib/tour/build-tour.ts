@@ -3,9 +3,11 @@
  * `assembleTour` is pure. `buildTourForBuilding` adds the one I/O step (loading records).
  */
 import { runRules } from "@/lib/rules/engine";
+import { buildFlatStop } from "@/lib/rules/flat";
+import { FLAT_NO_MATCH } from "@/lib/tour/flat";
 import { summarize, type TourSummary } from "@/lib/tour/summary";
 import { validateStop } from "@/lib/tour/validate";
-import { DATASET_IDS, type DatasetId, type RuleId, type Stop } from "@/lib/tour/types";
+import { DATASET_IDS, type DatasetId, type RuleId, type Stop, type StopId } from "@/lib/tour/types";
 import type { Building, DatasetStatus, RecordBundle } from "@/lib/data/source";
 
 export interface Tour {
@@ -22,10 +24,17 @@ export interface Tour {
   generatedAt: string;
   /** Display-ready header data (R5.4–R5.7). */
   summary: TourSummary;
+  /** Set when the user named a flat (R9). `note` is the no-match text, or null when the flat stop is shown. */
+  flat: { apt: string; note: string | null } | null;
+}
+
+export interface TourOptions {
+  /** Already checked with parseApt. */
+  apt?: string | null;
 }
 
 export interface DroppedStop {
-  ruleId: RuleId;
+  ruleId: StopId;
   reason: string;
 }
 
@@ -33,9 +42,18 @@ export type DropLogger = (d: DroppedStop) => void;
 
 const logDrop: DropLogger = (d) => console.warn(`[tour] dropped stop ${d.ruleId}: ${d.reason}`);
 
-export function assembleTour(building: Building, bundle: RecordBundle, now: Date, log: DropLogger = logDrop): Tour {
+export function assembleTour(
+  building: Building,
+  bundle: RecordBundle,
+  now: Date,
+  log: DropLogger = logDrop,
+  opts: TourOptions = {},
+): Tour {
+  const apt = opts.apt ?? null;
+  const flatStop = apt ? buildFlatStop(bundle.records, apt) : null;
   const stops: Stop[] = [];
-  for (const stop of runRules(bundle.records)) {
+  // R9.3: the flat stop goes first, and is validated like every other stop.
+  for (const stop of [...(flatStop ? [flatStop] : []), ...runRules(bundle.records)]) {
     const v = validateStop(stop);
     if (v.ok) stops.push(stop);
     else log({ ruleId: stop.ruleId, reason: v.reason }); // R4.4
@@ -45,7 +63,8 @@ export function assembleTour(building: Building, bundle: RecordBundle, now: Date
   for (const r of bundle.records) if (r.dataset in countsByDataset) countsByDataset[r.dataset]++;
 
   const countsByRule: Partial<Record<RuleId, number>> = {};
-  for (const s of stops) countsByRule[s.ruleId] = s.facts.count;
+  for (const s of stops) if (s.ruleId !== "this-flat") countsByRule[s.ruleId] = s.facts.count;
+  const flatShown = stops.some((s) => s.ruleId === "this-flat");
 
   return {
     building,
@@ -58,6 +77,7 @@ export function assembleTour(building: Building, bundle: RecordBundle, now: Date
     hpdBuildingId: bundle.hpdBuildingId,
     generatedAt: now.toISOString(),
     summary: summarize(bundle, countsByDataset, stops),
+    flat: apt ? { apt, note: flatShown ? null : FLAT_NO_MATCH } : null,
   };
 }
 
@@ -65,6 +85,7 @@ export async function buildTourForBuilding(
   building: Building,
   load: (b: Building) => Promise<RecordBundle>,
   now = new Date(),
+  opts: TourOptions = {},
 ): Promise<Tour> {
-  return assembleTour(building, await load(building), now);
+  return assembleTour(building, await load(building), now, logDrop, opts);
 }

@@ -39,6 +39,9 @@ export interface EvidenceRecord {
   complaintType?: string;
   descriptor?: string;
   dobCategory?: string;
+  /** HPD only: apartment and story as on the record, trimmed (R9.1). */
+  apartment?: string;
+  story?: string;
 }
 
 /** Result of fetching one dataset for one building. */
@@ -54,6 +57,9 @@ export interface DatasetFetch {
 
 export const RULE_IDS = ["leaks-mold", "heat-hot-water", "pests", "class-c-open", "electrical-fire-gas"] as const;
 export type RuleId = (typeof RULE_IDS)[number];
+/** The unit-level stop from the "This flat" filter (design.md §11). Not a rule: it depends on the user's input. */
+export const FLAT_STOP_ID = "this-flat" as const;
+export type StopId = RuleId | typeof FLAT_STOP_ID;
 
 export type Severity = "high" | "medium" | "low";
 
@@ -69,8 +75,10 @@ export interface StopFacts {
 }
 
 export interface Stop {
-  ruleId: RuleId;
+  ruleId: StopId;
   area: string;
+  /** Optional label naming what the stop is built from, e.g. "HPD violations for this unit". */
+  scope?: string;
   icon: string;
   severity: Severity;
   /** e.g. "14 records, Mar 2022 – Jan 2026 (3 still open)" */

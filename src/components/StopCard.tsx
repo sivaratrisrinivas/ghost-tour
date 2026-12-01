@@ -18,7 +18,7 @@ export default function StopCard({
   stop: Stop;
   n: number;
   total: number;
-  building: { bbl: string; bin: string; label: string };
+  building: { bbl: string; bin: string; label: string; apt: string | null };
 }) {
   const sev = SEVERITY[stop.severity];
   return (
@@ -34,6 +34,12 @@ export default function StopCard({
         <Icon name={stop.icon} className="h-6 w-6 shrink-0 text-amber-300" />
         {stop.area}
       </h2>
+      {stop.scope && (
+        <p className="mt-1 text-sm font-medium text-amber-200">
+          {stop.scope}
+          {building.apt ? ` · Apt ${building.apt}` : ""}
+        </p>
+      )}
       <p className="mt-1 text-base text-slate-300">{stop.factsLine}</p>
       <dl className="mt-3 flex flex-col gap-3">
         <div className="rounded-lg bg-slate-800/60 p-3">

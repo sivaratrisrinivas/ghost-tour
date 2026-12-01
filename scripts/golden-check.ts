@@ -19,6 +19,9 @@ export interface GoldenDiff {
   ids: string[];
 }
 
+/** Unit-level golden cases (R9.7): only the "This flat" stop is compared, under "<slug>@<apt>". */
+export const GOLDEN_UNITS: readonly { slug: string; apt: string }[] = [{ slug: "2182-barnes-ave-bronx", apt: "154" }];
+
 export const EXPECTED_PATH = path.join(FIXTURE_ROOT, "expected.json");
 const SHOW = 10;
 
@@ -68,6 +71,13 @@ export async function currentGolden(root = FIXTURE_ROOT): Promise<{ golden: Gold
     golden[entry.slug] = Object.fromEntries(
       tour.stops.map((s) => [s.ruleId, s.evidence.map((r) => `${r.dataset}:${r.id}`).sort()]),
     );
+    for (const { apt } of GOLDEN_UNITS.filter((u) => u.slug === entry.slug)) {
+      const key = `${entry.slug}@${apt}`;
+      const unitTour = assembleTour(entry, bundle, new Date(entry.savedAt), (d) => dropped.push({ slug: key, ...d }), { apt });
+      golden[key] = Object.fromEntries(
+        unitTour.stops.filter((s) => s.ruleId === "this-flat").map((s) => [s.ruleId, s.evidence.map((r) => `${r.dataset}:${r.id}`).sort()]),
+      );
+    }
   }
   return { golden, dropped };
 }

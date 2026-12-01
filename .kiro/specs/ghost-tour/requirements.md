@@ -87,3 +87,31 @@ EARS patterns used: Ubiquitous ("THE SYSTEM SHALL"), Event-driven ("WHEN … THE
 8.4 WHEN the agent saves a file under `src/lib/data`, `src/lib/rules` or `src/lib/tour`, THE test hook SHALL run unit and property tests.
 8.5 WHEN the agent saves a file under `src/lib/rules`, THE golden hook SHALL run the golden-set check and report every stop that lost evidence.
 8.6 THE deployed app SHALL work on a phone for at least 3 golden-set addresses.
+
+## R9. "This flat" filter (optional, task 23)
+**User story:** As a renter viewing a specific unit, I want the records filed against that unit pulled out first, so that I check the flat I might live in, not just the building.
+
+9.1 THE SYSTEM SHALL keep the HPD `apartment` and `story` fields on each HPD evidence record, trimmed and otherwise verbatim, and omit them when empty.
+9.2 THE SYSTEM SHALL offer an optional "Which flat are you viewing?" input on the tour screen that sets the `apt` query parameter and works without JavaScript.
+9.3 WHEN `apt` is set and at least one HPD record's apartment equals it (case-insensitive, trimmed), THE SYSTEM SHALL show a "This flat" stop before all other stops, built only from those HPD records, labeled "HPD violations for this unit".
+9.4 THE "This flat" stop SHALL have its own facts and template text and SHALL pass the same validation as every other stop (R4).
+9.5 WHEN `apt` is set and no HPD record matches, THE SYSTEM SHALL show "No unit-level records. The building stops still apply." and SHALL never describe the unit as clean.
+9.6 IF `apt` is longer than 12 characters or contains characters other than letters, digits, spaces, `-` and `/`, THEN THE SYSTEM SHALL ignore it.
+9.7 THE golden set SHALL include apartment 154 at 2182 Barnes Ave as a unit-level case.
+
+## R10. Ghost age (optional, task 24)
+**User story:** As a renter, I want to see whether a problem keeps coming back and how long open violations have sat, so that I can tell a one-off from a pattern.
+
+10.1 THE SYSTEM SHALL derive, for every stop, the date of its oldest open record (`oldestOpenDate`) and the heat seasons (October–May), among the 3 most recent as of the tour date, that contain at least one of its records (`winters`).
+10.2 WHEN a stop has open records, THE SYSTEM SHALL add "Oldest still open: since <Mon YYYY>" to its facts line.
+10.3 THE `heat-hot-water` stop SHALL state the winters pattern (how many recent winters had records, and which) instead of the heat-season record count.
+10.4 THE SYSTEM SHALL show these dates as month-year or season years only, never as "N years" durations.
+10.5 THE validator SHALL recompute `oldestOpenDate` and `winters` from the stop's evidence and reject a stop whose values differ (R4.5).
+
+## R11. Broker comebacks (optional, task 25)
+**User story:** As a renter, when the broker brushes off a record, I want a polite question I can read out, backed by the record, so that I don't have to argue from memory.
+
+11.1 THE SYSTEM SHALL offer these broker lines: "That was fixed", "All old buildings have that", "We never had a heat problem", "It's just dust", "The landlord is great".
+11.2 WHEN the user taps a broker line, THE SYSTEM SHALL reveal a polite reply in question form, built from templates and the facts and evidence of the stop that line refers to, with no AI.
+11.3 THE SYSTEM SHALL pass every reply through `validateText` against that stop, and SHALL use no number words.
+11.4 IF no stop has evidence for a broker line, or its reply fails validation, THEN THE SYSTEM SHALL show "No record either way, so just ask for proof."

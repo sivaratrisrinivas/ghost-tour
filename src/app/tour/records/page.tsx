@@ -13,8 +13,8 @@ export default async function RecordsPage(props: PageProps<"/tour/records">) {
   const res = await loadTour(sp);
   if (!res.ok) return res.view;
 
-  const { tour, bbl, bin, label } = res;
-  const b = { bbl, bin, label };
+  const { tour, bbl, bin, label, apt } = res;
+  const b = { bbl, bin, label, apt };
   const ruleId = one(sp.stop);
   const stop = tour.stops.find((s) => s.ruleId === ruleId);
   if (!stop) {
@@ -31,7 +31,11 @@ export default async function RecordsPage(props: PageProps<"/tour/records">) {
         <Icon name={stop.icon} className="h-6 w-6 shrink-0 text-amber-300" />
         {stop.area}
       </h1>
-      <p className="mt-1 text-base text-slate-300">{label || "Selected building"}</p>
+      <p className="mt-1 text-base text-slate-300">
+        {label || "Selected building"}
+        {stop.scope && apt ? ` · Apt ${apt}` : ""}
+      </p>
+      {stop.scope && <p className="mt-1 text-sm font-medium text-amber-200">{stop.scope}</p>}
       <p className="mt-1 text-sm text-slate-400">{pg.rangeLine}</p>
 
       <ul className="mt-4 rounded-xl border border-slate-700 bg-slate-900/80 px-4">
