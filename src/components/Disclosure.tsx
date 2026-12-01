@@ -15,11 +15,11 @@ export default function Disclosure({
   summaryClassName?: string;
   className?: string;
 }) {
-  const shell = variant === "box" ? "rounded-field bg-surface-2/70 px-4" : "border-t border-hairline";
+  const shell = variant === "box" ? "rounded-field bg-surface-2/70 px-4 hover:bg-surface-2" : "border-t border-hairline";
   return (
     <details className={`group ${shell} ${className}`}>
       <summary
-        className={`flex min-h-12 cursor-pointer list-none items-center gap-3 py-2 text-[17px] font-medium [&::-webkit-details-marker]:hidden ${summaryClassName}`}
+        className={`flex min-h-12 cursor-pointer list-none items-center gap-3 py-2 text-[17px] font-medium [&::-webkit-details-marker]:hidden hover:text-ink ${summaryClassName}`}
       >
         {summary}
         <svg

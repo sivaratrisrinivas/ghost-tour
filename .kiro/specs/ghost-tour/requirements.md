@@ -164,3 +164,12 @@ EARS patterns used: Ubiquitous ("THE SYSTEM SHALL"), Event-driven ("WHEN … THE
 17.4 WHERE JavaScript is not available, THE SYSTEM SHALL render every stop card (each with its comebacks) and the closing content as one plain list.
 17.5 Moving forward SHALL bring the next card in from the right and Back from the left; the motion SHALL use only transform and opacity, never block a tap, restart cleanly when tapped mid-motion, and be off under reduced motion.
 17.6 THE visual system SHALL use the platform system font, a black canvas with raised surfaces, one lantern accent colour for the primary action, and severity named in text; every text colour pair SHALL meet WCAG AA (4.5:1).
+
+## R18. Web and mobile layouts (task 32, user-requested Dec 1)
+**User story:** As a renter preparing at a laptop the night before, or standing in the hallway with a phone, I want the same tour to fit the screen I'm on.
+
+18.1 AT widths of 1024 px and up, THE tour screen SHALL use two columns: a sticky sidebar with the building header, records disclosure, flat field and a stop navigator (one row per stop, ticks for cleared, the current stop marked), and the card column (readable width, at most about 680 px) with Back and the primary action inline under the card.
+18.2 BELOW 1024 px, THE tour screen SHALL keep the R17 phone layout (progress segments and the sticky bottom bar); the stop navigator and the segments SHALL never show at the same time.
+18.3 WHERE the device has a fine pointer that can hover, THE SYSTEM SHALL show hover states on buttons, rows and links and a pointer cursor on enabled buttons; touch devices SHALL get no hover states.
+18.4 WHILE JavaScript is running and focus is not in a text field, THE ← and → keys SHALL move to the previous and next card without marking anything cleared, and keyboard moves SHALL not animate.
+18.5 THE home screen SHALL scale its headline and centre its content on wide screens, keeping one primary action.

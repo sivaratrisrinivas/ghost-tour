@@ -316,3 +316,12 @@ Direction (user: "channel Jobs and Ive"; skill `apple-design`): one thing on the
 - Tap paths: home → suggestion → tour (1). Demo link → tour (1). Done, next → next card (1). Open card → broker line → reply (1). Open card → See the records → record (2). Any stop → its segment (1).
 
 Motion (cast first, skill `choreograph` rules from steering): lead = the incoming card, the only thing that moves on a step. Next: card enters from 24 px right + fade, 280 ms `cubic-bezier(0.23, 1, 0.32, 1)`; Back: from 24 px left. The outgoing card leaves at once (no exit), so a fast double tap just restarts the entrance from the new key. The bar, header and segments are static; the current segment changes colour only (150 ms). Tick on the closing card's rows draws in (existing `check-draw`). Lantern swing on the demo link stays. All inside `prefers-reduced-motion: no-preference`.
+
+## 20. Web and mobile layouts (task 32, R18)
+Skill `emil-design-eng` (via `ask-emil`): hover gated to hover-capable pointers (Tailwind v4 `hover:` already compiles to `@media (hover: hover)`), `cursor: pointer` restored on enabled buttons (v4 preflight sets `default`), no animation on keyboard-initiated moves.
+- `lg` (≥ 1024 px): `Shell wide` (max-w-6xl). Grid `320px | 1fr`, gap 3.5rem. Sidebar `sticky top-8`: SummaryHeader, FlatForm, flat note, `DeckNav`. Card column `max-w-[680px]`.
+- `DeckNav` (client, `hidden lg:block`, renders nothing before hydration): "N of M cleared", then one row per stop (tick or room icon, area, severity text for high) as buttons; current row `bg-surface` + `aria-current="step"`. Tapping a row = `go(id)`.
+- `DeckBar`: segments `lg:hidden`. Below `lg` it is the sticky material bar; at `lg` it is an inline row under the card (no background, no blur), Back on the left, primary button auto width on the right, with a quiet "← →" key hint.
+- Keys: `keydown` on window; ignored with modifiers, in inputs/textareas/selects and contenteditable. ← = `back()`, → = `next()` (moves only). Moves from keys set `dir = "key"`, which has no entrance class.
+- Home: wordmark top; at `lg` the headline section centres vertically, headline clamps up to 4.5rem, pitch max-w-lg, search max-w-xl.
+- Tap paths unchanged; desktop adds stop navigator row → that stop (1 click).

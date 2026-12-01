@@ -37,7 +37,7 @@ function EmptyIllustration() {
 /** R5.8, R4.6. Shown when no rule produced a stop. */
 export default function EmptyState() {
   return (
-    <section aria-labelledby="basics-heading" className="lantern-light mt-6 rounded-card bg-surface p-card ring-1 ring-white/[0.06]">
+    <section aria-labelledby="basics-heading" className="lantern-light mt-6 rounded-card lg:mt-0 bg-surface p-card ring-1 ring-white/[0.06]">
       <EmptyIllustration />
       <h2 id="basics-heading" className="title-lg mt-4">
         {BASICS_HEADING}

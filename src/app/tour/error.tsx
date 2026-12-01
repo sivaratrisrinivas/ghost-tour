@@ -17,7 +17,7 @@ export default function TourError({ error, retry }: { error: unknown; retry: () 
         <button
           type="button"
           onClick={() => retry()}
-          className="press min-h-12 rounded-full bg-accent px-6 text-[17px] font-semibold text-black"
+          className="press min-h-12 rounded-full bg-accent px-6 text-[17px] font-semibold text-black hover:bg-accent-hover"
         >
           Try again
         </button>

@@ -3,8 +3,9 @@ import Icon from "@/components/Icon";
 import TextLink from "@/components/TextLink";
 import { readFixtureIndex } from "@/lib/data/source";
 
-export function Shell({ children }: { children: React.ReactNode }) {
-  return <main className="safe-page mx-auto w-full max-w-xl flex-1">{children}</main>;
+/** Page frame. `wide` is the two-column tour (R18.1); everything else stays one readable column. */
+export function Shell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
+  return <main className={`safe-page mx-auto w-full flex-1 ${wide ? "max-w-xl lg:max-w-6xl lg:pt-12" : "max-w-xl"}`}>{children}</main>;
 }
 
 /** Full-page message for the error table in design.md §9, with demo links as a way out (R1.5). */

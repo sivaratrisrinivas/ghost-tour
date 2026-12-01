@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useContext, useState, useSyncExternalStore } from "react";
+import { createContext, useContext, useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
 import Icon from "@/components/Icon";
 import { END, clearedKey, nextStop, parseCleared, prevStop, stopDomId, stopNumber, toggleCleared } from "@/lib/tour/progress";
 
@@ -11,7 +11,8 @@ import { END, clearedKey, nextStop, parseCleared, prevStop, stopDomId, stopNumbe
  * `current` is a stop ID, or END for the closing card.
  */
 
-type Dir = "load" | "next" | "back";
+/** "key" moves (← →) never animate: they repeat fast and must feel instant (R18.4). */
+type Dir = "load" | "next" | "back" | "key";
 type StopMeta = { id: string; area: string; icon: string };
 
 type Guide = {
@@ -26,8 +27,8 @@ type Guide = {
   go: (id: string) => void;
   done: () => void;
   undo: (id: string) => void;
-  back: () => void;
-  next: () => void;
+  back: (d?: Dir) => void;
+  next: (d?: Dir) => void;
 };
 
 const GuideContext = createContext<Guide | null>(null);
@@ -104,23 +105,34 @@ export default function GuidedTour({ bin, stops, children }: { bin: string; stop
       move(nextStop(order, after, current) ?? END, "next");
     },
     undo: (id) => writeStorage(key, toggleCleared(order, cleared, id, false)),
-    back() {
+    back(d = "back") {
       const p = prevStop(order, current);
-      if (p) move(p, "back");
+      if (p) move(p, d);
     },
-    next() {
+    next(d = "next") {
+      if (current === END) return;
       const i = order.indexOf(current);
-      move(i >= 0 && i < order.length - 1 ? order[i + 1] : END, "next");
+      move(i < order.length - 1 ? order[i + 1] : END, d);
     },
   };
 
-  return (
-    <GuideContext.Provider value={guide}>
-      <div id="deck" className="scroll-mt-4">
-        {children}
-      </div>
-    </GuideContext.Provider>
-  );
+  // R18.4: ← and → step through the cards (moves only; nothing is marked cleared).
+  const onKey = useEffectEvent((e: KeyboardEvent) => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const t = e.target as HTMLElement | null;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === "ArrowLeft") guide.back("key");
+    else if (e.key === "ArrowRight") guide.next("key");
+    else return;
+    e.preventDefault();
+  });
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => onKey(e);
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, []);
+
+  return <GuideContext.Provider value={guide}>{children}</GuideContext.Provider>;
 }
 
 function useGuide(): Guide {
@@ -134,7 +146,7 @@ function Entrance({ show, children }: { show: boolean; children: React.ReactNode
   const g = useGuide();
   if (!g.ready) return <>{children}</>;
   return (
-    <div key={show ? g.step : "idle"} className={show && g.dir !== "load" ? "deck-in" : undefined} data-dir={g.dir}>
+    <div key={show ? g.step : "idle"} className={show && (g.dir === "next" || g.dir === "back") ? "deck-in" : undefined} data-dir={g.dir}>
       {children}
     </div>
   );
@@ -182,7 +194,7 @@ export function GuidedEnd({ children }: { children: React.ReactNode }) {
   if (!g.ready) return <>{children}</>;
   const total = g.order.length;
   return (
-    <section id="tour-end" hidden={!isCurrent} aria-labelledby="tour-end-title" data-print="hide" className="mt-4">
+    <section id="tour-end" hidden={!isCurrent} aria-labelledby="tour-end-title" data-print="hide" className="mt-4 lg:mt-0">
       <Entrance show={isCurrent}>
         <div className="lantern-light rounded-card bg-surface p-card ring-1 ring-white/[0.06]">
           <h2 id="tour-end-title" tabIndex={-1} className="title-lg focus:outline-none">
@@ -196,7 +208,7 @@ export function GuidedEnd({ children }: { children: React.ReactNode }) {
               const done = g.cleared.includes(s.id);
               return (
                 <li key={s.id} className="border-t border-hairline first:border-t-0">
-                  <button type="button" onClick={() => g.go(s.id)} className="flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left text-[17px] active:bg-surface-2">
+                  <button type="button" onClick={() => g.go(s.id)} className="flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left text-[17px] hover:bg-surface-2 active:bg-surface-2">
                     {done ? <Tick className="h-6 w-6 shrink-0 text-accent" /> : <Icon name={s.icon} className="h-6 w-6 shrink-0 text-ink-3" />}
                     <span className={`min-w-0 flex-1 ${done ? "text-ink-2" : "text-ink"}`}>{s.area}</span>
                     <span className="sr-only">{done ? ", cleared" : ", not cleared"}</span>
@@ -214,8 +226,9 @@ export function GuidedEnd({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * The deck bar (R17.1, R12.1): progress segments, Back and the one primary action, in thumb reach and
- * clear of the home indicator. Static on a step: only the segment colours change.
+ * The deck bar (R17.1, R12.1, R18.2). Below lg: a sticky bar in thumb reach, clear of the home
+ * indicator, with progress segments. At lg: an inline row under the card (the sidebar navigator
+ * replaces the segments). Static on a step: only the segment colours change.
  */
 export function DeckBar() {
   const g = useGuide();
@@ -226,10 +239,11 @@ export function DeckBar() {
   const lastOpen = !atEnd && !isCleared && nextStop(g.order, toggleCleared(g.order, g.cleared, g.current, true), g.current) === null;
   const canBack = prevStop(g.order, g.current) !== null;
 
-  const primary = "press flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[17px] font-semibold text-black";
+  const primary =
+    "press flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[17px] font-semibold text-black hover:bg-accent-hover lg:flex-none lg:px-8";
   return (
-    <div data-print="hide" className="material sticky bottom-0 z-10 -mx-5 mt-4 border-t border-white/[0.06] px-5 pt-0 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
-      <div className="flex gap-1.5" role="group" aria-label="Stops">
+    <div data-print="hide" className="deck-bar material sticky bottom-0 z-10 -mx-5 mt-4 border-t border-white/[0.06] px-5 pt-0 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] md:bottom-4 md:mx-0 md:rounded-[1.75rem] md:border md:px-4 md:pb-3 md:shadow-2xl md:shadow-black/60">
+      <div className="flex gap-1.5 lg:hidden" role="group" aria-label="Stops">
         {g.stops.map((s, i) => {
           const on = s.id === g.current;
           const done = g.cleared.includes(s.id);
@@ -240,9 +254,9 @@ export function DeckBar() {
               onClick={() => g.go(s.id)}
               aria-current={on ? "step" : undefined}
               aria-label={`Stop ${i + 1}: ${s.area}${done ? ", cleared" : ""}`}
-              className="flex h-11 flex-1 items-center"
+              className="group flex h-11 flex-1 items-center"
             >
-              <span className={`segment block h-1 w-full rounded-full ${on ? "bg-ink" : done ? "bg-accent" : "bg-hairline"}`} />
+              <span className={`segment block h-1 w-full rounded-full ${on ? "bg-ink" : done ? "bg-accent" : "bg-hairline group-hover:bg-ink-3"}`} />
             </button>
           );
         })}
@@ -250,27 +264,70 @@ export function DeckBar() {
       <div className="flex items-center gap-3">
         <button
           type="button"
-          onClick={g.back}
+          onClick={() => g.back()}
           disabled={!canBack}
           aria-label="Previous stop"
-          className="press flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface-2 text-ink disabled:text-hairline"
+          className="press flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface-2 text-ink hover:bg-hairline disabled:text-hairline disabled:hover:bg-surface-2"
         >
           <Icon name="chevron-left" className="h-5 w-5" />
         </button>
         <p className="sr-only" aria-live="polite">
           {atEnd ? "End of the tour" : `Stop ${stopNumber(g.order, g.current)} of ${total}`}, {g.cleared.length} of {total} cleared
         </p>
+        <p aria-hidden="true" className="hidden flex-1 text-[13px] text-ink-3 lg:block">
+          <kbd className="rounded bg-surface-2 px-1.5 py-0.5 font-sans">←</kbd> <kbd className="rounded bg-surface-2 px-1.5 py-0.5 font-sans">→</kbd> to move between stops
+        </p>
         {atEnd ? (
           <Link href="/" className={primary}>
             Check another building
           </Link>
         ) : (
-          <button type="button" onClick={isCleared ? g.next : g.done} className={primary}>
+          <button type="button" onClick={isCleared ? () => g.next() : g.done} className={primary}>
             {isCleared ? "Next" : lastOpen ? "Done, finish" : "Done, next"}
             <Icon name="arrow-right" className="h-5 w-5" />
           </button>
         )}
       </div>
     </div>
+  );
+}
+
+/**
+ * Desktop stop navigator (R18.1): every stop at a glance in the sidebar, the current one marked.
+ * Hidden below lg (the segments do this job there) and before hydration (the plain list needs no navigator).
+ */
+export function DeckNav() {
+  const g = useGuide();
+  if (!g.ready || g.order.length === 0) return null;
+  const total = g.order.length;
+  return (
+    <nav aria-label="Stops" data-print="hide" className="mt-8 hidden lg:block">
+      <p className="eyebrow px-3 text-ink-3">
+        {g.cleared.length} of {total} cleared
+      </p>
+      <ol className="mt-2 flex flex-col gap-0.5">
+        {g.stops.map((s, i) => {
+          const on = s.id === g.current;
+          const done = g.cleared.includes(s.id);
+          return (
+            <li key={s.id}>
+              <button
+                type="button"
+                onClick={() => g.go(s.id)}
+                aria-current={on ? "step" : undefined}
+                className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[15px] ${
+                  on ? "bg-surface text-ink" : "text-ink-2 hover:bg-surface/60 hover:text-ink"
+                }`}
+              >
+                <span className="w-4 shrink-0 text-right text-[13px] tabular-nums text-ink-3">{i + 1}</span>
+                <span className="min-w-0 flex-1">{s.area}</span>
+                {done && <Tick className="h-5 w-5 shrink-0 text-accent" />}
+                <span className="sr-only">{done ? ", cleared" : ""}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }

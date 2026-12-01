@@ -17,7 +17,7 @@ export default function SummaryHeader({
 }) {
   return (
     <header>
-      <Link href="/" className="press -ml-1 inline-flex min-h-11 items-center gap-1 text-[17px] text-accent" data-print="hide">
+      <Link href="/" className="press -ml-1 inline-flex min-h-11 items-center gap-1 text-[17px] text-accent hover:text-accent-hover" data-print="hide">
         <Icon name="chevron-left" className="h-5 w-5" />
         Search
       </Link>
@@ -34,7 +34,7 @@ export default function SummaryHeader({
       )}
 
       <details className="group mt-1">
-        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-[15px] text-ink-2 [&::-webkit-details-marker]:hidden">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-[15px] text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
           {summary.totalRecords} city {summary.totalRecords === 1 ? "record" : "records"} checked
           <Icon name="chevron-down" className="h-4 w-4 text-ink-3 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
         </summary>

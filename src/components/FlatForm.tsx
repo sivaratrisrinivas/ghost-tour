@@ -32,7 +32,7 @@ export default function FlatForm({ bbl, bin, label, apt }: { bbl: string; bin: s
         defaultValue={apt ?? ""}
         className="min-w-0 flex-1 bg-transparent py-2 text-[17px] text-ink placeholder:text-ink-3 focus:outline-none"
       />
-      <button type="submit" className="press min-h-11 rounded-full bg-surface-2 px-5 text-[15px] font-semibold text-ink">
+      <button type="submit" className="press min-h-11 rounded-full bg-surface-2 px-5 text-[15px] font-semibold text-ink hover:bg-hairline">
         Show
       </button>
     </Form>

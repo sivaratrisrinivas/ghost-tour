@@ -17,6 +17,10 @@ Read before building or changing UI. Project rules; each has its reason and sour
 - **Icons are inline SVG in `src/components/Icon.tsx`. Never add an icon library.** Enforced by eslint `no-restricted-imports`.
   <!-- 2026-12-01: "No icon library." -->
 
+- **Design for phone and desktop together, not a phone app on a big screen.** Below 1024 px: one column, sticky bottom bar. From 1024 px: a sticky sidebar (building, apt, stop navigator) beside a card column of at most 680 px, controls inline under the card. Hover states only on hover-capable pointers.
+  Why: renters also prepare on a laptop the night before; a stretched phone layout wastes the screen.
+  <!-- 2026-12-01: "you are treating this as mobile app, treat it as a combination of mobile & web apps" -->
+
 ## Interaction
 
 - **Every core path takes at most 2 taps after typing; new UI never adds a tap to one.** Write the tap path in `.kiro/specs/ghost-tour/design.md` before building. Current paths: home → suggestion → tour; demo link → tour; Done, next → next card; open card → broker line → reply; open card → See the records → record; progress segment → that stop.

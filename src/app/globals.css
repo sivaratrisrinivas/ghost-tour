@@ -14,6 +14,7 @@
   --color-ink-2: #a1a1a6;
   --color-ink-3: #98989d;
   --color-accent: #ffb340;
+  --color-accent-hover: #ffc56b;
   --color-sev-high: #ff6961;
   --color-sev-medium: #ffd60a;
   --color-sev-low: #a1a1a6;
@@ -40,7 +41,7 @@ body {
 
 /* Large type tightens as it grows (skill apple-design §15). */
 .title-xl {
-  font-size: clamp(2.25rem, 9vw, 3rem);
+  font-size: clamp(2.25rem, 4vw + 1.25rem, 4.5rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
   font-weight: 700;
@@ -103,6 +104,29 @@ summary,
   transform: scale(0.97);
 }
 
+/* Pointer cursor on things you can click (Tailwind v4 preflight resets buttons to default). */
+button:not(:disabled),
+summary,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+ * R18.2: at lg the deck bar is an inline row under the card, not a sticky phone bar.
+ * Unlayered, so it wins over the phone utilities on the same element.
+ */
+@media (min-width: 64rem) {
+  .deck-bar.material {
+    position: static;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    border-top: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 /* Keyboard focus stays visible on the black canvas. */
 :focus-visible {
   outline: 2px solid var(--color-accent);
@@ -153,7 +177,15 @@ summary,
 
 /* Home: the lantern light falls from above across the whole page, with no edge. */
 .page-glow {
-  background: radial-gradient(120% 55% at 30% 0%, rgb(255 179 64 / 0.1), transparent 65%);
+  isolation: isolate;
+}
+.page-glow::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(90% 55% at 35% 0%, rgb(255 179 64 / 0.1), transparent 65%);
 }
 
 /* Checkmark tick (closing card rows). Without motion it is simply drawn. */

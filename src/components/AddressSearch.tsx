@@ -97,7 +97,7 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
             type="submit"
             disabled={state.kind === "loading"}
             aria-label={state.kind === "loading" ? "Searching" : "Find building"}
-            className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-black disabled:opacity-60"
+            className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-black hover:bg-accent-hover disabled:opacity-60"
           >
             {state.kind === "loading" ? (
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-black" />

@@ -170,4 +170,8 @@ Feature freeze for tasks 23–25: end of Dec 3.
   - Pure `comebacksFor`, `looseComebacks`, `prevStop` with tests.
   - _Requirements: 17.1–17.6_
 
+- [x] 32. Web + mobile layouts — timebox 1.5 h, cut if over
+  - Skill `ask-emil` → `emil-design-eng`. Two-column desktop tour with sticky sidebar navigator; phone layout unchanged below lg; hover-only-on-hover devices; ←/→ keys without animation; wide home.
+  - _Requirements: 18.1–18.5_
+
 Skipped by decision: sound, persistent recent buildings, floorplan/3D/AR, an invented "scariest" ranking.
