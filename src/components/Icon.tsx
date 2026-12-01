@@ -54,6 +54,18 @@ const PATHS: Record<string, React.ReactNode> = {
       <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
     </>
   ),
+  "arrow-right": <path d="M5 12h14M13 6l6 6-6 6" />,
+  "chevron-left": <path d="M15 5l-7 7 7 7" />,
+  "chevron-right": <path d="M9 5l7 7-7 7" />,
+  "chevron-down": <path d="M6 9l6 6 6-6" />,
+  speaker: (
+    <>
+      <path d="M4 10v4h4l5 4V6L8 10H4Z" />
+      <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+    </>
+  ),
+  stop: <rect x="7" y="7" width="10" height="10" rx="2" />,
+  quote: <path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6" />,
 };
 
 export default function Icon({ name, className = "h-5 w-5" }: { name: string; className?: string }) {

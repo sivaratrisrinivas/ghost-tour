@@ -12,10 +12,10 @@ export default async function TourMessage({ title, body, retryHref }: { title: s
   const demos = await readFixtureIndex();
   return (
     <Shell>
-      <Icon name="ghost" className="h-10 w-10 text-slate-400" />
-      <h1 className="mt-3 text-2xl font-bold text-slate-50">{title}</h1>
-      <p className="mt-3 text-lg text-slate-300">{body}</p>
-      <div className="mt-6 flex flex-col gap-3 text-lg">
+      <Icon name="ghost" className="ghost-float h-10 w-10 text-ink-3" />
+      <h1 className="title-lg mt-6">{title}</h1>
+      <p className="mt-3 text-[19px] leading-snug text-ink-2">{body}</p>
+      <div className="mt-6 flex flex-col gap-1 text-[17px]">
         {retryHref && (
           <TextLink href={retryHref} tap>
             Try again

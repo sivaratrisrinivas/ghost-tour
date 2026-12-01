@@ -154,3 +154,13 @@ EARS patterns used: Ubiquitous ("THE SYSTEM SHALL"), Event-driven ("WHEN … THE
 16.3 WHILE JavaScript is running, THE tour screen SHALL keep only the current stop open; other stops SHALL show their title row and open on tap; "Done looking" SHALL open the next stop that is not cleared.
 16.4 THE SYSTEM SHALL NOT show the same fact twice on a card, and SHALL keep building identifiers (BBL, BIN, HPD Online) inside the "records checked" disclosure (R5.4).
 16.5 THE tour screen SHALL NOT move focus or open the keyboard on load.
+
+## R17. Card deck redesign (task 31, user-requested Dec 1)
+**User story:** As a renter in a hallway, I want one card at a time that holds everything for that stop (where to look, what to ask, what to say back to the broker), so that I never scroll around the page looking for the next thing.
+
+17.1 WHILE JavaScript is running, THE tour screen SHALL show exactly one stop card at a time, with a sticky bottom bar holding "Back", a primary "Done, next" button and a progress row of one segment per stop. (Supersedes R12.1–12.3 and R16.3: closed stops no longer render as title rows; a progress segment opens its stop.)
+17.2 EACH stop card SHALL include the broker comebacks whose reply is built from that stop (R11), under "If the broker says…". Comebacks with no backing stop SHALL appear on the closing card.
+17.3 WHEN every stop is cleared, or the user goes past the last stop, THE SYSTEM SHALL show a closing card with the cleared count, a row per stop that reopens it, the unattached comebacks and the disclaimer.
+17.4 WHERE JavaScript is not available, THE SYSTEM SHALL render every stop card (each with its comebacks) and the closing content as one plain list.
+17.5 Moving forward SHALL bring the next card in from the right and Back from the left; the motion SHALL use only transform and opacity, never block a tap, restart cleanly when tapped mid-motion, and be off under reduced motion.
+17.6 THE visual system SHALL use the platform system font, a black canvas with raised surfaces, one lantern accent colour for the primary action, and severity named in text; every text colour pair SHALL meet WCAG AA (4.5:1).

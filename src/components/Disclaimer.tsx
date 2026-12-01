@@ -1,9 +1,9 @@
 import { DISCLAIMER, OLD_VIOLATIONS_NOTE } from "@/lib/tour/summary";
 
-/** R5.6, R5.7. */
+/** R5.6, R5.7. On every tour, under the deck. */
 export default function Disclaimer() {
   return (
-    <footer className="mt-8 flex flex-col gap-2 border-t border-slate-700 pt-4 text-sm text-slate-400">
+    <footer className="mt-10 flex flex-col gap-2 text-[13px] leading-relaxed text-ink-3">
       <p>{OLD_VIOLATIONS_NOTE}</p>
       <p>{DISCLAIMER}</p>
     </footer>

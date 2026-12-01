@@ -5,7 +5,7 @@ import type { StopFacts } from "@/lib/tour/types";
 export default function OpenBar({ facts }: { facts: StopFacts }) {
   const { openPct } = stopViz(facts);
   return (
-    <div aria-hidden="true" className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-slate-700">
+    <div aria-hidden="true" className="mt-3 flex h-1 overflow-hidden rounded-full bg-hairline">
       <div className="bg-sev-high" style={{ width: `${openPct}%` }} />
     </div>
   );

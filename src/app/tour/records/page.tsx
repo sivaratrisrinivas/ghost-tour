@@ -1,5 +1,6 @@
 import Disclaimer from "@/components/Disclaimer";
 import { EvidenceItem } from "@/components/EvidenceList";
+import Link from "next/link";
 import Icon from "@/components/Icon";
 import TextLink from "@/components/TextLink";
 import TourMessage, { Shell } from "@/components/TourMessage";
@@ -24,28 +25,26 @@ export default async function RecordsPage(props: PageProps<"/tour/records">) {
   const pg = evidencePage(stop.evidence, parsePage(one(sp.page)));
   return (
     <Shell>
-      <TextLink href={tourHref(b)} tap className="text-base">
-        ← Back to the tour
-      </TextLink>
-      <h1 className="mt-4 flex items-center gap-2 text-2xl font-bold text-slate-50">
-        <Icon name={stop.icon} className="h-6 w-6 shrink-0 text-amber-300" />
-        {stop.area}
-      </h1>
-      <p className="mt-1 text-base text-slate-300">
+      <Link href={tourHref(b)} className="press -ml-1 inline-flex min-h-11 items-center gap-1 text-[17px] text-accent">
+        <Icon name="chevron-left" className="h-5 w-5" />
+        Tour
+      </Link>
+      <h1 className="title-lg mt-2">{stop.area}</h1>
+      <p className="mt-2 text-[15px] text-ink-2">
         {label || "Selected building"}
         {stop.scope && apt ? ` · Apt ${apt}` : ""}
       </p>
-      {stop.scope && <p className="mt-1 text-sm font-medium text-amber-200">{stop.scope}</p>}
-      <p className="mt-1 text-sm text-slate-400">{pg.rangeLine}</p>
+      {stop.scope && <p className="mt-1 text-[15px] font-medium text-accent">{stop.scope}</p>}
+      <p className="mt-1 text-[13px] text-ink-3">{pg.rangeLine}</p>
 
-      <ul className="mt-4 rounded-card border border-slate-700 bg-slate-900/80 px-4">
+      <ul className="mt-5 rounded-card bg-surface px-5 ring-1 ring-white/[0.06]">
         {pg.items.map((r) => (
           <EvidenceItem key={`${r.dataset}:${r.id}`} r={r} />
         ))}
       </ul>
 
       {pg.pages > 1 && (
-        <nav aria-label="Record pages" className="mt-4 flex justify-between text-lg">
+        <nav aria-label="Record pages" className="mt-4 flex justify-between text-[17px]">
           {pg.page > 1 ? (
             <TextLink href={recordsHref(b, stop.ruleId, pg.page - 1)} tap>
               ← Newer

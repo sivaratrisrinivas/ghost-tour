@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import DemoLinks, { type DemoBuilding } from "@/components/DemoLinks";
+import Icon from "@/components/Icon";
 import type { BuildingCandidate } from "@/lib/data/geosearch";
 import { tourHref } from "@/lib/tour/href";
 
@@ -76,54 +77,60 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
 
   return (
     <section aria-label="Find the building">
-      <form onSubmit={onSubmit} className="flex flex-col gap-3">
-        <label htmlFor="address" className="text-lg font-semibold">
-          Which building are you viewing?
+      <form onSubmit={onSubmit} role="search">
+        <label htmlFor="address" className="sr-only">
+          Address of the building you are viewing
         </label>
-        <input
-          id="address"
-          name="address"
-          type="search"
-          autoComplete="street-address"
-          enterKeyHint="search"
-          placeholder="e.g. 1530 Grand Concourse, Bronx"
-          value={q}
-          onChange={(e) => onChange(e.target.value)}
-          className="w-full rounded-xl border border-slate-600 bg-slate-900 px-4 py-3 text-lg text-slate-50 placeholder:text-slate-400 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/40"
-        />
-        <button
-          type="submit"
-          disabled={state.kind === "loading"}
-          className="press min-h-11 rounded-card bg-amber-300 px-4 py-3 text-lg font-semibold text-slate-950 hover:bg-amber-200 disabled:opacity-60"
-        >
-          {state.kind === "loading" ? "Searching…" : "Find building"}
-        </button>
+        <div className="flex items-center gap-2 rounded-full bg-surface py-1.5 pr-1.5 pl-5 ring-1 ring-white/[0.08] focus-within:ring-2 focus-within:ring-accent/70">
+          <input
+            id="address"
+            name="address"
+            type="search"
+            autoComplete="street-address"
+            enterKeyHint="search"
+            placeholder="1530 Grand Concourse, Bronx"
+            value={q}
+            onChange={(e) => onChange(e.target.value)}
+            className="min-w-0 flex-1 bg-transparent py-2 text-[17px] text-ink placeholder:text-ink-3 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          />
+          <button
+            type="submit"
+            disabled={state.kind === "loading"}
+            aria-label={state.kind === "loading" ? "Searching" : "Find building"}
+            className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-black disabled:opacity-60"
+          >
+            {state.kind === "loading" ? (
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-black" />
+            ) : (
+              <Icon name="arrow-right" className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </form>
 
-      <div aria-live="polite" className="mt-6">
-        {state.kind === "error" && <p className="text-base text-rose-200">{state.message}</p>}
+      <div aria-live="polite" className="mt-4">
+        {state.kind === "error" && <p className="px-5 text-[15px] text-sev-high">{state.message}</p>}
 
         {state.kind === "results" && state.candidates.length === 0 && (
-          <p className="text-base text-slate-300">
-            No NYC building matched that. Try adding the borough or ZIP code, for example
-            “1530 Grand Concourse, Bronx”.
+          <p className="px-5 text-[15px] text-ink-2">
+            No NYC building matched that. Try adding the borough or ZIP code, for example “1530 Grand Concourse, Bronx”.
           </p>
         )}
 
         {state.kind === "results" && state.candidates.length > 0 && (
           <>
-            <h2 className="mb-3 text-base font-semibold text-slate-300">Pick the right building</h2>
-            <ul className="flex flex-col gap-3">
+            <h2 className="sr-only">Pick the right building</h2>
+            <ul className="overflow-hidden rounded-field bg-surface ring-1 ring-white/[0.06]">
               {state.candidates.map((c) => (
-                <li key={c.bin}>
-                  <Link
-                    href={tourHref(c)}
-                    className="block rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 hover:border-amber-300 focus:border-amber-300 focus:outline-none"
-                  >
-                    <span className="block text-lg font-semibold text-slate-50">{c.label}</span>
-                    <span className="block text-sm text-slate-400">
-                      BBL {c.bbl} · BIN {c.bin}
+                <li key={c.bin} className="border-t border-hairline first:border-t-0">
+                  <Link href={tourHref(c)} className="flex min-h-14 items-center gap-3 px-5 py-3 hover:bg-surface-2 focus-visible:bg-surface-2 active:bg-surface-2">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[17px] text-ink">{c.label}</span>
+                      <span className="block text-[13px] text-ink-3">
+                        BBL {c.bbl} · BIN {c.bin}
+                      </span>
                     </span>
+                    <Icon name="chevron-right" className="h-4 w-4 shrink-0 text-ink-3" />
                   </Link>
                 </li>
               ))}

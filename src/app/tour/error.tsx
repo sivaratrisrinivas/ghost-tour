@@ -10,18 +10,18 @@ export default function TourError({ error, retry }: { error: unknown; retry: () 
   }, [error]);
 
   return (
-    <main className="mx-auto w-full max-w-xl flex-1 px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-50">Something went wrong building this tour</h1>
-      <p className="mt-3 text-lg text-slate-300">The city records may be slow right now. Try again in a minute.</p>
-      <div className="mt-6 flex flex-col gap-3">
+    <main className="safe-page mx-auto w-full max-w-xl flex-1">
+      <h1 className="title-lg mt-10">Something went wrong building this tour</h1>
+      <p className="mt-3 text-[19px] leading-snug text-ink-2">The city records may be slow right now. Try again in a minute.</p>
+      <div className="mt-8 flex flex-col items-start gap-3">
         <button
           type="button"
           onClick={() => retry()}
-          className="rounded-xl bg-amber-300 px-4 py-3 text-lg font-semibold text-slate-950 hover:bg-amber-200"
+          className="press min-h-12 rounded-full bg-accent px-6 text-[17px] font-semibold text-black"
         >
           Try again
         </button>
-        <Link href="/" className="text-lg text-amber-300 underline">
+        <Link href="/" className="inline-flex min-h-11 items-center text-[17px] text-accent">
           Search for another address
         </Link>
       </div>

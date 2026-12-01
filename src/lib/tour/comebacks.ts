@@ -160,3 +160,14 @@ export function buildComebacks(stops: readonly Stop[]): Comeback[] {
     };
   });
 }
+
+/** The comebacks shown inside one stop's card (R17.2): those whose reply is built from that stop. */
+export function comebacksFor(comebacks: readonly Comeback[], ruleId: StopId): Comeback[] {
+  return comebacks.filter((c) => c.ruleId === ruleId);
+}
+
+/** Comebacks no stop on the tour backs (fallback replies, or a stop that was dropped): they go on the closing card. */
+export function looseComebacks(comebacks: readonly Comeback[], stops: readonly Stop[]): Comeback[] {
+  const ids = new Set(stops.map((s) => s.ruleId));
+  return comebacks.filter((c) => c.ruleId === null || !ids.has(c.ruleId));
+}

@@ -18,7 +18,7 @@ export default function TextLink({
   className?: string;
   children: React.ReactNode;
 }) {
-  const cls = `text-amber-300 underline underline-offset-4 ${tap ? "inline-flex min-h-11 items-center" : ""} ${className}`;
+  const cls = `text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent ${tap ? "inline-flex min-h-11 items-center" : ""} ${className}`;
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>

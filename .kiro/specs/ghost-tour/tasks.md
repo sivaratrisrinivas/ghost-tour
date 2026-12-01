@@ -162,4 +162,12 @@ Feature freeze for tasks 23–25: end of Dec 3.
   - "Read this stop" on the open stop only (Web Speech API, hidden when unsupported, validated Look/Ask only); print stylesheet with high-priority stops only.
   - _Requirements: 15.1–15.3_
 
+## Redesign (user-requested, Dec 1, before task 18)
+
+- [x] 31. Card deck redesign (Jobs/Ive direction) — timebox 2.5 h, cut if over
+  - Load skill `apple-design` first. New tokens and system font; home, tour, records, loading, empty and error screens restyled.
+  - One stop card at a time with its broker comebacks inside; closing card; Back / Done, next / progress segments; no-JS plain list; print unchanged.
+  - Pure `comebacksFor`, `looseComebacks`, `prevStop` with tests.
+  - _Requirements: 17.1–17.6_
+
 Skipped by decision: sound, persistent recent buildings, floorplan/3D/AR, an invented "scariest" ranking.

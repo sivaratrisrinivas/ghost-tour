@@ -7,14 +7,14 @@ import { DATASETS, type EvidenceRecord } from "@/lib/tour/types";
 
 export function EvidenceItem({ r }: { r: EvidenceRecord }) {
   return (
-    <li className="border-t border-slate-700/70 py-3 first:border-t-0">
-      <p className="text-sm text-slate-400">
+    <li className="border-t border-hairline py-3 first:border-t-0">
+      <p className="text-[13px] text-ink-3">
         {DATASETS[r.dataset].short} · #{r.id} · {r.date}
         {r.status ? ` · ${r.status}` : ""}
         {r.apartment ? ` · Apt ${r.apartment}` : ""}
         {r.story ? ` · Story ${r.story}` : ""}
       </p>
-      <p className="mt-1 break-words text-base text-slate-200">{r.summary || "(no description on the record)"}</p>
+      <p className="mt-1 break-words text-[15px] text-ink">{r.summary || "(no description on the record)"}</p>
       <TextLink href={r.sourceUrl} external tap className="mt-1">
         View city record
       </TextLink>
@@ -39,11 +39,11 @@ export default function EvidenceList({
   return (
     <Disclosure
       variant="plain"
-      className="mt-4"
-      summaryClassName="text-amber-300"
+      className="mt-6"
+      summaryClassName="text-ink-2"
       summary={
         <>
-          <Icon name="link" className="h-4 w-4" />
+          <Icon name="link" className="h-4 w-4 text-ink-3" />
           <span>See the records ({p.total})</span>
         </>
       }

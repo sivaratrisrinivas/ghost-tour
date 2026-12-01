@@ -56,3 +56,16 @@ export function stopNumber(order: readonly string[], current: string | null): nu
 export function stopDomId(id: string): string {
   return `stop-${id}`;
 }
+
+/** The closing card's position in the deck (R17.3). */
+export const END = "end";
+
+/**
+ * The card before `current` in tour order (R17.1 Back), ignoring cleared state.
+ * From the closing card (`END` or null) it is the last stop; from the first stop there is none.
+ */
+export function prevStop(order: readonly string[], current: string | null): string | null {
+  if (current === null || current === END) return order.at(-1) ?? null;
+  const i = order.indexOf(current);
+  return i > 0 ? order[i - 1] : null;
+}

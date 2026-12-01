@@ -19,12 +19,12 @@ Read before building or changing UI. Project rules; each has its reason and sour
 
 ## Interaction
 
-- **Every core path takes at most 2 taps after typing; new UI never adds a tap to one.** Write the tap path in `.kiro/specs/ghost-tour/design.md` before building. Current paths: home → suggestion → tour; demo link → tour; Done looking → next stop opens; open stop → See the records → record.
+- **Every core path takes at most 2 taps after typing; new UI never adds a tap to one.** Write the tap path in `.kiro/specs/ghost-tour/design.md` before building. Current paths: home → suggestion → tour; demo link → tour; Done, next → next card; open card → broker line → reply; open card → See the records → record; progress segment → that stop.
   Why: the user's rule, same hallway situation.
   <!-- 2026-12-01: "user must be able to get to his core objective in less than 3 clicks" -->
-- **With JavaScript, the tour keeps only the current stop open; without it, every stop is a plain open list.**
+- **With JavaScript, the tour shows one stop card at a time, with that stop's broker comebacks inside it; without it, every card is a plain open list.**
   Why (inferred): one open stop matches walking through one room at a time.
-  <!-- 2026-12-01: "make the screens as intuitive as possible" -->
+  <!-- 2026-12-01: "make the screens as intuitive as possible"; then "combine stop & what to say as a single card, one card after another" -->
 - **A screen never moves focus or opens the keyboard on load.**
   Why (inferred): on Android the apt autofocus opened the keyboard over the tour. Supersedes the task 26 autofocus request.
   <!-- 2026-12-01: autofocus removed in the focus pass -->

@@ -304,3 +304,15 @@ Static on purpose: the header and the list container (one entrance per container
 - Card meta row: "1/6 · High priority" (the sticky bar carries "Stop N of M" with JavaScript; the row keeps it for the no-JS list).
 - `OpenBar`: one 6 px bar, aria-hidden, no text; the facts line carries the numbers. `stopViz` keeps `openPct` only.
 - Home: title, one-line pitch, search, then "No address handy? Take the demo tour". `DemoLinks` render inside `AddressSearch` only on the lookup-failed error.
+
+## 19. Card deck redesign (task 31, R17)
+Direction (user: "channel Jobs and Ive"; skill `apple-design`): one thing on the screen at a time, type does the work, colour only where it means something.
+- Tokens (`@theme`): canvas `#000`, surface `#1c1c1e`, surface-2 `#2c2c2e`, hairline `#38383a`, ink `#f5f5f7`, ink-2 `#a1a1a6`, ink-3 `#98989d`, accent (lantern) `#ffb340`, severity high `#ff6961`, medium `#ffd60a`, low `#a1a1a6`. Lowest text pair: ink-3 on surface-2, 4.85:1. Font: `system-ui` stack (SF Pro on iPhone); Geist removed. Large titles tracked `-0.02em`, leading 1.1; body 17 px.
+- Home: wordmark, a large two-line headline, one pill search field with the submit arrow inside it (the primary action), suggestions as an inset grouped list, a quiet "Try the demo tour" text link.
+- Tour: large-title address header, a one-line "N city records checked" disclosure, the flat field as one pill row, then the deck.
+- Pure helpers: `comebacksFor(comebacks, ruleId)` and `looseComebacks(comebacks)` in `lib/tour/comebacks.ts`; `prevStop(order, current)` in `lib/tour/progress.ts` (null current = closing card, so Back goes to the last stop).
+- `GuidedTour` keeps `current` (a stop ID, or `"end"` for the closing card). `GuidedStop` renders its card only when current (with JS) and keys the card on the direction so the entrance replays. The bar: segments (cleared = filled accent, current = white, others = hairline; each a 44 px button labelled "Stop N: area"), Back, and "Done, next" (on the last uncleared stop: "Done, finish").
+- Card anatomy: eyebrow (icon + "High priority" in the severity colour) · title (30 px semibold) · scope · facts line (ink-2) · open bar · **Look** and **Ask** as the hero (20 px ink) · Read aloud (quiet text button) · "If the broker says…" disclosures · "See the records (N)" disclosure.
+- Tap paths: home → suggestion → tour (1). Demo link → tour (1). Done, next → next card (1). Open card → broker line → reply (1). Open card → See the records → record (2). Any stop → its segment (1).
+
+Motion (cast first, skill `choreograph` rules from steering): lead = the incoming card, the only thing that moves on a step. Next: card enters from 24 px right + fade, 280 ms `cubic-bezier(0.23, 1, 0.32, 1)`; Back: from 24 px left. The outgoing card leaves at once (no exit), so a fast double tap just restarts the entrance from the new key. The bar, header and segments are static; the current segment changes colour only (150 ms). Tick on the closing card's rows draws in (existing `check-draw`). Lantern swing on the demo link stays. All inside `prefers-reduced-motion: no-preference`.
