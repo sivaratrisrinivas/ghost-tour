@@ -96,7 +96,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
 
 ## Day 4 (Dec 4) — demo, docs, submit (≈4 h). No new features.
 
-- [ ] 17. Pick the demo building and polish the screens it shows — 45 min
+- [x] 17. Pick the demo building and polish the screens it shows — 45 min
 
 - [ ] 18. README (setup, architecture diagram, screenshots, license) + Devpost draft — 60 min
 

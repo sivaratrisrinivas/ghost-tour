@@ -23,6 +23,12 @@ export default async function TourPage(props: PageProps<"/tour">) {
         </p>
       )}
 
+      {stops.length > 0 && (
+        <a href="#comebacks-heading" className="mt-4 inline-block py-1 text-base text-amber-300 underline underline-offset-4">
+          Broker brushing it off? Jump to what to say ↓
+        </a>
+      )}
+
       {stops.length === 0 ? (
         <EmptyState />
       ) : (

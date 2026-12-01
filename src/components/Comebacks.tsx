@@ -6,7 +6,7 @@ export default function Comebacks({ comebacks }: { comebacks: Comeback[] }) {
   if (comebacks.length === 0) return null;
   return (
     <section aria-labelledby="comebacks-heading" className="mt-8">
-      <h2 id="comebacks-heading" className="flex items-center gap-2 text-xl font-bold text-slate-50">
+      <h2 id="comebacks-heading" className="scroll-mt-4 flex items-center gap-2 text-xl font-bold text-slate-50">
         <Icon name="lantern" className="h-6 w-6 shrink-0 text-amber-300" />
         If the broker says…
       </h2>
