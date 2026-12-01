@@ -64,7 +64,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Matchers + templates + matcher examples; property tests still pass.
   - _Requirements: 3.2_
 
-- [ ] 11. Golden-set check wired to the hook — 30 min
+- [x] 11. Golden-set check wired to the hook — 30 min
   - `scripts/golden-check.ts`, `fixtures/golden/expected.json`, `--update` flag.
   - Prove the hook: break a matcher on purpose, show the hook report the lost evidence, revert (screenshot for the video).
   - _Requirements: 8.4, 8.5_
