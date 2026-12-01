@@ -1,9 +1,12 @@
 import Link from "next/link";
+import DemoLinks from "@/components/DemoLinks";
 import Disclaimer from "@/components/Disclaimer";
+import EmptyState from "@/components/EmptyState";
 import StopCard from "@/components/StopCard";
 import SummaryHeader from "@/components/SummaryHeader";
 import { isValidBbl, isValidBin } from "@/lib/data/geosearch";
-import { NoFixtureError, loadRecords } from "@/lib/data/source";
+import { NoFixtureError, loadRecords, readFixtureIndex } from "@/lib/data/source";
+import { tourHref } from "@/lib/tour/href";
 import { buildTourForBuilding, type Tour } from "@/lib/tour/build-tour";
 
 function one(v: string | string[] | undefined): string {
@@ -14,16 +17,23 @@ function Shell({ children }: { children: React.ReactNode }) {
   return <main className="mx-auto w-full max-w-xl flex-1 px-4 py-8">{children}</main>;
 }
 
-function Message({ title, body }: { title: string; body: string }) {
+async function Message({ title, body, retryHref }: { title: string; body: string; retryHref?: string }) {
+  const demos = await readFixtureIndex();
   return (
     <Shell>
       <h1 className="text-2xl font-bold text-slate-50">{title}</h1>
       <p className="mt-3 text-lg text-slate-300">{body}</p>
-      <p className="mt-6 text-lg">
+      <div className="mt-6 flex flex-col gap-3 text-lg">
+        {retryHref && (
+          <Link href={retryHref} className="text-amber-300 underline">
+            Try again
+          </Link>
+        )}
         <Link href="/" className="text-amber-300 underline">
           Search for another address
         </Link>
-      </p>
+      </div>
+      <DemoLinks demos={demos} heading="Demo buildings with saved records" />
     </Shell>
   );
 }
@@ -50,7 +60,13 @@ export default async function TourPage(props: PageProps<"/tour">) {
   }
 
   if (tour.datasets.every((d) => !d.ok)) {
-    return <Message title="City records are not reachable right now" body="NYC Open Data didn't answer. Try again in a minute." />;
+    return (
+      <Message
+        title="City records are not reachable right now"
+        body="NYC Open Data didn't answer. Try again in a minute."
+        retryHref={tourHref({ bbl, bin, label })}
+      />
+    );
   }
 
   const { stops } = tour;
@@ -59,7 +75,7 @@ export default async function TourPage(props: PageProps<"/tour">) {
       <SummaryHeader label={label} bbl={bbl} bin={bin} summary={tour.summary} />
 
       {stops.length === 0 ? (
-        <p className="mt-6 text-lg text-slate-300">No ghosts on record for this building.</p>
+        <EmptyState />
       ) : (
         <ol className="mt-6 flex flex-col gap-4">
           {stops.map((s, i) => (

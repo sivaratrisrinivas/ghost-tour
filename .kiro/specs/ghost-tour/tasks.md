@@ -81,7 +81,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Counts by dataset and rule, per-dataset "records as of", fixture banner, truncation and failed-dataset notices, old-violations note, disclaimer.
   - _Requirements: 2.5, 2.6, 5.4, 5.5, 5.6, 5.7_
 
-- [ ] 14. Empty and error states — 45 min
+- [x] 14. Empty and error states — 45 min
   - "No ghosts on record. Still check these basics." + general checklist labeled as general.
   - Error table from design §9; bad BBL/BIN guard.
   - _Requirements: 1.3, 1.5, 4.6, 5.8_

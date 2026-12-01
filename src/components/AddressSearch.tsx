@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import DemoLinks, { type DemoBuilding } from "@/components/DemoLinks";
 import type { BuildingCandidate } from "@/lib/data/geosearch";
+import { tourHref } from "@/lib/tour/href";
 
 type State =
   | { kind: "idle" }
@@ -10,12 +12,7 @@ type State =
   | { kind: "results"; candidates: BuildingCandidate[] }
   | { kind: "error"; message: string };
 
-export function tourHref(c: BuildingCandidate): string {
-  const p = new URLSearchParams({ bbl: c.bbl, bin: c.bin, label: c.label });
-  return `/tour?${p.toString()}`;
-}
-
-export default function AddressSearch() {
+export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }) {
   const [q, setQ] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
 
@@ -99,6 +96,8 @@ export default function AddressSearch() {
           </>
         )}
       </div>
+
+      <DemoLinks demos={demos} />
     </section>
   );
 }
