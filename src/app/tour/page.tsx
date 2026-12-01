@@ -1,3 +1,4 @@
+import Comebacks from "@/components/Comebacks";
 import Disclaimer from "@/components/Disclaimer";
 import EmptyState from "@/components/EmptyState";
 import FlatForm from "@/components/FlatForm";
@@ -31,6 +32,7 @@ export default async function TourPage(props: PageProps<"/tour">) {
           ))}
         </ol>
       )}
+      <Comebacks comebacks={tour.comebacks} />
       <Disclaimer />
     </Shell>
   );

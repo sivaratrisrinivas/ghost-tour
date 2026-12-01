@@ -127,7 +127,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Heat line shows the winters pattern; facts line adds "Oldest still open: since <Mon YYYY>". Month-year only.
   - _Requirements: 10.1–10.5_
 
-- [ ]* 25. Broker comebacks — timebox 2 h, cut if over
+- [x]* 25. Broker comebacks — timebox 2 h, cut if over
   - 5 broker lines, template replies from the target stop's facts, `validateText`, no number words, fallback line.
   - Property test: every number and date in a reply is in the stop's evidence.
   - _Requirements: 11.1–11.4_

@@ -255,6 +255,6 @@ Note: Kiro file hooks fire on agent-made changes, not manual edits. For manual e
 
 ## 13. Broker comebacks (task 25, R11)
 - `lib/tour/comebacks.ts`, pure: `buildComebacks(stops) → Comeback[]` (`{ id, line, reply, stopArea | null }`), stored on `Tour`.
-- Target stop per line: "That was fixed" → stop with most open records, else the top stop; "All old buildings have that" → top stop; "We never had a heat problem" → `heat-hot-water`; "It's just dust" → `pests`, else `leaks-mold`; "The landlord is great" → stop with most open records.
+- Target stop per line: "That was fixed" → stop with most open records, else the top stop; "All old buildings have that" → top building stop (not "This flat"); "We never had a heat problem" → `heat-hot-water`; "It's just dust" → `pests`, else `leaks-mold`; "The landlord is great" → `class-c-open` if it has open records, else the stop with most open records.
 - Each reply is a question built from the target stop's facts, run through `validateText(reply, stop)`; no target or a failed check → `"No record either way, so just ask for proof."` (R11.4). Property test: every number and month-year in every reply is allowed by its target stop.
 - UI: an "If the broker says…" section with a `<details>` per line, so it works without JavaScript.

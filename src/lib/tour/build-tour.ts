@@ -6,6 +6,7 @@ import { runRules } from "@/lib/rules/engine";
 import { RULES } from "@/lib/rules/rules";
 import { todayIso } from "@/lib/tour/facts";
 import { buildFlatStop } from "@/lib/rules/flat";
+import { buildComebacks, type Comeback } from "@/lib/tour/comebacks";
 import { FLAT_NO_MATCH } from "@/lib/tour/flat";
 import { summarize, type TourSummary } from "@/lib/tour/summary";
 import { validateStop } from "@/lib/tour/validate";
@@ -28,6 +29,8 @@ export interface Tour {
   summary: TourSummary;
   /** Set when the user named a flat (R9). `note` is the no-match text, or null when the flat stop is shown. */
   flat: { apt: string; note: string | null } | null;
+  /** Replies to common broker lines, built from validated stops (R11). */
+  comebacks: Comeback[];
 }
 
 export interface TourOptions {
@@ -81,6 +84,7 @@ export function assembleTour(
     generatedAt: now.toISOString(),
     summary: summarize(bundle, countsByDataset, stops),
     flat: apt ? { apt, note: flatShown ? null : FLAT_NO_MATCH } : null,
+    comebacks: buildComebacks(stops),
   };
 }
 
