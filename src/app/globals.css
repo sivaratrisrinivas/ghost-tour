@@ -6,6 +6,21 @@
   color-scheme: dark;
 }
 
+/*
+ * Design tokens (design.md §15, R13.1). Severity colours drive card edges, tints and badges;
+ * the -ink shades are the text colours on a severity tint (AA on the dark background).
+ */
+@theme {
+  --color-sev-high: #fda4af;
+  --color-sev-high-ink: #fecdd3;
+  --color-sev-medium: #fcd34d;
+  --color-sev-medium-ink: #fde68a;
+  --color-sev-low: #94a3b8;
+  --color-sev-low-ink: #e2e8f0;
+  --radius-card: 0.75rem;
+  --spacing-card: 1rem;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

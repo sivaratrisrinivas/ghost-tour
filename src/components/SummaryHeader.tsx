@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Disclosure from "@/components/Disclosure";
 import Icon from "@/components/Icon";
+import TextLink from "@/components/TextLink";
 import type { TourSummary } from "@/lib/tour/summary";
 
 /** R5.4, R5.5, R2.5, R2.6. Renders TourSummary; computes nothing itself. */
@@ -26,9 +28,9 @@ export default function SummaryHeader({
         {summary.hpdOnlineUrl && (
           <>
             {" · "}
-            <a href={summary.hpdOnlineUrl} target="_blank" rel="noopener noreferrer" className="text-amber-300 underline underline-offset-4">
+            <TextLink href={summary.hpdOnlineUrl} external>
               HPD Online
-            </a>
+            </TextLink>
           </>
         )}
       </p>
@@ -43,19 +45,13 @@ export default function SummaryHeader({
         </ul>
       )}
 
-      <details className="group mt-4 rounded-xl border border-slate-700 bg-slate-900/80 p-3">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-medium text-slate-100 [&::-webkit-details-marker]:hidden">
-          {summary.totalRecords} city {summary.totalRecords === 1 ? "record" : "records"} checked
-          <span aria-hidden="true" className="ml-auto text-amber-300 transition-transform group-open:rotate-90 motion-reduce:transition-none">
-            ›
-          </span>
-        </summary>
-        <ul className="mt-2 flex flex-col gap-1 text-sm text-slate-300">
+      <Disclosure className="mt-4" summary={<>{summary.totalRecords} city {summary.totalRecords === 1 ? "record" : "records"} checked</>}>
+        <ul className="mt-1 flex flex-col gap-1 text-sm text-slate-300">
           {summary.datasets.map((d) => (
             <li key={d.dataset}>
-              <a href={d.pageUrl} target="_blank" rel="noopener noreferrer" className="text-amber-300 underline underline-offset-4">
+              <TextLink href={d.pageUrl} external>
                 {d.name}
-              </a>
+              </TextLink>
               {d.ok ? `: ${d.count}` : ": not loaded"}
               {d.asOf && ` · records as of ${d.asOf}`}
             </li>
@@ -70,7 +66,7 @@ export default function SummaryHeader({
             ))}
           </ul>
         )}
-      </details>
+      </Disclosure>
     </header>
   );
 }

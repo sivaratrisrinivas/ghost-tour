@@ -14,21 +14,40 @@ const PATHS: Record<string, React.ReactNode> = {
       <path d="M12 11c1.2 1.3 1.2 3 0 4-1.2-1-1.2-2.7 0-4Z" fill="currentColor" stroke="none" />
     </>
   ),
-  drop: <path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-11Z" />,
-  flame: <path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-4 2.5-5 .2 1.6 1 2.6 2 3 .3-3-.5-5.5.5-8Z" />,
-  bug: (
-    <>
-      <rect x="8" y="8" width="8" height="11" rx="4" />
-      <path d="M12 8v11M9 5l1.5 3M15 5l-1.5 3M4 12h4M16 12h4M5 18l3-2M19 18l-3-2" />
-    </>
-  ),
   alert: (
     <>
       <path d="M12 3 2.5 20h19L12 3Z" />
       <path d="M12 10v4M12 17v.5" />
     </>
   ),
-  bolt: <path d="M13 2 5 14h6l-1 8 8-12h-6l1-8Z" />,
+  // Room icons (R13.3), one per stop area.
+  bathroom: (
+    <>
+      <path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3Z" />
+      <path d="M6 12V6.5a2.5 2.5 0 0 1 4.6-1.4" />
+      <path d="M9.5 7.5 12 5M7 19l-1 2M17 19l1 2" />
+    </>
+  ),
+  radiator: (
+    <>
+      <rect x="4" y="6" width="16" height="12" rx="2" />
+      <path d="M8 6v12M12 6v12M16 6v12M6 18v2.5M18 18v2.5M2 9h2" />
+    </>
+  ),
+  kitchen: (
+    <>
+      <path d="M3 13h18l-1.4 5.6A2 2 0 0 1 17.7 20H6.3a2 2 0 0 1-1.9-1.4L3 13Z" />
+      <path d="M11 13V6.5a2.5 2.5 0 0 1 5 0V8" />
+      <path d="M8 10.5h6" />
+    </>
+  ),
+  outlet: (
+    <>
+      <rect x="5" y="3" width="14" height="18" rx="3" />
+      <path d="M10 8v3M14 8v3" />
+      <path d="M10.5 17v-1.5a1.5 1.5 0 0 1 3 0V17Z" />
+    </>
+  ),
   link: (
     <>
       <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />

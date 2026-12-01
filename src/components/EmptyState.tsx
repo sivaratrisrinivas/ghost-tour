@@ -1,3 +1,4 @@
+import Card from "@/components/Card";
 import Icon from "@/components/Icon";
 import { BASICS, BASICS_HEADING, BASICS_LABEL } from "@/lib/tour/basics";
 
@@ -12,10 +13,10 @@ export default function EmptyState() {
       <p className="mt-2 rounded-lg border border-slate-600 bg-slate-800/60 p-3 text-sm text-slate-300">{BASICS_LABEL}</p>
       <ul className="mt-4 flex flex-col gap-3">
         {BASICS.map((b) => (
-          <li key={b.area} className="rounded-xl border border-slate-700 bg-slate-900/80 p-4">
+          <Card as="li" key={b.area}>
             <p className="text-base font-semibold text-amber-300">{b.area}</p>
             <p className="mt-1 text-base text-slate-100">{b.check}</p>
-          </li>
+          </Card>
         ))}
       </ul>
     </section>

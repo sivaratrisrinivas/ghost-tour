@@ -142,7 +142,7 @@ Feature freeze for tasks 23–25: end of Dec 3.
   - Plain list without JavaScript; apt input via `next/form` (no full reload), autofocus when empty; `?apt=` links still work.
   - _Requirements: 12.1–12.8_
 
-- [ ] 27. Card hierarchy + mini design system — timebox 1.5 h, cut if over
+- [x] 27. Card hierarchy + mini design system — timebox 1.5 h, cut if over
   - `@theme` severity/spacing/radius tokens; `Card`, `Disclosure`, `TextLink` replace repeated markup; high cards dominant; inline SVG room icons.
   - _Requirements: 13.1–13.3_
 

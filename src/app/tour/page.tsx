@@ -5,6 +5,7 @@ import FlatForm from "@/components/FlatForm";
 import GuidedTour, { ProgressBar } from "@/components/GuidedTour";
 import StopCard from "@/components/StopCard";
 import SummaryHeader from "@/components/SummaryHeader";
+import TextLink from "@/components/TextLink";
 import { Shell } from "@/components/TourMessage";
 import { loadTour } from "./load-tour";
 
@@ -25,9 +26,9 @@ export default async function TourPage(props: PageProps<"/tour">) {
       )}
 
       {stops.length > 0 && (
-        <a href="#comebacks-heading" className="mt-4 inline-flex min-h-11 items-center text-base text-amber-300 underline underline-offset-4">
+        <TextLink href="#comebacks-heading" tap className="mt-4 text-base">
           Broker brushing it off? Jump to what to say ↓
-        </a>
+        </TextLink>
       )}
 
       {stops.length === 0 ? (

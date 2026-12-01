@@ -148,7 +148,7 @@ export const RULES: Rule[] = [
   {
     id: "leaks-mold",
     area: "Bathroom & ceilings",
-    icon: "drop",
+    icon: "bathroom",
     matches: matchesLeak,
     severity: (f) => (f.openCount > 0 ? "high" : "medium"),
     look: () =>
@@ -159,7 +159,7 @@ export const RULES: Rule[] = [
   {
     id: "heat-hot-water",
     area: "Radiators & hot water",
-    icon: "flame",
+    icon: "radiator",
     matches: matchesHeat,
     severity: (f) => (f.winterStarts.length >= HEAT_PATTERN_WINTERS ? "high" : "medium"),
     look: () =>
@@ -170,7 +170,7 @@ export const RULES: Rule[] = [
   {
     id: "pests",
     area: "Kitchen sink & cabinets",
-    icon: "bug",
+    icon: "kitchen",
     matches: matchesPests,
     severity: (f) => (f.openCount > 0 ? "high" : "medium"),
     look: () =>
@@ -192,7 +192,7 @@ export const RULES: Rule[] = [
   {
     id: "electrical-fire-gas",
     area: "Smoke detector & outlets",
-    icon: "bolt",
+    icon: "outlet",
     matches: matchesElectrical,
     severity: (f) => (f.openCount > 0 ? "high" : "medium"),
     look: () =>

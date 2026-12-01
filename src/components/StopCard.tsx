@@ -1,16 +1,27 @@
+import Card from "@/components/Card";
 import EvidenceList from "@/components/EvidenceList";
 import { GuidedStop } from "@/components/GuidedTour";
-import { stopDomId } from "@/lib/tour/progress";
 import Icon from "@/components/Icon";
+import { stopDomId } from "@/lib/tour/progress";
 import type { Stop } from "@/lib/tour/types";
 
-const SEVERITY: Record<Stop["severity"], { label: string; badge: string; edge: string }> = {
-  high: { label: "High priority", badge: "bg-rose-400/15 text-rose-200 ring-rose-300/30", edge: "border-l-rose-300/70" },
-  medium: { label: "Medium priority", badge: "bg-amber-300/15 text-amber-200 ring-amber-300/30", edge: "border-l-amber-300/70" },
-  low: { label: "Low priority", badge: "bg-slate-400/15 text-slate-200 ring-slate-300/30", edge: "border-l-slate-400/70" },
+const SEVERITY: Record<Stop["severity"], { label: string; badge: string; title: string; icon: string }> = {
+  high: {
+    label: "High priority",
+    badge: "bg-sev-high/15 text-sev-high-ink ring-sev-high/40",
+    title: "text-2xl",
+    icon: "h-8 w-8 text-sev-high",
+  },
+  medium: {
+    label: "Medium priority",
+    badge: "bg-sev-medium/15 text-sev-medium-ink ring-sev-medium/30",
+    title: "text-xl",
+    icon: "h-6 w-6 text-amber-300",
+  },
+  low: { label: "Low priority", badge: "bg-sev-low/15 text-sev-low-ink ring-sev-low/30", title: "text-xl", icon: "h-6 w-6 text-slate-300" },
 };
 
-/** R5.1, R5.2. Renders a validated Stop; computes nothing itself. */
+/** R5.1, R5.2, R13.2. Renders a validated Stop; computes nothing itself. */
 export default function StopCard({
   stop,
   n,
@@ -32,8 +43,8 @@ export default function StopCard({
         </span>
         <span className={`rounded-full px-2 py-0.5 font-medium ring-1 ${sev.badge}`}>{sev.label}</span>
       </div>
-      <h2 tabIndex={-1} className="mt-2 flex items-center gap-2 text-xl font-bold text-slate-50 focus:outline-none">
-        <Icon name={stop.icon} className="h-6 w-6 shrink-0 text-amber-300" />
+      <h2 tabIndex={-1} className={`mt-2 flex items-center gap-2 font-bold text-slate-50 focus:outline-none ${sev.title}`}>
+        <Icon name={stop.icon} className={`shrink-0 ${sev.icon}`} />
         {stop.area}
       </h2>
     </>
@@ -48,25 +59,19 @@ export default function StopCard({
       )}
       <p className="mt-1 text-base text-slate-300">{stop.factsLine}</p>
       <dl className="mt-3 flex flex-col gap-3">
-        <div className="rounded-lg bg-slate-800/60 p-3">
-          <dt className="text-sm font-semibold uppercase tracking-wide text-amber-300">Look</dt>
-          <dd className="mt-1 text-base text-slate-100">{stop.look}</dd>
-        </div>
-        <div className="rounded-lg bg-slate-800/60 p-3">
-          <dt className="text-sm font-semibold uppercase tracking-wide text-amber-300">Ask</dt>
-          <dd className="mt-1 text-base text-slate-100">{stop.ask}</dd>
-        </div>
+        {(["Look", "Ask"] as const).map((k) => (
+          <div key={k} className="rounded-lg bg-slate-800/60 p-3">
+            <dt className="text-sm font-semibold uppercase tracking-wide text-amber-300">{k}</dt>
+            <dd className="mt-1 text-base text-slate-100">{k === "Look" ? stop.look : stop.ask}</dd>
+          </div>
+        ))}
       </dl>
       <EvidenceList evidence={stop.evidence} ruleId={stop.ruleId} building={building} />
     </>
   );
   return (
-    <li
-      id={stopDomId(stop.ruleId)}
-      data-severity={stop.severity}
-      className={`scroll-mt-4 rounded-xl border border-l-4 border-slate-700 ${sev.edge} bg-slate-900/80 p-4 shadow-lg shadow-black/30`}
-    >
+    <Card as="li" tone={stop.severity} id={stopDomId(stop.ruleId)} data-severity={stop.severity} className="scroll-mt-4">
       <GuidedStop id={stop.ruleId} area={stop.area} head={head} body={body} />
-    </li>
+    </Card>
   );
 }

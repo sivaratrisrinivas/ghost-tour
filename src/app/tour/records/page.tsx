@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Disclaimer from "@/components/Disclaimer";
 import { EvidenceItem } from "@/components/EvidenceList";
 import Icon from "@/components/Icon";
+import TextLink from "@/components/TextLink";
 import TourMessage, { Shell } from "@/components/TourMessage";
 import { evidencePage, parsePage } from "@/lib/tour/evidence-pages";
 import { recordsHref, tourHref } from "@/lib/tour/href";
@@ -24,9 +24,9 @@ export default async function RecordsPage(props: PageProps<"/tour/records">) {
   const pg = evidencePage(stop.evidence, parsePage(one(sp.page)));
   return (
     <Shell>
-      <Link href={tourHref(b)} className="text-base text-amber-300 underline underline-offset-4">
+      <TextLink href={tourHref(b)} tap className="text-base">
         ← Back to the tour
-      </Link>
+      </TextLink>
       <h1 className="mt-4 flex items-center gap-2 text-2xl font-bold text-slate-50">
         <Icon name={stop.icon} className="h-6 w-6 shrink-0 text-amber-300" />
         {stop.area}
@@ -38,7 +38,7 @@ export default async function RecordsPage(props: PageProps<"/tour/records">) {
       {stop.scope && <p className="mt-1 text-sm font-medium text-amber-200">{stop.scope}</p>}
       <p className="mt-1 text-sm text-slate-400">{pg.rangeLine}</p>
 
-      <ul className="mt-4 rounded-xl border border-slate-700 bg-slate-900/80 px-4">
+      <ul className="mt-4 rounded-card border border-slate-700 bg-slate-900/80 px-4">
         {pg.items.map((r) => (
           <EvidenceItem key={`${r.dataset}:${r.id}`} r={r} />
         ))}
@@ -47,16 +47,16 @@ export default async function RecordsPage(props: PageProps<"/tour/records">) {
       {pg.pages > 1 && (
         <nav aria-label="Record pages" className="mt-4 flex justify-between text-lg">
           {pg.page > 1 ? (
-            <Link href={recordsHref(b, stop.ruleId, pg.page - 1)} className="text-amber-300 underline underline-offset-4">
+            <TextLink href={recordsHref(b, stop.ruleId, pg.page - 1)} tap>
               ← Newer
-            </Link>
+            </TextLink>
           ) : (
             <span />
           )}
           {pg.page < pg.pages && (
-            <Link href={recordsHref(b, stop.ruleId, pg.page + 1)} className="text-amber-300 underline underline-offset-4">
+            <TextLink href={recordsHref(b, stop.ruleId, pg.page + 1)} tap>
               Older →
-            </Link>
+            </TextLink>
           )}
         </nav>
       )}

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import DemoLinks from "@/components/DemoLinks";
 import Icon from "@/components/Icon";
+import TextLink from "@/components/TextLink";
 import { readFixtureIndex } from "@/lib/data/source";
 
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -17,13 +17,13 @@ export default async function TourMessage({ title, body, retryHref }: { title: s
       <p className="mt-3 text-lg text-slate-300">{body}</p>
       <div className="mt-6 flex flex-col gap-3 text-lg">
         {retryHref && (
-          <Link href={retryHref} className="text-amber-300 underline underline-offset-4">
+          <TextLink href={retryHref} tap>
             Try again
-          </Link>
+          </TextLink>
         )}
-        <Link href="/" className="text-amber-300 underline underline-offset-4">
+        <TextLink href="/" tap>
           Search for another address
-        </Link>
+        </TextLink>
       </div>
       <DemoLinks demos={demos} heading="Demo buildings with saved records" />
     </Shell>
