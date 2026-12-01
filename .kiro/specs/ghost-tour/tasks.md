@@ -133,3 +133,27 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - _Requirements: 11.1–11.4_
 
 Feature freeze for tasks 23–25: end of Dec 3.
+
+## Design pass (user-requested, Dec 1). Build 26–29 in order before task 18. Feature freeze end of Dec 3.
+
+- [ ] 26. Guided tour + checklist — timebox 2 h, cut if over
+  - Load skill `mobile-native` first; apply its fixes to the sticky bar, tap targets, safe areas and the apt input.
+  - `lib/tour/progress.ts` (pure, tested); sticky "Stop N of M" bar, "Next stop", "Done looking"/"Reopen", "N/M cleared"; `sessionStorage` per tab.
+  - Plain list without JavaScript; apt input via `next/form` (no full reload), autofocus when empty; `?apt=` links still work.
+  - _Requirements: 12.1–12.8_
+
+- [ ] 27. Card hierarchy + mini design system — timebox 1.5 h, cut if over
+  - `@theme` severity/spacing/radius tokens; `Card`, `Disclosure`, `TextLink` replace repeated markup; high cards dominant; inline SVG room icons.
+  - _Requirements: 13.1–13.3_
+
+- [ ] 28. Motion + data view — timebox 1.5 h, cut if over
+  - Load skill `choreograph` first; cast lead/support roles before timing; one entrance per container; no uniform stagger; nothing blocks a tap; survives interruption; all off under reduced motion.
+  - Flashlight glow on current stop, card entrance, checkmark morph, lantern swing; open-vs-closed bar + oldest-open marker from `lib/tour/viz.ts`; skeleton cards; illustrated empty state; debounced address suggestions.
+  - Before committing: ask the user to run `/review-animations` on the diff; fix every finding or say why not.
+  - _Requirements: 14.1–14.6_
+
+- [ ] 29. Read-aloud + print — timebox 45 min, cut if over
+  - "Read this stop" / "Read the tour" (Web Speech API, hidden when unsupported, validated Look/Ask only); print stylesheet with high-priority stops only.
+  - _Requirements: 15.1–15.3_
+
+Skipped by decision: sound, persistent recent buildings, floorplan/3D/AR, an invented "scariest" ranking.

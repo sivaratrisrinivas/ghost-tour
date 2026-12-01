@@ -258,3 +258,28 @@ Note: Kiro file hooks fire on agent-made changes, not manual edits. For manual e
 - Target stop per line: "That was fixed" → stop with most open records, else the top stop; "All old buildings have that" → top building stop (not "This flat"); "We never had a heat problem" → `heat-hot-water`; "It's just dust" → `pests`, else `leaks-mold`; "The landlord is great" → `class-c-open` if it has open records, else the stop with most open records.
 - Each reply is a question built from the target stop's facts, run through `validateText(reply, stop)`; no target or a failed check → `"No record either way, so just ask for proof."` (R11.4). Property test: every number and month-year in every reply is allowed by its target stop.
 - UI: an "If the broker says…" section with a `<details>` per line, so it works without JavaScript.
+
+## 14. Guided tour (task 26, R12)
+- Pure `lib/tour/progress.ts`: `parseCleared(raw, order)` (drops unknown or duplicate IDs, never throws), `nextStop(order, cleared, current)` (first uncleared after `current`, wrapping; `null` when all cleared), `clearedCount`. Unit and property tests.
+- Client `GuidedTour` provider (`src/components/GuidedTour.tsx`) holds `current` and `cleared`; cleared IDs live in `sessionStorage` under `ghost-tour:cleared:<bin>`, read through `useSyncExternalStore`, so the server snapshot is "no JS" and nothing renders differently until hydration.
+- `StopCard` stays a server component. It passes its title row and its body (facts, Look, Ask, records) to a client `GuidedStop` as two props; `GuidedStop` hides the body when cleared and adds "Done looking" / "Reopen". Without JavaScript the body is always shown and no buttons render.
+- `ProgressBar`: `position: sticky; bottom: 0` inside the stop-list wrapper (thumb reach, and it leaves with the list), `padding-bottom: env(safe-area-inset-bottom)`. When all are cleared, the button becomes "What to say ↓" to the broker comebacks.
+- `FlatForm` uses `next/form` with `action="/tour"`: client-side navigation with JavaScript, plain GET without. `autoFocus` only when no `apt` is set. The flat stop is still built and validated on the server, so no validation runs in the browser.
+- Mobile baseline (skill `mobile-native`): `viewport-fit=cover`, `interactive-widget=resizes-content`, tap highlight off on `html`, `touch-action: manipulation` and `user-select: none` on controls, `:active` press feedback, inputs ≥ 16 px, `min-h-11` (44 px) tap targets. Zoom is never disabled. Overscroll stays default: the tour is a scrolling document, so pull-to-refresh is welcome.
+
+## 15. Card hierarchy and tokens (task 27, R13)
+- `@theme` tokens: `--color-sev-high|medium|low` (+ `-ink` text shades), `--radius-card`, `--spacing-card`.
+- `Card` (`tone`: severity or neutral), `Disclosure` (`<details>` with the chevron, ≥ 44 px summary), `TextLink` (amber, underlined, external links open in a new tab with `rel="noopener noreferrer"`).
+- High cards: thicker severity edge, faint severity tint, larger title. Medium and low: hairline border.
+- `Icon` gains `bathroom`, `radiator`, `kitchen`, `outlet` (and keeps `alert`); `rules.ts` icon names switch to them.
+
+## 16. Motion and data view (task 28, R14)
+- Roles decided before timing with skill `choreograph`; values recorded in the task's commit.
+- `lib/tour/viz.ts`: `stopViz(facts)` → `{ openPct, oldestOpen: { pct, label } | null }`. `pct` places `oldestOpenDate` between `firstDate` and `asOf`; `label` is `formatMonthYear(oldestOpenDate)`, which the facts line already shows. The bar caption is "`openCount` of `count` still open", so no new number appears.
+- CSS-only motion (no animation library), all inside `@media (prefers-reduced-motion: no-preference)`. Animations use `transform` and `opacity` only and never `pointer-events: none`.
+- `loading.tsx` renders skeleton cards; `EmptyState` gets an inline SVG illustration.
+- `AddressSearch` suggests after 300 ms of no typing, with an `AbortController` per request.
+
+## 17. Read-aloud and print (task 29, R15)
+- Client `ReadAloud` buttons get `{ area, look, ask }` from validated stops only; support is checked after mount (`"speechSynthesis" in window`), so the server render has no button.
+- `@media print`: hide `[data-print="hide"]` and stops with `data-severity` other than `high`; white background, black text; a print-only line says "High-priority stops only."

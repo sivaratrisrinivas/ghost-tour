@@ -115,3 +115,33 @@ EARS patterns used: Ubiquitous ("THE SYSTEM SHALL"), Event-driven ("WHEN … THE
 11.2 WHEN the user taps a broker line, THE SYSTEM SHALL reveal a polite reply in question form, built from templates and the facts and evidence of the stop that line refers to, with no AI.
 11.3 THE SYSTEM SHALL pass every reply through `validateText` against that stop, and SHALL use no number words.
 11.4 IF no stop has evidence for a broker line, or its reply fails validation, THEN THE SYSTEM SHALL show "No record either way, so just ask for proof."
+
+## R12. Guided tour and checklist (task 26)
+**User story:** As a renter in a hallway with a broker rushing me, I want the tour to walk me stop by stop and remember what I've checked, so that I don't lose my place.
+
+12.1 WHILE JavaScript is running, THE SYSTEM SHALL show a sticky bar with "Stop N of M", "N/M cleared" and a "Next stop" button, padded clear of the phone's safe areas.
+12.2 WHEN the user taps "Next stop", THE SYSTEM SHALL scroll to the next stop that is not cleared, after the current one, and make it the current stop.
+12.3 WHEN the user taps "Done looking" on a stop, THE SYSTEM SHALL mark it cleared, collapse it to its title row, and update the cleared counter; WHEN the user taps "Reopen", THE SYSTEM SHALL undo that.
+12.4 THE SYSTEM SHALL keep cleared stops in `sessionStorage` for the current tab only, keyed by building, and SHALL ignore stored IDs that are not stops on the current tour.
+12.5 WHERE JavaScript is not available, THE SYSTEM SHALL render every stop as a plain, fully expanded list with no guided-tour controls.
+12.6 WHEN the user submits the apartment input, THE SYSTEM SHALL update the tour without a full page reload, and a `?apt=` link SHALL still open the same tour directly.
+12.7 THE SYSTEM SHALL keep form inputs at 16 px or larger so the phone does not zoom on focus, and SHALL never disable zoom.
+12.8 THE SYSTEM SHALL give every button and tap-to-open control a tap target at least 44 px tall.
+
+## R13. Card hierarchy and design tokens (task 27)
+13.1 THE SYSTEM SHALL define severity colours, card radius and card spacing as theme tokens in `globals.css`, and stop cards, disclosures and links SHALL use shared `Card`, `Disclosure` and `TextLink` components.
+13.2 THE SYSTEM SHALL make high-priority stop cards visibly dominant over medium and low ones (stronger edge, tint and title size), without relying on colour alone (the severity label stays).
+13.3 THE SYSTEM SHALL show an inline SVG room icon per stop (bathroom, radiator, kitchen, outlet, alert), with no icon library.
+
+## R14. Motion and data view (task 28)
+14.1 THE SYSTEM SHALL animate only the card entrance, the current-stop flashlight glow, the "Done looking" checkmark and the lantern swing, and nothing SHALL block a tap while it moves.
+14.2 WHERE the user prefers reduced motion, THE SYSTEM SHALL turn all of these animations off (R7.2).
+14.3 THE SYSTEM SHALL show, per stop, a bar of open versus not-open records and, when a record is open, a marker for the oldest open record on the stop's date range; every number and position SHALL come from `StopFacts` through a pure function in `lib/tour`, never computed in the UI.
+14.4 WHILE the tour loads, THE SYSTEM SHALL show skeleton stop cards (R5.10).
+14.5 WHEN no rule produces a stop, THE SYSTEM SHALL show an illustrated empty state with the R5.8 text.
+14.6 WHEN the user has typed 3 or more characters and paused, THE SYSTEM SHALL suggest buildings from `/api/resolve`, discarding answers to older keystrokes.
+
+## R15. Read-aloud and print (task 29)
+15.1 WHERE the browser supports the Web Speech API, THE SYSTEM SHALL offer "Read this stop" on each stop and "Read the tour" once, and SHALL hide both where it is not supported.
+15.2 THE SYSTEM SHALL read only the stop's area and its validated Look and Ask text, and a second tap SHALL stop reading.
+15.3 WHEN the tour is printed, THE SYSTEM SHALL print only high-priority stops, on a light background, without the guided-tour and form controls, and SHALL say that only high-priority stops are printed.
