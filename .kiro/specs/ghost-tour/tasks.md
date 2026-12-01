@@ -136,7 +136,7 @@ Feature freeze for tasks 23–25: end of Dec 3.
 
 ## Design pass (user-requested, Dec 1). Build 26–29 in order before task 18. Feature freeze end of Dec 3.
 
-- [ ] 26. Guided tour + checklist — timebox 2 h, cut if over
+- [x] 26. Guided tour + checklist — timebox 2 h, cut if over
   - Load skill `mobile-native` first; apply its fixes to the sticky bar, tap targets, safe areas and the apt input.
   - `lib/tour/progress.ts` (pure, tested); sticky "Stop N of M" bar, "Next stop", "Done looking"/"Reopen", "N/M cleared"; `sessionStorage` per tab.
   - Plain list without JavaScript; apt input via `next/form` (no full reload), autofocus when empty; `?apt=` links still work.

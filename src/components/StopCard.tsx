@@ -1,4 +1,6 @@
 import EvidenceList from "@/components/EvidenceList";
+import { GuidedStop } from "@/components/GuidedTour";
+import { stopDomId } from "@/lib/tour/progress";
 import Icon from "@/components/Icon";
 import type { Stop } from "@/lib/tour/types";
 
@@ -21,8 +23,8 @@ export default function StopCard({
   building: { bbl: string; bin: string; label: string; apt: string | null };
 }) {
   const sev = SEVERITY[stop.severity];
-  return (
-    <li className={`rounded-xl border border-l-4 border-slate-700 ${sev.edge} bg-slate-900/80 p-4 shadow-lg shadow-black/30`}>
+  const head = (
+    <>
       <div className="flex items-center justify-between gap-2 text-sm">
         <span className="flex items-center gap-1.5 text-slate-400">
           <Icon name="ghost" className="h-4 w-4" />
@@ -30,10 +32,14 @@ export default function StopCard({
         </span>
         <span className={`rounded-full px-2 py-0.5 font-medium ring-1 ${sev.badge}`}>{sev.label}</span>
       </div>
-      <h2 className="mt-2 flex items-center gap-2 text-xl font-bold text-slate-50">
+      <h2 tabIndex={-1} className="mt-2 flex items-center gap-2 text-xl font-bold text-slate-50 focus:outline-none">
         <Icon name={stop.icon} className="h-6 w-6 shrink-0 text-amber-300" />
         {stop.area}
       </h2>
+    </>
+  );
+  const body = (
+    <>
       {stop.scope && (
         <p className="mt-1 text-sm font-medium text-amber-200">
           {stop.scope}
@@ -52,6 +58,15 @@ export default function StopCard({
         </div>
       </dl>
       <EvidenceList evidence={stop.evidence} ruleId={stop.ruleId} building={building} />
+    </>
+  );
+  return (
+    <li
+      id={stopDomId(stop.ruleId)}
+      data-severity={stop.severity}
+      className={`scroll-mt-4 rounded-xl border border-l-4 border-slate-700 ${sev.edge} bg-slate-900/80 p-4 shadow-lg shadow-black/30`}
+    >
+      <GuidedStop id={stop.ruleId} area={stop.area} head={head} body={body} />
     </li>
   );
 }

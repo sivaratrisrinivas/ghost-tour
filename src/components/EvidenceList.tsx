@@ -14,7 +14,7 @@ export function EvidenceItem({ r }: { r: EvidenceRecord }) {
         {r.story ? ` · Story ${r.story}` : ""}
       </p>
       <p className="mt-1 break-words text-base text-slate-200">{r.summary || "(no description on the record)"}</p>
-      <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block py-1 text-amber-300 underline underline-offset-4">
+      <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center text-amber-300 underline underline-offset-4">
         View city record
       </a>
     </li>
@@ -37,7 +37,7 @@ export default function EvidenceList({
   const p = evidencePreview(evidence);
   return (
     <details className="group mt-4 border-t border-slate-700/70 pt-2">
-      <summary className="flex cursor-pointer list-none items-center gap-2 py-2 text-base font-medium text-amber-300 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 py-2 text-base font-medium text-amber-300 [&::-webkit-details-marker]:hidden">
         <Icon name="link" className="h-4 w-4" />
         <span>See the records ({p.total})</span>
         <span aria-hidden="true" className="ml-auto transition-transform group-open:rotate-90 motion-reduce:transition-none">
@@ -52,7 +52,7 @@ export default function EvidenceList({
       {p.more && (
         <Link
           href={recordsHref(building, ruleId)}
-          className="mt-2 inline-block py-2 text-base font-medium text-amber-300 underline underline-offset-4"
+          className="mt-2 inline-flex min-h-11 items-center text-base font-medium text-amber-300 underline underline-offset-4"
         >
           Show all {p.total} records
         </Link>

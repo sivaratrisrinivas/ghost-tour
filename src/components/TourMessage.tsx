@@ -4,7 +4,7 @@ import Icon from "@/components/Icon";
 import { readFixtureIndex } from "@/lib/data/source";
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  return <main className="mx-auto w-full max-w-xl flex-1 px-4 py-8">{children}</main>;
+  return <main className="safe-page mx-auto w-full max-w-xl flex-1">{children}</main>;
 }
 
 /** Full-page message for the error table in design.md §9, with demo links as a way out (R1.5). */

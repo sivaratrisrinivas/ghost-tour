@@ -16,7 +16,7 @@ export default function SummaryHeader({
 }) {
   return (
     <header className="flashlight relative">
-      <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-300">
+      <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-amber-300">
         <Icon name="lantern" className="h-4 w-4" />
         Ghost Tour
       </Link>
@@ -44,7 +44,7 @@ export default function SummaryHeader({
       )}
 
       <details className="group mt-4 rounded-xl border border-slate-700 bg-slate-900/80 p-3">
-        <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-medium text-slate-100 [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-medium text-slate-100 [&::-webkit-details-marker]:hidden">
           {summary.totalRecords} city {summary.totalRecords === 1 ? "record" : "records"} checked
           <span aria-hidden="true" className="ml-auto text-amber-300 transition-transform group-open:rotate-90 motion-reduce:transition-none">
             ›

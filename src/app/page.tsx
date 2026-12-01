@@ -11,7 +11,7 @@ export default async function Home() {
   const demos = (await readFixtureIndex()).map(({ slug, label, bbl, bin }) => ({ slug, label, bbl, bin }));
   const demo = demos.find((d) => d.slug === DEMO.slug);
   return (
-    <main className="mx-auto w-full max-w-xl flex-1 px-4 py-10">
+    <main className="safe-page mx-auto w-full max-w-xl flex-1">
       <header className="flashlight relative">
         <Icon name="ghost" className="ghost-float h-12 w-12 text-slate-200" />
         <h1 className="mt-3 text-3xl font-bold text-slate-50">Ghost Tour</h1>

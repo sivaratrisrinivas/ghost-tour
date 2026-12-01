@@ -15,7 +15,7 @@ export default function Comebacks({ comebacks }: { comebacks: Comeback[] }) {
         {comebacks.map((c) => (
           <li key={c.id}>
             <details className="group rounded-xl border border-slate-700 bg-slate-900/80 p-3">
-              <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-medium text-slate-100 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-medium text-slate-100 [&::-webkit-details-marker]:hidden">
                 “{c.line}”
                 <span aria-hidden="true" className="ml-auto text-amber-300 transition-transform group-open:rotate-90 motion-reduce:transition-none">
                   ›

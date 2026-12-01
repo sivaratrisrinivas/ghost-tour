@@ -19,6 +19,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // Safe areas (env(safe-area-inset-*)) only report real values with viewport-fit=cover.
+  viewportFit: "cover",
+  // Android keyboard shrinks the layout, so the sticky bar stays above it. Zoom is never disabled.
+  interactiveWidget: "resizes-content",
+  // Dark-only app, so one theme colour (matches the page top).
   themeColor: "#0b1020",
   colorScheme: "dark",
 };
