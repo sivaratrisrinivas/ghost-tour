@@ -177,5 +177,6 @@ Feature freeze for tasks 23–25: end of Dec 3.
 - [ ] 33. Ghost guide: interactive scratchboard art (skill `anidoodle`) — timebox 4 h, cut to the home hero if over
   - Brief: `.kiro/specs/ghost-tour/anidoodle-brief.md`. Look still → user approval → all states → gate + replay → fresh critic → final approval.
   - Port the piece into `src/components/GhostGuide.tsx` (client, lazy, canvas, aria-hidden), static fallback image, reduced-motion still.
+  - Progress (2026-12-02): look still approved; interactive piece built in `~/art` (`src/canvas-core/ghostGuide.ts`, preview `out/ghost-home.html`); replay gate 21/22; critic rounds 1–2 done, round-3 fixes listed in `~/art/ledger.md`. Not yet ported into the app.
 
 Skipped by decision: sound, persistent recent buildings, floorplan/3D/AR, an invented "scariest" ranking.
