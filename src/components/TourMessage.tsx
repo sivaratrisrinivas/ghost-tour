@@ -18,11 +18,11 @@ export default async function TourMessage({ title, body, retryHref }: { title: s
       <p className="mt-3 text-[19px] leading-snug text-ink-2">{body}</p>
       <div className="mt-6 flex flex-col gap-1 text-[17px]">
         {retryHref && (
-          <TextLink href={retryHref} tap>
+          <TextLink href={retryHref} tap tone="nav">
             Try again
           </TextLink>
         )}
-        <TextLink href="/" tap>
+        <TextLink href="/" tap tone="nav">
           Search for another address
         </TextLink>
       </div>

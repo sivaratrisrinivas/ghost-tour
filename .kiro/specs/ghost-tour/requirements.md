@@ -173,3 +173,12 @@ EARS patterns used: Ubiquitous ("THE SYSTEM SHALL"), Event-driven ("WHEN … THE
 18.3 WHERE the device has a fine pointer that can hover, THE SYSTEM SHALL show hover states on buttons, rows and links and a pointer cursor on enabled buttons; touch devices SHALL get no hover states.
 18.4 WHILE JavaScript is running and focus is not in a text field, THE ← and → keys SHALL move to the previous and next card without marking anything cleared, and keyboard moves SHALL not animate.
 18.5 THE home screen SHALL scale its headline and centre its content on wide screens, keeping one primary action.
+
+## R19. Colour: the Proof direction (task 34, user-requested Dec 2)
+**User story:** As a renter scanning a card in a hallway, I want the thing I'm meant to press to be the loudest element on the screen, so that I don't have to decide which of several bright things to tap.
+
+19.1 WHILE the palette defines the accents, THE system SHALL use amber `accent` only for actions (the one primary button per screen, the keyboard focus ring and the cleared tick) and teal `proof` only for links that lead to a city record (record links, dataset links, a stop's scope line); bullets, back links, secondary buttons, "Read this stop" and progress segments SHALL use neutral ink. (Supersedes the "one lantern accent" clause of R17.6: there are now two accents with disjoint jobs; R17.6's system-font, canvas, severity-in-text and contrast clauses still hold.)
+19.2 THE lantern light SHALL be identical at every severity, and severity SHALL be carried by the eyebrow, the card edge and the open bar rather than by a full-card colour wash.
+19.3 WHEN a severity colour and `accent`, or the two accents, are placed where they could be confused, THE system SHALL keep them at least 1.3:1 apart in luminance; `proof` SHALL be at least 50 (sRGB distance) from each neutral it sits beside.
+19.4 EVERY text colour pair in `@theme` SHALL meet WCAG AA (4.5:1), including black on `accent`, and `tests/design-rules.test.ts` SHALL assert this by re-deriving the tokens rather than hard-coding expected values.
+19.5 WITHIN a stop card, a rule SHALL separate the Look/Ask instruction from its supporting material (read-aloud, comebacks, records), so none of them reads as part of the Ask line.

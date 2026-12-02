@@ -333,3 +333,17 @@ Skill `emil-design-eng` (via `ask-emil`): hover gated to hover-capable pointers 
 - Placement: phone, right-aligned in the top gap, at most 200 px; from 1024 px, a 440 px column beside the headline. It is the home screen's only moving thing (the demo link's lantern swing is gone).
 - Tour: stills of the same piece, the cheer pose on the closing card when every stop is cleared and the searching pose in the empty state.
 - Tap paths unchanged (decorative; no new controls).
+
+## 22. Colour: the Proof direction (user-requested, Dec 2, "current color pattern is looking like shit")
+
+Recon was done first (skill `emil-design-eng` via `ask-emil`, and `huashu-art-motion` §色板 for one palette per screen): **all 14 text pairs in the old palette already passed WCAG AA**, so the complaint was aesthetic, not a failure. The real faults were that amber was on every link, bullet and secondary control — so the accent meant nothing and "Done, next" could not dominate — and that `[data-severity="high"]`'s red radial painted each card pink.
+
+Per skill `prototype`, three genuinely different directions were built behind a picker at `/prototypes/palette` (identical markup, tokens only, picker chrome from PICKER.md verbatim): **Quiet Ledger** (near-black, amber reserved for the button, links neutral), **Lantern** (warm charcoal, amber for both, warm glow kept) and **Proof** (ink base, teal second accent for evidence, amber for actions). The user chose **Proof**; the prototype surface was then deleted (Hard Rule 5).
+
+- **Tokens (`@theme`)**: canvas `#121417`, surface `#1e2226`, surface-2 `#2a2f35`, hairline `#3a4047`, ink `#f2efe8`, ink-2 `#a8a29a`, ink-3 `#9c968c`, accent `#f2b33d` (hover `#ffc755`), **proof `#5fb3a1`** (hover `#7fcfba`), sev-high `#ff7a68`, sev-medium `#c98f45`, sev-low `#9c968c`. Radius: card 14 px, field 12 px (was 24/16). Neutrals are warm-neutral gray instead of blue-biased (`#a1a1a6` → `#a8a29a`).
+- **Two accents, two jobs**: `accent` = actions (the one primary button per screen, focus rings, the cleared tick, the lantern motif); `proof` = "this leads to a city record" (record and dataset links, scope line). Bullets, back links, secondary buttons, "Read this stop" and progress segments are neutral ink.
+- **Severity stops carrying colour washes**: the lantern light is uniform `accent/0.06` at every severity; severity reads from the eyebrow, `Card`'s top edge (`ring-sev-high/30`) and the open bar. `sev-medium` moved off `#ffd60a` because it sat 1.06:1 from the old amber; it is now 1.51:1 from `accent`.
+- **`TextLink` gains `tone`**: `proof` (default) or `nav` (neutral, for "Search for another address" and "Try again"). Neither is amber.
+- **Card anatomy**: a `border-t border-hairline` rule after *Read this stop*, so the broker section and records no longer read as a continuation of the Ask line. `Comebacks` takes a `className` for the spacing.
+- **Checked, not guessed**: `tests/design-rules.test.ts` re-derives every `@theme` token and asserts (a) all text pairs ≥ 4.5:1, (b) black on accent ≥ 4.5:1, (c) severity and the two accents ≥ 1.3:1 apart in luminance, (d) proof ≥ 50 sRGB-distance from each neutral. (c) and (d) use different metrics on purpose: severity/proof-against-accent separate by lightness because they are all warm; proof separates from neutrals by hue because it is deliberately matched in lightness to body text.
+- Tap paths, motion, no-JS and print behaviour unchanged.

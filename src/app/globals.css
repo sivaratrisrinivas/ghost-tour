@@ -1,25 +1,33 @@
 @import "tailwindcss";
 
 /*
- * Design tokens (design.md §19, R17.6). Black canvas, raised surfaces, one lantern accent.
- * Contrast (WCAG): ink-3 on surface-2 is the lowest text pair at 4.85:1; accent on canvas 11.8:1;
- * black text on the accent button 11.8:1; sev-high on surface 6.0:1.
+ * Design tokens (design.md §19, R17.6; Proof direction, design.md §22).
+ * Two accents with two jobs: `accent` (amber) marks actions — buttons, focus rings and the cleared
+ * tick; `proof` (teal) marks evidence — links to a city record, record counts and the scope line.
+ * The old scheme spent amber on every link and bullet, so the primary button had nothing left to
+ * dominate with. Severity is a muted scale (coral / bronze / gray) that never competes with either.
+ *
+ * Contrast (WCAG): lowest text pair is ink-3 on surface-2 at 4.60:1; proof on surface 6.44:1;
+ * accent on canvas 9.92:1; black text on the accent button 11.29:1; sev-high on surface 6.28:1;
+ * sev-medium on surface 5.72:1 and 1.51:1 away from accent, so a medium eyebrow never reads as the button.
  */
 @theme {
-  --color-canvas: #000000;
-  --color-surface: #1c1c1e;
-  --color-surface-2: #2c2c2e;
-  --color-hairline: #38383a;
-  --color-ink: #f5f5f7;
-  --color-ink-2: #a1a1a6;
-  --color-ink-3: #98989d;
-  --color-accent: #ffb340;
-  --color-accent-hover: #ffc56b;
-  --color-sev-high: #ff6961;
-  --color-sev-medium: #ffd60a;
-  --color-sev-low: #a1a1a6;
-  --radius-card: 1.5rem;
-  --radius-field: 1rem;
+  --color-canvas: #121417;
+  --color-surface: #1e2226;
+  --color-surface-2: #2a2f35;
+  --color-hairline: #3a4047;
+  --color-ink: #f2efe8;
+  --color-ink-2: #a8a29a;
+  --color-ink-3: #9c968c;
+  --color-accent: #f2b33d;
+  --color-accent-hover: #ffc755;
+  --color-proof: #5fb3a1;
+  --color-proof-hover: #7fcfba;
+  --color-sev-high: #ff7a68;
+  --color-sev-medium: #c98f45;
+  --color-sev-low: #9c968c;
+  --radius-card: 14px;
+  --radius-field: 0.75rem;
   --spacing-card: 1.5rem;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
@@ -145,19 +153,24 @@ summary,
  * Solid where the user asks for less transparency.
  */
 .material {
-  background: rgb(18 18 20 / 0.9);
+  background: rgb(30 34 38 / 0.94);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
 }
 @media (prefers-reduced-transparency: reduce) {
   .material {
-    background: #161618;
+    background: #23272c;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 }
 
-/* The lantern light: a soft warm glow at the top of a card or page. Decorative, under the text. */
+/*
+ * The lantern light: a soft warm glow at the top of a card or page. Decorative, under the text.
+ * Kept faint and uniform (design.md §22): at 14% the red washed the whole card pink and the card
+ * stopped reading as a raised surface. Severity now comes from the eyebrow, the card edge and the
+ * open bar, so the light no longer carries it.
+ */
 .lantern-light {
   position: relative;
   isolation: isolate;
@@ -169,10 +182,7 @@ summary,
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(ellipse 90% 60% at 50% -10%, rgb(255 179 64 / 0.12), transparent 70%);
-}
-.lantern-light[data-severity="high"]::before {
-  background: radial-gradient(ellipse 90% 60% at 50% -10%, rgb(255 105 97 / 0.14), transparent 70%);
+  background: radial-gradient(ellipse 90% 60% at 50% -10%, rgb(242 179 61 / 0.06), transparent 70%);
 }
 
 /* Home: the lantern light falls from above across the whole page, with no edge. */
@@ -185,7 +195,7 @@ summary,
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(90% 55% at 35% 0%, rgb(255 179 64 / 0.1), transparent 65%);
+  background: radial-gradient(90% 55% at 35% 0%, rgb(242 179 61 / 0.07), transparent 65%);
 }
 
 /* Checkmark tick (closing card rows). Without motion it is simply drawn. */

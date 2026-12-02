@@ -265,7 +265,9 @@ export function DeckBar() {
               aria-label={`Stop ${i + 1}: ${s.area}${done ? ", cleared" : ""}`}
               className="group flex h-11 flex-1 items-center"
             >
-              <span className={`segment block h-1 w-full rounded-full ${on ? "bg-ink" : done ? "bg-accent" : "bg-hairline group-hover:bg-ink-3"}`} />
+              <span
+                className={`segment block h-1 w-full rounded-full ${on ? "bg-ink" : done ? "bg-ink-3" : "bg-hairline group-hover:bg-ink-3"}`}
+              />
             </button>
           );
         })}

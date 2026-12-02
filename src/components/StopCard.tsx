@@ -45,7 +45,7 @@ export default function StopCard({
           {stop.area}
         </h2>
         {stop.scope && (
-          <p className="mt-1 text-[15px] font-medium text-accent">
+          <p className="mt-1 text-[15px] font-medium text-proof">
             {stop.scope}
             {building.apt ? ` · Apt ${building.apt}` : ""}
           </p>
@@ -63,8 +63,12 @@ export default function StopCard({
         </dl>
         <ReadAloud area={stop.area} look={stop.look} ask={stop.ask} />
 
-        <Comebacks comebacks={comebacks} />
-        <EvidenceList evidence={stop.evidence} ruleId={stop.ruleId} building={building} />
+        {/* The rule separates the card's instruction (Look/Ask) from its supporting material. Without
+            it "Read this stop" and the broker section read as a continuation of the Ask line. */}
+        <div className="mt-5 border-t border-hairline pt-5">
+          <Comebacks comebacks={comebacks} className="" />
+          <EvidenceList evidence={stop.evidence} ruleId={stop.ruleId} building={building} />
+        </div>
       </Card>
     </GuidedStop>
   );

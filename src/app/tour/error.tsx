@@ -21,7 +21,7 @@ export default function TourError({ error, retry }: { error: unknown; retry: () 
         >
           Try again
         </button>
-        <Link href="/" className="inline-flex min-h-11 items-center text-[17px] text-accent">
+        <Link href="/" className="inline-flex min-h-11 items-center text-[17px] text-ink-2 hover:text-ink">
           Search for another address
         </Link>
       </div>

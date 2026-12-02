@@ -35,10 +35,11 @@ export default async function Home() {
           <AddressSearch demos={demos} />
         </div>
         {demo && (
+          // Secondary by design: amber belongs to the search button, which is this screen's one action.
           <Link
             href={tourHref({ ...demo, apt: DEMO.apt })}
             data-ghost-leave
-            className="press mt-6 inline-flex min-h-11 items-center gap-2 text-[17px] font-medium text-accent hover:text-accent-hover"
+            className="press mt-6 inline-flex min-h-11 items-center gap-2 text-[17px] font-medium text-ink-2 hover:text-ink"
           >
             <Icon name="lantern" className="h-5 w-5 shrink-0" />
             Try the demo tour

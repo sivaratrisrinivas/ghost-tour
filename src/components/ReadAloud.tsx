@@ -41,7 +41,7 @@ export default function ReadAloud({ area, look, ask }: { area: string; look: str
       onClick={toggle}
       aria-pressed={speaking}
       data-print="hide"
-      className="press mt-5 -ml-1 inline-flex min-h-11 items-center gap-2 rounded-full px-1 text-[15px] font-medium text-accent hover:text-accent-hover"
+      className="press mt-5 -ml-1 inline-flex min-h-11 items-center gap-2 rounded-full px-1 text-[15px] font-medium text-ink-2 hover:text-ink"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 10v4h4l5 4V6L8 10H4Z" />

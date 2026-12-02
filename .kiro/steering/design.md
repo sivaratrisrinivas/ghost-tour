@@ -21,6 +21,18 @@ Read before building or changing UI. Project rules; each has its reason and sour
   Why: renters also prepare on a laptop the night before; a stretched phone layout wastes the screen.
   <!-- 2026-12-01: "you are treating this as mobile app, treat it as a combination of mobile & web apps" -->
 
+## Colour
+
+- **Two accents, two jobs: `accent` (amber) is for actions only — the one primary button per screen, the focus ring and the cleared tick. `proof` (teal) means "this leads to a city record" — links to records, dataset links, record counts and a stop's scope line.** Nothing else gets a colour: bullets, back links, secondary buttons, "Read this stop" and progress segments are neutral ink.
+  Why: amber was on every link and bullet, so the accent meant nothing and "Done, next" could not dominate the screen. The product's rule is "no claim without a record", so making proof a colour is the one thing worth spending a hue on.
+  <!-- 2026-12-02: "current color pattern is looking like shit" → Proof direction chosen from a 3-variant picker at /prototypes/palette -->
+- **No full-card colour wash.** The lantern light stays faint and identical for every severity; severity reads from the eyebrow, the card's top edge and the open bar instead.
+  Why: at 14% the red radial painted the whole card pink and it stopped reading as a raised surface.
+  <!-- 2026-12-02: Proof direction, design.md §22 -->
+- **Severity colours are muted and kept away from `accent`** (`sev-medium` is ≥1.3:1 from `accent`), so a "Medium priority" eyebrow never reads as the button.
+  Why: `#ffd60a` sat 1.06:1 from the old amber — two of the three severities were effectively invisible or confusable.
+  <!-- 2026-12-02: contrast measured, not guessed; every text pair is checked in `tests/design-rules.test.ts` -->
+
 ## Interaction
 
 - **Every core path takes at most 2 taps after typing; new UI never adds a tap to one.** Write the tap path in `.kiro/specs/ghost-tour/design.md` before building. Current paths: home → suggestion → tour; demo link → tour; Done, next → next card; open card → broker line → reply; open card → See the records → record; progress segment → that stop.

@@ -17,7 +17,7 @@ export default function SummaryHeader({
 }) {
   return (
     <header>
-      <Link href="/" className="press -ml-1 inline-flex min-h-11 items-center gap-1 text-[17px] text-accent hover:text-accent-hover" data-print="hide">
+      <Link href="/" className="press -ml-1 inline-flex min-h-11 items-center gap-1 text-[17px] text-ink-2 hover:text-ink" data-print="hide">
         <Icon name="chevron-left" className="h-5 w-5" />
         Search
       </Link>
@@ -26,7 +26,8 @@ export default function SummaryHeader({
         <ul className="mt-3 flex flex-col gap-1">
           {summary.notices.map((n) => (
             <li key={n} className="flex gap-2 text-[15px] leading-snug text-ink">
-              <span aria-hidden="true" className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+              {/* A marker, not an accent: amber is reserved for the one action per screen. */}
+              <span aria-hidden="true" className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-ink-3" />
               {n}
             </li>
           ))}

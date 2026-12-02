@@ -25,7 +25,7 @@ export default async function RecordsPage(props: PageProps<"/tour/records">) {
   const pg = evidencePage(stop.evidence, parsePage(one(sp.page)));
   return (
     <Shell>
-      <Link href={tourHref(b)} className="press -ml-1 inline-flex min-h-11 items-center gap-1 text-[17px] text-accent">
+      <Link href={tourHref(b)} className="press -ml-1 inline-flex min-h-11 items-center gap-1 text-[17px] text-ink-2 hover:text-ink">
         <Icon name="chevron-left" className="h-5 w-5" />
         Tour
       </Link>
@@ -34,7 +34,7 @@ export default async function RecordsPage(props: PageProps<"/tour/records">) {
         {label || "Selected building"}
         {stop.scope && apt ? ` · Apt ${apt}` : ""}
       </p>
-      {stop.scope && <p className="mt-1 text-[15px] font-medium text-accent">{stop.scope}</p>}
+      {stop.scope && <p className="mt-1 text-[15px] font-medium text-proof">{stop.scope}</p>}
       <p className="mt-1 text-[13px] text-ink-3">{pg.rangeLine}</p>
 
       <ul className="mt-5 rounded-card bg-surface px-5 ring-1 ring-white/[0.06]">
