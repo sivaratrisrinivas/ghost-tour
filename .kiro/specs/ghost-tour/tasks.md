@@ -98,9 +98,11 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
 
 - [x] 17. Pick the demo building and polish the screens it shows — 45 min
 
-- [ ] 18. README (setup, architecture diagram, screenshots, license) + Devpost draft — 60 min
+- [x] 18. README (setup, architecture diagram, screenshots, license) + Devpost draft — 60 min
+  - Done (2026-12-02): README rewritten (badges, screenshots in `docs/screenshots/`, Mermaid architecture, setup, env, tests, Kiro section); Devpost draft `docs/devpost.md`; shot-by-shot video script for a separate harness `docs/demo-video/SCRIPT.md`.
 
-- [ ] 19. KIRO_USAGE.md write-up / blog draft (specs, steering, hooks, MCP, vibe vs spec) — 30 min
+- [x] 19. KIRO_USAGE.md write-up / blog draft (specs, steering, hooks, MCP, vibe vs spec) — 30 min
+  - Done (2026-12-02): `docs/kiro-writeup.md`.
 
 - [ ] 20. Record the video (target 2:00–2:30, under 3:00) and upload to YouTube — 60 min
   - Problem ≤ 15 s; product on screen by ~0:20; Kiro segment ~45 s; licensed or no music.
