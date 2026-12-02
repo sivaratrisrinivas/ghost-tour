@@ -226,32 +226,6 @@ summary,
     animation: check-draw 220ms var(--ease-out-soft) 40ms both;
   }
 
-  /* Lantern swing: hung from its ring, a damped swing over the first second of an 8 s cycle. */
-  @keyframes lantern-swing {
-    0%,
-    13%,
-    100% {
-      transform: rotate(0deg);
-    }
-    3% {
-      transform: rotate(8deg);
-    }
-    6.5% {
-      transform: rotate(-5deg);
-    }
-    10% {
-      transform: rotate(2deg);
-    }
-  }
-  .lantern-swing {
-    transform-origin: 50% 10%;
-    animation: lantern-swing 8s ease-in-out 2.5s infinite;
-  }
-  a:hover .lantern-swing,
-  a:focus-visible .lantern-swing,
-  a:active .lantern-swing {
-    animation-play-state: paused;
-  }
   /* Loading: the lantern is the one thing that moves while records load. */
   @keyframes lantern-sway {
     from {

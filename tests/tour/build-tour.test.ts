@@ -39,7 +39,8 @@ describe("assembleTour", () => {
     vi.resetModules();
     vi.doMock("@/lib/rules/engine", async (orig) => {
       const real = await orig<typeof import("@/lib/rules/engine")>();
-      return { runRules: (xs: unknown[]) => real.runRules(xs).map((s) => ({ ...s, ask: `${s.ask} About 999 more.` })) };
+      // pass every argument through: the tour day (asOf) too, or the test depends on the real date
+      return { runRules: (...args: Parameters<typeof real.runRules>) => real.runRules(...args).map((s) => ({ ...s, ask: `${s.ask} About 999 more.` })) };
     });
     const { assembleTour: assemble } = await import("@/lib/tour/build-tour");
     const log = vi.fn<(d: DroppedStop) => void>();

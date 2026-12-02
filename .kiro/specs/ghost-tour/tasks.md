@@ -174,9 +174,10 @@ Feature freeze for tasks 23–25: end of Dec 3.
   - Skill `ask-emil` → `emil-design-eng`. Two-column desktop tour with sticky sidebar navigator; phone layout unchanged below lg; hover-only-on-hover devices; ←/→ keys without animation; wide home.
   - _Requirements: 18.1–18.5_
 
-- [ ] 33. Ghost guide: interactive scratchboard art (skill `anidoodle`) — timebox 4 h, cut to the home hero if over
+- [x] 33. Ghost guide: interactive scratchboard art (skill `anidoodle`) — timebox 4 h, cut to the home hero if over
   - Brief: `.kiro/specs/ghost-tour/anidoodle-brief.md`. Look still → user approval → all states → gate + replay → fresh critic → final approval.
   - Port the piece into `src/components/GhostGuide.tsx` (client, lazy, canvas, aria-hidden), static fallback image, reduced-motion still.
   - Progress (2026-12-02): look still approved; interactive piece built in `~/art` (`src/canvas-core/ghostGuide.ts`, preview `out/ghost-home.html`); replay gate 21/22; critic rounds 1–2 done, round-3 fixes listed in `~/art/ledger.md`. Not yet ported into the app.
+  - Done (2026-12-02): critic round 3 "ship with fixes"; its two P1s (head identity, shrug neck) fixed and checked on crops. Ported: engine in `src/lib/art/` (Apache-2.0 notice + LICENSE), `GhostGuide.tsx` (idle-time dynamic import, still `/ghost-guide.png` for first paint, no-JS and reduced motion), home states from `AddressSearch` (busy, error, idle) and `data-ghost-leave` links (leaving), demo-link lantern swing removed. Closing card (all cleared) and empty state use stills of the same piece (cheer, searching), not live canvases, to keep one moving thing per screen and the tour page light. Open P2s: hem line, fist, small focus reach on phone.
 
 Skipped by decision: sound, persistent recent buildings, floorplan/3D/AR, an invented "scariest" ranking.

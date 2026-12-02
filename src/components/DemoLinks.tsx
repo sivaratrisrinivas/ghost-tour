@@ -18,7 +18,7 @@ export default function DemoLinks({ demos, heading = "Or try a demo building" }:
       <ul className="overflow-hidden rounded-field bg-surface ring-1 ring-white/[0.06]">
         {demos.map((d) => (
           <li key={d.slug} className="border-t border-hairline first:border-t-0">
-            <Link href={tourHref(d)} className="flex min-h-12 items-center gap-3 px-5 py-3 text-[17px] text-ink hover:bg-surface-2 active:bg-surface-2">
+            <Link href={tourHref(d)} data-ghost-leave className="flex min-h-12 items-center gap-3 px-5 py-3 text-[17px] text-ink hover:bg-surface-2 active:bg-surface-2">
               <span className="min-w-0 flex-1 truncate">{d.label}</span>
               <Icon name="chevron-right" className="h-4 w-4 shrink-0 text-ink-3" />
             </Link>

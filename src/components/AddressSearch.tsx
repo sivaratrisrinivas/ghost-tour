@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import DemoLinks, { type DemoBuilding } from "@/components/DemoLinks";
+import { setGhostState } from "@/components/GhostGuide";
 import Icon from "@/components/Icon";
 import type { BuildingCandidate } from "@/lib/data/geosearch";
 import { tourHref } from "@/lib/tour/href";
@@ -18,6 +19,14 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
   const [state, setState] = useState<State>({ kind: "idle" });
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inflight = useRef<AbortController | null>(null);
+
+  // Task 33: the ghost guide follows the lookup. Typing or a pending lookup swings the lantern;
+  // nothing found or a failed lookup is a shrug.
+  const pending = state.kind === "loading";
+  useEffect(() => {
+    if (state.kind === "error" || (state.kind === "results" && state.candidates.length === 0)) setGhostState("error");
+    else if (!pending) setGhostState("idle");
+  }, [state, pending]);
 
   // Nothing left running after the user leaves the page.
   useEffect(
@@ -61,6 +70,7 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
       setState({ kind: "idle" });
       return;
     }
+    setGhostState("busy");
     // Suggest once typing pauses, not on every key.
     timer.current = setTimeout(() => void lookup(text, false), 300);
   }
@@ -72,6 +82,7 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
       setState({ kind: "error", message: "Type at least a street number and name." });
       return;
     }
+    setGhostState("busy");
     void lookup(q, true);
   }
 
@@ -90,6 +101,7 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
             enterKeyHint="search"
             placeholder="1530 Grand Concourse, Bronx"
             value={q}
+            data-anidoodle="search"
             onChange={(e) => onChange(e.target.value)}
             className="min-w-0 flex-1 bg-transparent py-2 text-[17px] text-ink placeholder:text-ink-3 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
@@ -123,7 +135,7 @@ export default function AddressSearch({ demos = [] }: { demos?: DemoBuilding[] }
             <ul className="overflow-hidden rounded-field bg-surface ring-1 ring-white/[0.06]">
               {state.candidates.map((c) => (
                 <li key={c.bin} className="border-t border-hairline first:border-t-0">
-                  <Link href={tourHref(c)} className="flex min-h-14 items-center gap-3 px-5 py-3 hover:bg-surface-2 focus-visible:bg-surface-2 active:bg-surface-2">
+                  <Link href={tourHref(c)} data-ghost-leave className="flex min-h-14 items-center gap-3 px-5 py-3 hover:bg-surface-2 focus-visible:bg-surface-2 active:bg-surface-2">
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[17px] text-ink">{c.label}</span>
                       <span className="block text-[13px] text-ink-3">

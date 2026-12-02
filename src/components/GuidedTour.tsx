@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
 import Icon from "@/components/Icon";
@@ -197,12 +198,20 @@ export function GuidedEnd({ children }: { children: React.ReactNode }) {
     <section id="tour-end" hidden={!isCurrent} aria-labelledby="tour-end-title" data-print="hide" className="mt-4 lg:mt-0">
       <Entrance show={isCurrent}>
         <div className="lantern-light rounded-card bg-surface p-card ring-1 ring-white/[0.06]">
-          <h2 id="tour-end-title" tabIndex={-1} className="title-lg focus:outline-none">
-            {g.cleared.length === total ? "That's the tour." : "Almost there."}
-          </h2>
-          <p className="mt-2 text-[17px] text-ink-2">
-            {g.cleared.length} of {total} stops cleared.
-          </p>
+          <div className="flex items-start gap-3">
+            <div className="min-w-0 flex-1">
+              <h2 id="tour-end-title" tabIndex={-1} className="title-lg focus:outline-none">
+                {g.cleared.length === total ? "That's the tour." : "Almost there."}
+              </h2>
+              <p className="mt-2 text-[17px] text-ink-2">
+                {g.cleared.length} of {total} stops cleared.
+              </p>
+            </div>
+            {/* Task 33: the ghost guide cheers when every stop is cleared. A still of the same piece. */}
+            {g.cleared.length === total && (
+              <Image src="/ghost-cheer.png" alt="" aria-hidden="true" width={560} height={560} sizes="112px" className="-my-4 -mr-3 h-28 w-28 shrink-0" />
+            )}
+          </div>
           <ul className="mt-5 overflow-hidden rounded-field bg-surface-2/70">
             {g.stops.map((s) => {
               const done = g.cleared.includes(s.id);

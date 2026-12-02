@@ -325,3 +325,11 @@ Skill `emil-design-eng` (via `ask-emil`): hover gated to hover-capable pointers 
 - Keys: `keydown` on window; ignored with modifiers, in inputs/textareas/selects and contenteditable. ← = `back()`, → = `next()` (moves only). Moves from keys set `dir = "key"`, which has no entrance class.
 - Home: wordmark top; at `lg` the headline section centres vertically, headline clamps up to 4.5rem, pitch max-w-lg, search max-w-xl.
 - Tap paths unchanged; desktop adds stop navigator row → that stop (1 click).
+
+## 21. Ghost guide (task 33, brief `anidoodle-brief.md`)
+- One interactive scratchboard piece, `src/lib/art/ghostGuide.ts`, on the anidoodle engine (`core`, `bake`, `input`, `host`; Apache-2.0, notice in each file). Pure in (tick, env, input log); the host owns the clock and the DOM.
+- `src/components/GhostGuide.tsx`: a `/ghost-guide.png` still (frame 0) paints first and stays for no-JS and `prefers-reduced-motion`. Otherwise the engine is imported in idle time and mounted over the still; the canvas is `aria-hidden`, the box `pointer-events: none`.
+- Inputs: the address field carries `data-anidoodle="search"` (focus, keys, its rect). `AddressSearch` calls `setGhostState` with busy (typing or a lookup pending), error (nothing found or a failed lookup) and idle. Any link with `data-ghost-leave` (suggestions, demo links) sends leaving.
+- Placement: phone, right-aligned in the top gap, at most 200 px; from 1024 px, a 440 px column beside the headline. It is the home screen's only moving thing (the demo link's lantern swing is gone).
+- Tour: stills of the same piece, the cheer pose on the closing card when every stop is cleared and the searching pose in the empty state.
+- Tap paths unchanged (decorative; no new controls).
