@@ -35,7 +35,14 @@ Read before building or changing UI. Project rules; each has its reason and sour
 - **Never disable zoom (`userScalable`, `maximumScale`); inputs are ≥ 16 px instead.** Enforced by `tests/design-rules.test.ts`.
   <!-- 2026-12-01: "no zoom on focus, never disable zoom" -->
 
+- **Every visual deliverable (UI change, art, animation) comes with a local URL the user can open, plus what to try there.** Screenshots are extra, never the only way to see it.
+  Why (inferred): the user wants to judge it on their own screen, not through the agent's headless screenshots.
+  <!-- 2026-12-02: "let me check it out locally, give me the url to open" -->
+
 ## Motion
 
 - **One entrance per container (never a parent entrance plus a child stagger), no uniform stagger, nothing blocks a tap mid-animation, every sequence survives interruption, all off under `prefers-reduced-motion`.** Cast lead/support roles before any timing. Animate only `transform` and `opacity`; never `pointer-events: none` during motion.
   <!-- 2026-12-01: task 28 brief -->
+- **For motion or interactive work, the user reviews a moving, interactive preview they can open, shown in the same turn as any look stills.** Stills never stand in for the motion.
+  Why (inferred): the user asked for motion, so they judge the motion; a still answers a question they didn't ask and delays the one they did.
+  <!-- 2026-12-02: "they look good but where is motion design & animations ?" -->
