@@ -58,3 +58,18 @@ Read before building or changing UI. Project rules; each has its reason and sour
 - **For motion or interactive work, the user reviews a moving, interactive preview they can open, shown in the same turn as any look stills.** Stills never stand in for the motion.
   Why (inferred): the user asked for motion, so they judge the motion; a still answers a question they didn't ask and delays the one they did.
   <!-- 2026-12-02: "they look good but where is motion design & animations ?" -->
+
+## Video
+
+- **Product videos show the real app at about 88 % of the frame height, in one world with one camera that pushes in on every tap. The first frame is the thumbnail. No terminal or jargon on screen, each fact appears once, words get their own column (never over the UI), captions ship as a `.srt` file, and the film runs 60–90 s.**
+  Why: the user's list of what made v1 "shitty".
+  <!-- 2026-12-02: v1 rejected: "plays like slides", "phone too small to read", "facts appear twice", "captions sit over the UI", "first frame is a terminal", "green accent", "runs 1:48" -->
+- **Spoken scripts (voice-over, pitch) are first person with contractions, and each beat joins the next with "but" or "so", never "and then". Every number spoken is on screen when it is said.**
+  Why: the user's words; the number rule is from the user's task brief.
+  <!-- 2026-12-03: "scripts must sound human, built on a but/therefore chain" -->
+- **Ghost Tour films use the A24 trailer treatment: letterbox, a muted, warm, grainy grade, tracked capitals that fade in and out, intertitles on black, and a black title card at the end. Amber `#ffb340` stays the only accent. This supersedes the earlier "clean register" brief.**
+  Why (inferred, awaiting confirmation): it suits a haunted product and stands out among screen-recording demos.
+  <!-- 2026-12-03: "i want the entire demo video to look like a A24 film production movie trailer" -->
+- **Voice-over is the user's own voice, recorded in one take on a phone. The script gives each beat as a paragraph with a time limit and 2 s pauses between paragraphs; the agent splits the take at the pauses. No synthetic voices.**
+  Why (inferred, awaiting confirmation): the user's own voice sounds better and is more honest, and one take is easiest on a phone.
+  <!-- 2026-12-03: "i will record it with my voice in one go on my smarphone" -->
