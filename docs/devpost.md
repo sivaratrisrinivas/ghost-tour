@@ -24,7 +24,7 @@ Tools like Who Owns What, Building X-Ray and Rentlogic already turn these record
 
 ## How we built it
 
-- **Kiro, spec first.** Before any code, Kiro produced the requirements (EARS format, which grew from R1 to R18 as the user changed direction), a design and a task list in `.kiro/specs/`. Each task was implemented one at a time, then tested, ticked and logged.
+- **Kiro, spec first.** Before any code, Kiro produced the requirements (EARS format, which grew from R1 to R19 as the user changed direction), a design and a task list in `.kiro/specs/`. Each task was implemented one at a time, then tested, ticked and logged.
 - **Kiro steering.** `.kiro/steering/` holds five files that load every session:
   - `product.md`: the no-claim-without-a-record rule;
   - `tech.md`: the dataset IDs and field names, verified against the live API on day 1;

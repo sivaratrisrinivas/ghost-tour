@@ -14,7 +14,7 @@ Before any code, Kiro wrote three files in `.kiro/specs/ghost-tour/`:
 - **design.md**: the data model (`EvidenceRecord`, `Stop`, `StopFacts`), the matcher table for each rule, the error table, and later the tap paths for every screen.
 - **tasks.md**: one task at a time, each with a timebox. After each task: run the tests, tick the box, add one line to KIRO_USAGE.md, commit.
 
-The acceptance criteria became test names directly, for example "drops candidates without BBL or BIN (R1.4)". When I changed direction mid-hackathon, the change went into the spec before the code. "One core thing per screen" became R16, the card deck R17 and the desktop layout R18. Writing R16 showed that two earlier requirements (R14.3 and R15.1) had to change too, so the spec was updated instead of being quietly broken.
+The acceptance criteria became test names directly, for example "drops candidates without BBL or BIN (R1.4)". When I changed direction mid-hackathon, the change went into the spec before the code. "One core thing per screen" became R16, the card deck R17, the desktop layout R18 and the colour pass R19. Writing R16 showed that two earlier requirements (R14.3 and R15.1) had to change too, so the spec was updated instead of being quietly broken.
 
 The spec grew from 8 requirements to 18 over four days. It stayed useful because each new requirement was written down before it was built.
 

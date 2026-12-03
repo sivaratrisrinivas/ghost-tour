@@ -98,7 +98,7 @@ Property tests check, among other things, that every stop has at least one recor
 
 ## How it was built with Kiro
 
-Spec first: `.kiro/specs/ghost-tour/` holds the requirements (EARS, R1 to R18), the design and the task list. Steering files in `.kiro/steering/` keep the product rule, the verified dataset IDs, the folder layout and the design rules in every session. Hooks in `.kiro/hooks/` run the tests and the golden check when the agent edits the data, rule or tour code, and block a commit if LICENSE is missing or `.kiro` is ignored. The hackathon-playbook MCP server was consulted at each phase. The full log, one line per step, is in [KIRO_USAGE.md](KIRO_USAGE.md), and the write-up is in [docs/kiro-writeup.md](docs/kiro-writeup.md).
+Spec first: `.kiro/specs/ghost-tour/` holds the requirements (EARS, R1 to R19), the design and the task list. Steering files in `.kiro/steering/` keep the product rule, the verified dataset IDs, the folder layout and the design rules in every session. Hooks in `.kiro/hooks/` run the tests and the golden check when the agent edits the data, rule or tour code, and block a commit if LICENSE is missing or `.kiro` is ignored. The hackathon-playbook MCP server was consulted at each phase. The full log, one line per step, is in [KIRO_USAGE.md](KIRO_USAGE.md), and the write-up is in [docs/kiro-writeup.md](docs/kiro-writeup.md).
 
 ## Data and limits
 
