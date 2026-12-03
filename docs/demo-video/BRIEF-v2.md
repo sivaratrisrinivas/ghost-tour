@@ -27,6 +27,8 @@ At a viewing, Ghost Tour turns a building's city records into what to look at an
 
 ## Storyboard
 
+The recorded voice-over text in `VOICEOVER.md` replaces the voice-over column below wherever they differ.
+
 | # | Time | Picture (camera) | Words column | Voice-over |
 |---|---|---|---|---|
 | 1 | 0:00–0:05 | Home on the phone, ghost floating with its lantern. This is also the thumbnail. Slow push in. | What the walls won't tell you. | "You've got ten minutes to see a flat in New York, and a broker who wants a yes today." |
