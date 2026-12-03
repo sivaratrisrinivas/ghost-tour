@@ -38,7 +38,7 @@ Tools like Who Owns What, Building X-Ray and Rentlogic already turn these record
 - **MCP.** The hackathon-playbook MCP server was consulted at each phase. It moved the deploy to day 1, cut two datasets, set the feature freeze and timeboxed each feature.
 - **Kiro skills.** `mobile-native` (safe areas, 16 px inputs instead of disabling zoom), `choreograph` (one entrance per container), `apple-design` (the card deck), `emil-design-eng` (hover only on hover-capable pointers), `learn-taste` (turned design corrections into steering rules) and `anidoodle` (the ghost guide, reviewed by 3 rounds of fresh critic subagents).
 - **Stack.** Next.js 16 App Router on Vercel, TypeScript (strict), Tailwind CSS 4, Vitest and fast-check. External calls run only on the server, and no API keys are needed.
-- **Tests.** 209 unit and property tests. Among the properties:
+- **Tests.** 214 unit and property tests. Among the properties:
   - every stop has at least one record with an ID and a source URL;
   - every number in stop text is derivable from that stop's facts;
   - inserting any unrelated number into any field makes a stop fail;

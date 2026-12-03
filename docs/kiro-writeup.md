@@ -72,6 +72,6 @@ What I'd keep: verify the external APIs on day 1 and write the results into stee
 ## By the numbers
 
 - 18 requirements and 30 tasks done; the optional AI polish task was not built.
-- 209 unit and property tests, and a golden set of 5 real buildings with 14 stops.
+- 214 unit and property tests, and a golden set of 5 real buildings with 14 stops.
 - 3 datasets from 3 agencies plus GeoSearch, joined per building; 5 rules; 0 LLM calls.
 - Live: https://ghost-tour-rho.vercel.app · Code: https://github.com/sivaratrisrinivas/ghost-tour

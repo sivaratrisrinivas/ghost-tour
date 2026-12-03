@@ -61,8 +61,8 @@ Take a real breath at the "...". The last question is friendly and genuinely cur
 
 Light, almost a shrug.
 
-### vo-09 · the spec and the validator · about 14 s
-> ⟨BUT⟩ The scary part of building this was the app making something up. ⟨SO⟩ So I built it spec-first in Kiro. The rule "no claim without a record" sits in a steering file the agent reads every session, and every time a rule changes, hooks rerun two hundred and nine tests against real buildings.
+### vo-09 · the steering file and the hooks · about 14 s
+> ⟨BUT⟩ The scary part of building this was the app making something up. ⟨SO⟩ So I built it spec-first in Kiro. The rule "no claim without a record" sits in a steering file the agent reads every session, and every time a rule changes, hooks rerun two hundred and fourteen tests and check five real buildings.
 
 Steady, matter-of-fact. "Scary" with a slight smile, since it's a ghost app. Say "Kiro" as KEE-roh.
 

@@ -87,7 +87,7 @@ To try it offline: `DATA_SOURCE=fixtures npm run dev`, then open the demo tour f
 ## Tests
 
 ```bash
-npm test               # 209 unit and property tests (Vitest + fast-check), no network
+npm test               # 214 unit and property tests (Vitest + fast-check), no network
 npm run test:rules     # rule engine and tour only
 npm run golden         # each golden building's stops must keep their evidence IDs
 npm run typecheck
