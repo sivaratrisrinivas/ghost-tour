@@ -68,8 +68,8 @@ Read before building or changing UI. Project rules; each has its reason and sour
   Why: the user's words; the number rule is from the user's task brief.
   <!-- 2026-12-03: "scripts must sound human, built on a but/therefore chain" -->
 - **Ghost Tour films use the A24 trailer treatment: letterbox, a muted, warm, grainy grade, tracked capitals that fade in and out, intertitles on black, and a black title card at the end. Amber `#ffb340` stays the only accent. This supersedes the earlier "clean register" brief.**
-  Why (inferred, awaiting confirmation): it suits a haunted product and stands out among screen-recording demos.
+  Why (user-confirmed 2026-12-03): it suits a haunted product and stands out among screen-recording demos.
   <!-- 2026-12-03: "i want the entire demo video to look like a A24 film production movie trailer" -->
 - **Voice-over is the user's own voice, recorded in one take on a phone. The script gives each beat as a paragraph with a time limit and 2 s pauses between paragraphs; the agent splits the take at the pauses. No synthetic voices.**
-  Why (inferred, awaiting confirmation): the user's own voice sounds better and is more honest, and one take is easiest on a phone.
+  Why (user-confirmed 2026-12-03): the user's own voice sounds better and is more honest, and one take is easiest on a phone.
   <!-- 2026-12-03: "i will record it with my voice in one go on my smarphone" -->
