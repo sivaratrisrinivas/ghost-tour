@@ -1,80 +1,58 @@
-# Voice-over recording script (demo video v2)
+# Voice-over: one take (demo video v3, A24 trailer cut)
 
-**How it was written.**
-- **The playbook:** the product is on screen right away, and the narration tells you what you're looking at. Problem first, then product. Spoken, concise and confident. Pause for the wow moment. About 60–90 s.
-- **South Park's rule:** each beat joins the next with **but** or **therefore** (spoken as "so"), never "and then". The connector words are marked ⟨BUT⟩ and ⟨SO⟩ so you can see the chain; don't stress them.
-- **Talk like you'd explain it to a friend at a table.** Say "I", use contractions, and say what's happening as it happens. The opening is a "say you're…" scenario rather than a personal story, because you didn't actually view this flat.
+Record the whole thing **in one go** on your phone. I split it at your pauses and fit each paragraph into its window in `timing.json`. You don't need to watch the video while you read.
 
-Read it once out loud before you record. If a phrase doesn't sound like you, change it to how you'd say it, but **keep every number exactly**, because each one is on screen when you say it.
+**How to read it.** Low and close to the phone, slower than you'd talk, like a trailer read. Each paragraph is one beat. **Leave about 2 seconds of silence between paragraphs.** The silence is what I cut on, so don't fill it. Each beat still joins the next with **but** or **so**. Don't stress those words.
 
-The whole read is about 85 s, with 10 lines and **one file per line**.
+**Keep every number exactly as written.** Each one is on screen when you say it. You can change any other words so they sound like you, but keep each paragraph about as long as it is now. The time in brackets is how long the paragraph may run.
 
-## The chain
+---
 
-| # | Beat | Joined by |
-|---|---|---|
-| 1 | You have ten minutes and a broker in a hurry | |
-| 2 | The building's history is public, but nobody can dig through it on the stairs | **but** |
-| 3 | So I built Ghost Tour: type the address and get the viewing as cards | **so** |
-| 4 | You shouldn't take an app's word for it, so every number opens the city's record | **but → so** |
-| 5 | The broker says "that was fixed", so you have a polite answer from the records | **but → so** |
-| 6 | An app like this could easily make things up, so it was built spec-first in Kiro with checks that catch it | **but → so** |
-| 7 | Close: run the address before your next viewing | |
+**Before you start:** stay silent for **3 seconds**. I use that as the noise profile.
 
-## The lines
+**1 · home screen, the ghost (up to 7 s)**
+> You're seeing a flat in the Bronx tonight. You get ten minutes, and a broker who wants a yes.
 
-### vo-01 · over the home screen, ghost floating · about 7 s
-> Say you're seeing a flat in the Bronx tonight. You get maybe ten minutes, and the broker's already got the next people waiting on the stairs.
+**2 · the city's dataset page (up to 8 s)**
+> But this building's whole history is public. The city has eleven and a half million violations on its books. Nobody reads that on the stairs.
 
-Easy, a bit wry. This is a situation every renter recognises.
+**3 · typing the address (up to 7 s)**
+> So I built Ghost Tour. Type the address. Pick the building. Add the apartment.
 
-### vo-02 · NYC Open Data scrolling · about 8 s
-> ⟨BUT⟩ But that building's whole history is public. The city's written up eleven and a half million violations. You're just not going to dig through that on the stairs.
+**4 · the first card (up to 9 s)**
+> Now the viewing is a stack of cards. This flat: a hundred and forty-nine violations. A hundred and thirty-seven still open. Then where to look, and what to ask.
 
-A small, knowing smile on the last sentence.
+**5 · the city's record opens (up to 6 s)**
+> But don't take an app's word for it. Every number opens the city's own record.
 
-### vo-03 · typing the address, picking the building, adding apt 154 · about 7 s
-> ⟨SO⟩ So I built Ghost Tour. I type the address, pick the building, and put in the apartment number.
+**6 · the bathroom card (up to 7 s)**
+> Next stop, the bathroom. Look up for stains, soft plaster. Then the broker jumps in: "Oh, that was fixed."
 
-Narrate as you'd do it: plain, unhurried.
+Say the broker's line a little too breezy.
 
-### vo-04 · the first card · about 9 s
-> Now the viewing's a stack of cards. This first one's the flat itself: a hundred and forty-nine violations on file, and a hundred and thirty-seven still open.
+**7 · the reply fills the screen (up to 11 s)**
+> So I tap that, and I have an answer. The city still lists a hundred and eighty-seven leak or mold records as open. The oldest, from nineteen ninety-six. *(breathe)* Could I see the repair paperwork?
 
-Slow down on the numbers and let "still open" sit for a moment.
+This is the moment judges remember. Take the breath, and ask the last question kindly.
 
-### vo-05 · tap "See the records", then the city's record opens · about 6 s
-> ⟨BUT⟩ But you shouldn't take an app's word for that. ⟨SO⟩ So every number opens the city's own record.
+**8 · the cards flick to the end (up to 4 s)**
+> Room by room. Ten minutes. That's the viewing.
 
-### vo-06 · next card, bathroom; the "That was fixed" line · about 7 s
-> Next stop's the bathroom. It says look at the ceiling for stains or soft plaster. But say the broker jumps in: "Oh, that was fixed."
+**9 · the Kiro cards (up to 14 s)**
+> But an app like this could make things up. So I built it spec-first in Kiro. One rule it reads every session: no claim without a record. Change a rule, and hooks rerun two hundred and fourteen tests, and check five real buildings.
 
-Do the broker's line in a breezy, slightly too-quick voice, just a hint of it.
+Steady. Say "Kiro" as KEE-roh.
 
-### vo-07 · the reply fills the screen (the wow moment) · about 11 s
-> ⟨SO⟩ So I tap that, and I've got something to say back. The city still lists a hundred and eighty-seven leak or mold records as open, the oldest from nineteen ninety-six. ... So, could I see the repair paperwork?
+**10 · the title card (up to 5 s)**
+> Ghost Tour. Next time you see a flat, run the address first.
 
-Take a real breath at the "...". The last question is friendly and genuinely curious, not a gotcha. This is the line judges should remember, so don't rush it.
+Stop after "first." Then stay silent for **2 seconds**.
 
-### vo-08 · cards flick through to the cheering ghost · about 4 s
-> I go room by room like that, and that's the viewing.
-
-Light, almost a shrug.
-
-### vo-09 · the steering file and the hooks · about 14 s
-> ⟨BUT⟩ The scary part of building this was the app making something up. ⟨SO⟩ So I built it spec-first in Kiro. The rule "no claim without a record" sits in a steering file the agent reads every session, and every time a rule changes, hooks rerun two hundred and fourteen tests and check five real buildings.
-
-Steady, matter-of-fact. "Scary" with a slight smile, since it's a ghost app. Say "Kiro" as KEE-roh.
-
-### vo-10 · end card · about 5 s
-> That's Ghost Tour. Next time you're seeing a flat, run the address first.
-
-Warm and lower. Stop after "first" and don't add anything.
+---
 
 ## How to record
 
-- **Where:** a small room with soft things in it (a bedroom or closet). Avoid kitchens and bathrooms, which echo. Turn off fans and the AC, and put the phone in airplane mode.
-- **Phone:** the voice recorder app at its best quality (WAV, or M4A at 48 kHz). Hold the phone 15–20 cm from your mouth, slightly to the side, at the same distance every time.
-- **Each file:** 2 s of silence, the line, then 1 s of silence. Two or three takes in one file is fine, with a 2-second gap between them. If you stumble, pause and restart the line without stopping the recording.
-- **Names and place:** `vo-01` … `vo-10` (`.wav` or `.m4a`) in `docs/demo-video/vo/`.
-- **Check:** play one back on headphones and listen for hum, echo or crackle on loud words.
+- **Where:** a small room with soft things in it, like a bedroom or a closet. Turn off fans and AC, and put the phone in airplane mode.
+- **Phone:** the voice recorder app at its best quality (WAV, or M4A at 48 kHz). Hold it 15 to 20 cm from your mouth, a little to the side.
+- **Mistakes:** if you stumble, stay silent for 2 seconds and start that paragraph again. Don't stop the recording; I keep the last clean take of each paragraph.
+- **Send:** save it in `docs/demo-video/vo/` (any name, for example `vo-take.m4a`) and paste the path here.
