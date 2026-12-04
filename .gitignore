@@ -40,3 +40,28 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# demo video: never commit video or raw audio (renders and takes live outside the repo)
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.m4a
+*.wav
+*.mp3
+*.aac
+docs/demo-video/vo/*
+!docs/demo-video/vo/.gitkeep
+# v1 video files, kept local on purpose
+docs/demo-video/STORY.md
+docs/demo-video/review.html
+docs/demo-video/ghost-tour-demo.srt
+
+# headless browser checks and local tooling
+/test-results/
+/playwright-report/
+/tmp/
+*.log
+
+# never ignore .kiro: it is part of the submission
+!.kiro/
