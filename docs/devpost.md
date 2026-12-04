@@ -59,7 +59,7 @@ Tools like Who Owns What, Building X-Ray and Rentlogic already turn these record
 
 - Every sentence about a building traces to a record, and a property test proves the validator catches invented numbers.
 - The broker comeback: one tap turns "that was fixed" into a specific, polite question backed by a linked record.
-- It works without an LLM, largely without JavaScript (the tour renders as a plain list), and falls back to saved records if the city API is down.
+- It works without an LLM, largely without JavaScript (the tour renders as a plain list), and for the saved demo buildings it falls back to saved records if the city API is down.
 
 ## What I learned
 
@@ -72,7 +72,7 @@ Tools like Who Owns What, Building X-Ray and Rentlogic already turn these record
 - The two datasets cut for time: HPD complaints and DOHMH rodent inspections.
 - Optional AI rephrasing that must pass the same validator, falling back to the template text.
 - Share a tour by link, and Spanish and Chinese versions.
-- Other cities with open housing data.
+- Other cities that publish housing records as open data. Chicago, for example, publishes building violations through the same kind of API (Socrata) that NYC uses. The rule check, the tour and the screens would stay the same; each city needs its own data files and its own word lists.
 
 ## Built with
 

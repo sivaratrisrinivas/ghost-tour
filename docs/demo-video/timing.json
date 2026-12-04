@@ -31,7 +31,7 @@
       "target_s": 7,
       "screen": "Back to the phone. Tap the search field, '2182 Barnes' is typed, the suggestion is tapped (20.5 s), apt 154 typed, Show tapped (22.8 s). Words: 'Address in. Script out.'",
       "anchor": {
-        "words": "pick the building",
+        "words": "the address",
         "at": 20.5
       }
     },
@@ -53,7 +53,7 @@
       "target_s": 6,
       "screen": "Words: 'Every line has a receipt.' Tap 'See the records (149)' (36.0 s), then 'View city record' (38.4 s); the city's own JSON record fills the phone.",
       "anchor": {
-        "words": "opens the city's own record",
+        "words": "the city's record",
         "at": 38.4
       }
     },
@@ -64,7 +64,7 @@
       "target_s": 7,
       "screen": "Words: 'Then the broker cuts in.' Tap 'Done, next' (43.0 s): Bathroom & ceilings. Push to Look (ceilings, stains, soft plaster), then glide to the broker line 'That was fixed'.",
       "anchor": {
-        "words": "Oh, that was fixed",
+        "words": "That was fixed",
         "at": 48.0
       }
     },
@@ -75,7 +75,7 @@
       "target_s": 11,
       "screen": "Tap 'That was fixed' (51.0 s). The reply fills the frame and holds 52.6-60.6 s: 'Thanks. The city still lists 187 leak or mold records as open, the oldest since Jul 1996. Could you show me the repair paperwork ...?'",
       "anchor": {
-        "words": "So I tap that",
+        "words": "the city still has",
         "at": 51.0
       }
     },

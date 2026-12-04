@@ -1,68 +1,83 @@
-# Voice-over: one take (demo video v3, A24 trailer cut)
+# Ghost Tour voice-over in one take
 
-Record the whole thing **in one go** on your phone. I split it at your pauses and fit each paragraph into its window in `timing.json`. You don't need to watch the video while you read.
+**Chain**
 
-**The story in one breath.** I've got ten minutes, *but* the building's past is public, *so* I built a way to carry it in. *But* why trust an app? Every number opens the city's record, *so* when the broker says "that was fixed", I have the answer. *But* apps make things up, *so* I built it on one rule. *So*: run the address first.
+My questions come on the train home, but I can look before I go, so I run the address, but even my flat has too many records to read at the door, so I follow a question to its source, so I know where to look, but my broker's answer leaves me wanting the paperwork, so I ask while I'm there, but I'll need a record behind the next question too, so I pass on the guide that checks.
 
-**How to read it.** Low and close to the phone, slower than you'd talk, like a trailer read. Each paragraph is one beat. **Leave about 2 seconds of silence between paragraphs.** The silence is what I cut on, so don't fill it. Don't lean on "but" and "so"; they do the work on their own.
+**Reading notes**
 
-**The energy.** Start quiet, like you're telling a friend a secret. Build through 2 to 6. Paragraph 7 is the top: slow down, not up. Drop back to calm for 8, steady and plain for 9, warm for 10.
+Read the quoted paragraphs in your own voice. Leave **2 seconds of silence between paragraphs** for the edit. The delivery cues use finished-picture times.
 
-**Keep every number exactly as written.** Each one is on screen when you say it. You can change any other words so they sound like you, but keep each paragraph about as long as it is now. The time in brackets is how long the paragraph may run.
+**Before beat 1, stay silent for 3 seconds.**
 
----
+**1 · At the door** [up to 7 s | 16 words]
 
-**Before you start:** stay silent for **3 seconds**. I use that as the noise profile.
+> Ten minutes with my broker. I always think of the good questions on the train home.
 
-**1 · home screen, the ghost (up to 7 s)**
-> I'm seeing a flat in the Bronx tonight. I get ten minutes, and a broker who wants a yes.
+Leave a breath after "broker." Say "train home" like this has happened before.
 
-Quiet. Let "a yes" land flat.
+**2 · The city's list** [up to 8 s | 18 words]
 
-**2 · the city's dataset page (up to 8 s)**
-> But the walls already talked. The city logged eleven and a half million housing violations. Nobody reads that on the stairs.
+> But I can look it up before I go. The city has eleven and a half million records.
 
-**3 · typing the address (up to 7 s)**
-> So I built Ghost Tour. Type the address. Pick the building. Add the apartment.
+Take your time on "before I go." Start the figure at 13.9 s.
 
-Three short steps, one beat each, like you're doing them.
+**3 · Finding my flat** [up to 7 s | 15 words]
 
-**4 · the first card (up to 9 s)**
-> So I walk in with a script, not a report. This flat: a hundred and forty-nine violations. A hundred and thirty-seven still open.
+> So I give Ghost Tour the address. I just want to know where to look.
 
-Small pause after "This flat:".
+Say "the address" as you pick the building at 20.5 s. Let the taps do the rest.
 
-**5 · the city's record opens (up to 6 s)**
-> But why trust an app? Tap any number, and it opens the city's own record.
+**4 · This flat** [up to 9 s | 17 words]
 
-**6 · the bathroom card (up to 7 s)**
-> So I check the bathroom. Look up for stains, soft plaster. But the broker cuts in: "Oh, that was fixed."
+> But even this flat has a hundred and forty-nine records. A hundred and thirty-seven are still open.
 
-Say the broker's line a little too breezy.
+First count at 28 s. Give "still open" a little weight.
 
-**7 · the reply fills the screen (up to 11 s)**
-> So I tap that. The city still lists a hundred and eighty-seven leak or mold records as open. The oldest, from nineteen ninety-six. *(breathe)* So, could I see the repair paperwork?
+**5 · The city record** [up to 6 s | 13 words]
 
-This is the moment judges remember. Slow down here, take the breath, and ask the last question kindly, not like a gotcha.
+> So I get a question to ask, with the city's record right underneath.
 
-**8 · the cards flick to the end (up to 4 s)**
-> So I go room by room. Ten minutes. Done.
+Wait for the page to open at 38.4 s before "the city's record."
 
-**9 · the Kiro cards (up to 14 s)**
-> But apps make things up. So I built it in Kiro, spec first, on one rule: no claim without a record. Change a rule, and two hundred and fourteen tests rerun. Five real buildings get checked.
+**6 · Bathroom ceiling** [up to 7 s | 14 words]
 
-Steady and plain. Say "Kiro" as KEE-roh.
+> So I check the bathroom ceiling. My broker looks up too. "That was fixed."
 
-**10 · the title card (up to 5 s)**
-> So next time you see a flat, run the address first. Ghost Tour.
+Look up as you read. Switch to the broker at 48 s. They sound sure of it.
 
-Warm. Stop after "Ghost Tour." Then stay silent for **2 seconds**.
+**7 · The reply** [up to 11 s | 25 words]
+
+> But the city still has a hundred and eighty-seven leak or mold records open. Oldest one's from nineteen ninety-six. "Could I see the repair paperwork?"
+
+Speak the figures quietly, as if reading the phone to yourself. Take a breath after the year. Ask the broker the last line face to face.
+
+**8 · Last stop** [up to 4 s | 9 words]
+
+> So this time I ask while I'm still there.
+
+Breathe out. The tour is over.
+
+**9 · Who checks?** [up to 14 s | 31 words]
+
+> But each question needs its record. That's in the plan Kiro reads every time. Change a rule and two hundred and fourteen tests run again. They check five real buildings too.
+
+Say Kiro as KEE-roh. Start "two hundred" at 75.4 s. Read the buildings after the tests.
+
+**10 · Title card** [up to 5 s | 11 words]
+
+> So before you walk in, run the address first. Ghost Tour.
+
+Say it to a friend who has a viewing tomorrow. Pause before the name.
+
+**After the last line, stay silent for 2 seconds.**
 
 ---
 
 ## How to record
 
-- **Where:** a small room with soft things in it, like a bedroom or a closet. Turn off fans and AC, and put the phone in airplane mode.
-- **Phone:** the voice recorder app at its best quality (WAV, or M4A at 48 kHz). Hold it 15 to 20 cm from your mouth, a little to the side.
-- **Mistakes:** if you stumble, stay silent for 2 seconds and start that paragraph again. Don't stop the recording; I keep the last clean take of each paragraph.
-- **Send:** save it in `docs/demo-video/vo/` (any name, for example `vo-take.m4a`) and paste the path here.
+Use a quiet room with soft things in it. A bedroom works. Turn off the fan and put your phone in airplane mode. Use the recorder's best quality setting, WAV or M4A at 48 kHz. Hold the phone 15 to 20 cm from your mouth, a little to the side.
+
+If you stumble, stay quiet for 2 seconds and start that paragraph again. Keep recording. We'll use the last clean read.
+
+Save your take in `docs/demo-video/vo/` and send the path here.
