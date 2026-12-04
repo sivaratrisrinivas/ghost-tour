@@ -85,3 +85,4 @@ Tools like Who Owns What, Building X-Ray and Rentlogic already turn these record
 - Live: https://ghost-tour-rho.vercel.app
 - Repo: https://github.com/sivaratrisrinivas/ghost-tour
 - Video: https://www.youtube.com/watch?v=GOkFMkgc_Xs
+- Blog (bonus prize): https://dev.to/sachinsrinivas_sivaratri_/how-i-built-ghost-tour-with-kiro-nyc-rental-viewings-backed-by-city-records-369k
