@@ -1,77 +1,93 @@
-# Building Ghost Tour with Kiro: specs, steering, hooks and MCP
+# How I built Ghost Tour with Kiro
 
-_Blog draft for Kiroween 2026. The step-by-step log is in [KIRO_USAGE.md](../KIRO_USAGE.md)._
+_Blog post for Kiroween 2026. The step-by-step log is in [KIRO_USAGE.md](../KIRO_USAGE.md)._
 
-Ghost Tour turns a New York building's public records into a script for a 10-minute flat viewing: where to look, what to ask, and the city record behind every line. It has one rule that overrides everything else: **no claim without a record**. If the app says "391 leak or mold records, 187 still open", each of those numbers must come from records the renter can open.
+You're looking at a flat in New York. You get ten minutes. The broker is in a hurry, and other people are waiting at the door. You see a stain on the ceiling, and the broker says, "Oh, that was fixed."
 
-That rule shaped how I used Kiro. An app that makes claims about someone's future home can't rely on "the agent probably got it right". Every piece of Kiro I used was there to make the agent's work checkable.
+Was it? The city knows. Every leak, every no-heat complaint and every pest report is public. But nobody reads eleven and a half million records on the stairs.
 
-## Spec first
+So I built **Ghost Tour**. You type the address, or tap "Use my location". You get a short script for the visit: where to look, what to ask, and a link to the city record behind every line. At one building in the Bronx, the app can tell you: "The city still lists 187 leak or mold records as open, the oldest since Jul 1996. Could you show me the repair paperwork?"
+
+- Watch the demo: https://www.youtube.com/watch?v=GOkFMkgc_Xs
+- Try it: https://ghost-tour-rho.vercel.app
+- Code: https://github.com/sivaratrisrinivas/ghost-tour
+
+## The one rule
+
+The app has one rule that beats every other rule: **no claim without a record.** If the app says a number, that number has to come from records you can open and check.
+
+That rule changed how I worked with Kiro. An app that says things about someone's next home can't run on "the AI probably got it right". So every part of Kiro I used had the same job: make the AI's work easy to check.
+
+## I wrote the plan first
 
 Before any code, Kiro wrote three files in `.kiro/specs/ghost-tour/`:
 
-- **requirements.md**: EARS-style acceptance criteria. R4, "No claim without a record", says every number and date in stop text must be derivable from that stop's evidence, and a stop with zero evidence is never shown.
-- **design.md**: the data model (`EvidenceRecord`, `Stop`, `StopFacts`), the matcher table for each rule, the error table, and later the tap paths for every screen.
-- **tasks.md**: one task at a time, each with a timebox. After each task: run the tests, tick the box, add one line to KIRO_USAGE.md, commit.
+- **What the app must do** (`requirements.md`). Each rule is one short line that can be tested. Rule 4 says every number and date on a card must come from that card's records. It also says a card with no records is never shown.
+- **How it will work** (`design.md`). This file has the shape of the data, the list of words each check looks for, what happens when something fails, and later, how many taps each screen takes.
+- **The to-do list** (`tasks.md`). Kiro did one task at a time, each with a time limit. After each task it ran the tests, ticked the box, wrote one line in the log and saved the work.
 
-The acceptance criteria became test names directly, for example "drops candidates without BBL or BIN (R1.4)". When I changed direction mid-hackathon, the change went into the spec before the code. "One core thing per screen" became R16, the card deck R17, the desktop layout R18 and the colour pass R19. Writing R16 showed that two earlier requirements (R14.3 and R15.1) had to change too, so the spec was updated instead of being quietly broken.
+The rules became the names of the tests, for example "drops candidates without BBL or BIN (R1.4)". When I changed my mind during the hackathon, the change went into the plan before it went into the code. "One main thing per screen" became rule 16. The card-by-card layout became rule 17, the laptop layout rule 18, the colours rule 19, and "Use my location" rule 20. Writing rule 16 showed that two older rules no longer fit, so I fixed them in the plan. They didn't just break quietly.
 
-The spec grew from 8 requirements to 18 over four days. It stayed useful because each new requirement was written down before it was built.
+The plan grew from 8 rules to 20 in five days. It stayed useful because each new rule was written down before it was built.
 
-## Steering: what every session knows
+## Notes Kiro reads every time
 
-Five files in `.kiro/steering/` load into every session:
+Kiro calls these "steering" files. Five of them sit in `.kiro/steering/`, and Kiro reads them at the start of every session:
 
-- **product.md**: the user, the problem and the no-claim rule, including "AI may only rephrase template text, and its output passes the same validator".
-- **tech.md**: the stack, plus a table of dataset IDs, key columns and date formats **verified against the live API on day 1**. That table caught the trap that shaped the data layer: 311 has a BBL column but no BIN, and DOB complaints has BIN but no BBL and stores dates as `MM/DD/YYYY` text. Because the table was there, no later task guessed a column name.
-- **structure.md**: the boundaries. `lib/data` returns normalized records and never writes sentences; `lib/rules` and `lib/tour` are pure; the UI never computes a count or a date. Every number on screen goes through code that can be tested.
-- **design.md**: written by the `learn-taste` skill from my design corrections, each rule with its reason and my own words. Examples: "every core path takes at most 2 taps after typing" and "never disable zoom". Two of these rules became checks, a zoom test and an eslint ban on icon libraries.
-- **session.md**: working rules, such as stopping at about 150k tokens of context and handing off with a fixed prompt.
+- **The product** (`product.md`): who it's for, the problem, and the one rule. It also says that if AI is ever used to reword a line, the new line has to pass the same check.
+- **The tech** (`tech.md`): the tools, plus a table of the city datasets, their key columns and their date formats. **I checked that table against the live city data on day 1.** It caught a trap. The 311 data has one kind of building number (BBL) but not the other (BIN). The building department's data has the opposite, and it stores dates as text. Because the table was written down, no later task had to guess a column name.
+- **The layout of the code** (`structure.md`): which part does what. The code that fetches data never writes sentences, the checks have no side effects, and the screen never counts anything itself. So every number you see goes through code that can be tested.
+- **My design taste** (`design.md`): every time I corrected the look, the `learn-taste` skill wrote the correction down with my words and the reason. Two examples: "every main task takes at most 2 taps after typing" and "never turn off zoom". Two of these rules became automatic checks: a test for zoom, and a lint rule that bans icon libraries.
+- **How we work** (`session.md`): for example, stop when the session gets long, and hand over with a ready-made prompt for the next session.
 
-Steering kept multi-session work consistent. Each session started by reading the steering, the spec and the log, so no session had to re-learn the stack or re-guess a dataset key.
+This is why the work stayed the same across many sessions. Each new session started by reading these notes, the plan and the log, so it never had to learn the setup again or guess a column name.
 
-## Hooks: checks that run without asking
+## Checks that run on their own
 
-Three hook files in `.kiro/hooks/`, in the v1 JSON format:
+Kiro calls these "hooks". Three of them live in `.kiro/hooks/`:
 
-- **test-on-save** (`PostFileSave` on `src/lib/(data|rules|tour)/*.ts`) runs `npm test`.
-- **golden-on-rule-change** (`PostFileSave` on `src/lib/rules/*.ts`) runs `npm run golden`. It builds the tour for 5 real buildings and checks that each stop still has its expected evidence IDs. To prove it worked, the agent removed `PLASTER` from the leak matcher. The check reported 141 lost evidence records across 3 buildings and exited 1, then passed again after the revert.
-- **submission-guard** (`PreToolUse` on shell) blocks `git commit` if LICENSE is missing or `.kiro` is git-ignored. It fired on its own first test: the test command contained the text "git commit" before LICENSE existed, so it blocked the command before it ran.
+- **Test on save.** When Kiro changes the code that fetches data, applies the rules or builds the tour, all the tests run.
+- **Golden check on rule change.** When Kiro changes a rule, the app rebuilds the tour for 5 real buildings and checks that every card still has the records it should. To prove the check worked, Kiro broke a rule on purpose: it removed the word `PLASTER` from the leak check. The check found 141 lost records across 3 buildings and failed. Once the word was back, it passed again.
+- **Submission guard.** This one blocks a commit if the licence file is missing or the `.kiro` folder is hidden from git. It caught a problem in its very first test. The test command itself contained the words "git commit" before the licence file existed, so the guard blocked it.
 
-What surprised me: the `PostFileSave` hook's output went to the user, not into the agent's context, so the agent still ran tests by hand to be sure. The `introspect` subagent confirmed this behaviour from the Kiro docs, and that answer also set the hook schema (the older `.kiro.hook` format turned out to be legacy).
+One surprise: the save hooks showed their results to me, not to the AI, so Kiro still ran the tests by hand to be sure. A Kiro helper agent looked this up in the Kiro docs and confirmed it. The same answer told us which hook file format was current.
 
-## MCP: a second opinion on scope
+## A second opinion on what to build
 
-The hackathon-playbook MCP server (`get_checklist`, `search_playbook`, `get_page`) was consulted at the start of each phase. It changed real decisions:
+Kiro can connect to outside tools through MCP. I connected a hackathon playbook and asked it for advice at the start of each phase. It changed real choices:
 
-- "Deploy in hour one" moved the Vercel deploy from day 3 to day 1.
-- "One core flow end to end" put an ugly working tour ahead of the last three rules.
-- It cut two optional datasets (HPD complaints, DOHMH rodents) and set a feature freeze at the end of day 3.
-- "One demo moment that shows the idea" made the broker comeback the demo beat.
-- "Timebox every feature" kept the DOB task within 90 minutes and the "This flat" filter within its 2-hour budget (it took about 1 hour).
+- "Put it online in the first hour" moved my first deploy from day 3 to day 1.
+- "Get one full path working first" made me finish an ugly but working tour before the last three rules.
+- It cut two extra datasets and set a date to stop adding features.
+- "Have one moment that shows the idea" made the broker's "that was fixed" the heart of the demo.
+- "Give every feature a time limit" kept one feature under 90 minutes and another under its 2-hour limit. That one took about an hour.
 
-## Skills for the craft work
+## Skills for the look and feel
 
-The UI and motion work used Kiro skills, each loaded before its task:
+Kiro skills are packs of know-how you can load for one job. I loaded each one before its task:
 
-- `mobile-native`: safe-area padding, 16 px inputs instead of disabling zoom, 44 px tap targets.
-- `choreograph`: one entrance per container, no uniform stagger.
-- `apple-design`: the one-card-at-a-time deck.
-- `emil-design-eng`: hover only on hover-capable pointers, and no animation on keyboard moves.
-- `anidoodle`: the scratchboard ghost on the home page. It followed a strict loop: a brief, one look still I approved, then the interactive build, reviewed by three rounds of fresh critic subagents that had never seen it being built. Round 1 found that the idle loop read as a still image. Round 2 found the exit clipped at the canvas edge and a head that read as a mop. Round 3 said "ship with fixes".
+- `mobile-native`: room for the phone's notch, text boxes big enough that the phone doesn't zoom in, and buttons big enough for a thumb.
+- `choreograph`: one moving thing at a time, never a row of items sliding in one after another.
+- `apple-design`: show one card at a time.
+- `emil-design-eng`: hover effects only on a mouse, and no animation when you use the arrow keys.
+- `prototype`: three different colour ideas on one page, so I could flip between them and pick one.
+- `anidoodle`: the hand-drawn ghost on the home page. It went in steps. First a short brief, then one still picture that I approved, then the moving version. After that, three fresh helper agents reviewed it, one per round, and none of them had seen it being built. Round 1 said the ghost looked frozen. Round 2 said it got cut off at the edge, and its head looked like a mop. Round 3 said "ship it, with small fixes".
 
-## Vibe vs spec
+## Plan first, or just talk?
 
-I used both, for different things.
+I did both, for different jobs.
 
-- **Spec-driven** for everything that makes a claim: the data layer, the rule engine, the validator, the tour. Here the property tests did the real work. A fast-check property inserts any unrelated number into any field of a stop and checks that the validator rejects it. Writing that property showed that number words ("three leaks", "dozens of complaints") would slip past a digit-only check, so they are banned too.
-- **Conversation-driven** for the look and feel. I said things like "one core thing on one screen", "treat it as a combination of mobile and web apps" and "where is the motion design?". Even here, each request was turned into a requirement and tap paths in the spec before the code. My corrections were then saved as steering rules, so the next session didn't repeat the mistake.
+- **Plan first** for everything that says something about a building: fetching the data, the rules, the check and the tour. Here a special kind of test did the real work. Instead of checking one example, a property test tries a hundred random ones each run. One test slips a random, unrelated number into any part of a card and makes sure the check catches it. Writing that test showed a gap: words like "three leaks" or "dozens of complaints" would get past a check that only looks for digits. So number words are banned too.
+- **Just talk** for the look and feel. I said things like "one main thing on one screen", "treat it as a phone app and a website together" and "where's the motion?". Even then, each request went into the plan, with its tap count, before the code. Then my corrections went into the taste notes, so the next session didn't make the same mistake.
 
-What I'd keep: verify the external APIs on day 1 and write the results into steering; write the rule that matters most as a validator plus property tests before writing any feature; and log one line per step. That log made the write-up you're reading much faster to produce.
+What I'd do again:
+- Check the outside data on day 1 and write down what I found.
+- Turn the most important rule into a check and tests before building any feature.
+- Write one line in a log after every step. That log is why this post was quick to write.
 
 ## By the numbers
 
-- 18 requirements and 30 tasks done; the optional AI polish task was not built.
-- 223 unit and property tests, and a golden set of 5 real buildings with 14 stops.
-- 3 datasets from 3 agencies plus GeoSearch, joined per building; 5 rules; 0 LLM calls.
-- Live: https://ghost-tour-rho.vercel.app · Code: https://github.com/sivaratrisrinivas/ghost-tour
+- 20 rules in the plan, and 33 tasks done. I skipped the optional "AI rewording" task, and the app uses no AI at all when it runs.
+- 223 tests, plus a set of 5 real buildings with 14 cards that must keep their records.
+- 3 city datasets from 3 city agencies, plus the city's address search, all joined per building. 5 rules, and 0 AI calls.
+- Live: https://ghost-tour-rho.vercel.app · Code: https://github.com/sivaratrisrinivas/ghost-tour · Demo: https://www.youtube.com/watch?v=GOkFMkgc_Xs
