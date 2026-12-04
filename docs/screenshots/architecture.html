@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+html,body{margin:0;width:2400px;height:1600px;background:#121417;color:#f2efe8;font-family:Ubuntu,"Ubuntu Sans",sans-serif;overflow:hidden}
+.wrap{padding:80px 100px;height:100%;display:flex;flex-direction:column}
+h1{font-size:68px;margin:0;letter-spacing:-0.02em}
+.sub{font-size:34px;color:#a8a29a;margin:14px 0 60px}
+.sub b{color:#5fb3a1;font-weight:500}
+.flow{display:flex;align-items:stretch;gap:0;margin:auto 0}
+.step{flex:1;background:#1e2226;border:2px solid #3a4047;border-radius:22px;padding:34px 30px;display:flex;flex-direction:column}
+.n{font-size:24px;color:#9c968c;letter-spacing:.16em;margin-bottom:14px}
+.t{font-size:40px;font-weight:700;line-height:1.15;margin-bottom:18px}
+.d{font-size:28px;color:#a8a29a;line-height:1.4}
+.d p{margin:0 0 14px}
+.ds{border:2px solid #5fb3a1;border-radius:14px;padding:14px 18px;margin:0 0 14px;font-size:27px;color:#f2efe8;line-height:1.3}
+.ds span{display:block;color:#5fb3a1;font-size:23px;margin-top:4px}
+.dim{border-style:dashed;border-color:#3a4047;color:#a8a29a}
+.dim span{color:#9c968c}
+.check{border-color:#5fb3a1}
+.arrow{width:62px;display:flex;align-items:center;justify-content:center;color:#a8a29a;font-size:52px;flex:none}
+.kiro{margin-top:auto;border-top:2px solid #3a4047;padding-top:36px;display:flex;gap:40px;align-items:baseline}
+.kiro .k{font-size:30px;font-weight:700;white-space:nowrap}
+.kiro .i{font-size:27px;color:#a8a29a;line-height:1.45}
+.kiro .i b{color:#f2efe8;font-weight:500}
+</style></head><body><div class="wrap">
+<h1>Ghost Tour: how it works</h1>
+<div class="sub">One address &rarr; three city agencies' records &rarr; a short tour where every line is <b>backed by a city record</b>.</div>
+<div class="flow">
+ <div class="step"><div class="n">1 · YOU</div><div class="t">Type an address or tap “Use my location”</div>
+  <div class="d"><p>On your phone, at the viewing.</p><p>GPS can be off between tall buildings, so you pick your building from the nearest ones.</p></div></div>
+ <div class="arrow">&rarr;</div>
+ <div class="step"><div class="n">2 · FIND THE BUILDING</div><div class="t">NYC address search</div>
+  <div class="d"><p>Returns the building's two city ID numbers: the <b style="color:#f2efe8;font-weight:500">BBL</b> and the <b style="color:#f2efe8;font-weight:500">BIN</b>.</p><p>No city dataset has both, so these two numbers are what ties the records together.</p></div></div>
+ <div class="arrow">&rarr;</div>
+ <div class="step"><div class="n">3 · PULL THE RECORDS</div><div class="t">Three city agencies, on the server</div>
+  <div class="d">
+   <div class="ds">HPD housing violations<span>looked up by BBL</span></div>
+   <div class="ds">311 complaints (heat, leaks, pests)<span>looked up by BBL</span></div>
+   <div class="ds">DOB building complaints<span>looked up by BIN</span></div>
+   <div class="ds dim">City down? Demo buildings use saved records<span>and say so on screen</span></div></div></div>
+ <div class="arrow">&rarr;</div>
+ <div class="step"><div class="n">4 · TURN RECORDS INTO STOPS</div><div class="t">Rule engine, no AI</div>
+  <div class="d"><p>Five rules sort the records into stops: leaks and mold, heat and hot water, pests, hazardous violations, electrical, fire and gas.</p><p>Each stop gets where to look and what to ask.</p></div></div>
+ <div class="arrow">&rarr;</div>
+ <div class="step check"><div class="n" style="color:#5fb3a1">5 · THE CHECK</div><div class="t">No claim without a record</div>
+  <div class="d"><p>Every number and date in a stop is worked out again from that stop's own records.</p><p>A stop with no record, or with a number the records don't support, is dropped.</p></div></div>
+ <div class="arrow">&rarr;</div>
+ <div class="step"><div class="n">6 · THE TOUR</div><div class="t">One card at a time</div>
+  <div class="d"><p>Look, Ask, and a polite reply when the broker says “that was fixed”.</p><p>Every number opens the city's own record.</p></div></div>
+</div>
+<div class="kiro"><div class="k">Built with Kiro</div><div class="i"><b>Specs</b> wrote the plan before the code · <b>Steering</b> keeps the rule and the checked dataset table in every session · <b>Hooks</b> run the tests on every save, re-check 5 saved tours when a rule changes, and block a bad commit · <b>223 tests</b>, including property tests that try random cards</div></div>
+</div></body></html>

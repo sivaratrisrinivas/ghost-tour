@@ -45,8 +45,8 @@ The one rule that overrides everything else: **no claim without a record.** A va
 
 ```mermaid
 flowchart LR
-  U[Renter's phone] -->|address| H[Home page]
-  H -->|/api/resolve| G[NYC GeoSearch<br/>address → BBL + BIN]
+  U[Renter's phone] -->|address or location| H[Home page]
+  H -->|/api/resolve| G[NYC GeoSearch<br/>address or GPS point → BBL + BIN]
   H -->|pick a building| T[/tour, server component/]
   T --> S{DATA_SOURCE<br/>live or fixtures}
   S -->|BBL| HPD[(HPD violations<br/>wvxf-dwi5)]
