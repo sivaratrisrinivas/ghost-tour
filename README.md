@@ -6,7 +6,7 @@ Built with [Kiro](https://kiro.dev) for Kiroween 2026 (Frankenstein track: three
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs) ![React 19](https://img.shields.io/badge/React-19-149eca?logo=react) ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript) ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss) ![Vitest + fast-check](https://img.shields.io/badge/tests-Vitest%20%2B%20fast--check-6e9f18?logo=vitest) ![No LLM required](https://img.shields.io/badge/LLM-not%20required-555) ![MIT](https://img.shields.io/badge/license-MIT-blue)
 
-**Live:** https://ghost-tour-rho.vercel.app · **Demo tour:** [2182 Barnes Ave, Bronx, apt 154](https://ghost-tour-rho.vercel.app/tour?bbl=2043220025&bin=2049433&label=2182+BARNES+AVENUE%2C+Bronx&apt=154) · **Video:** _link added at submission_
+**Live:** https://ghost-tour-rho.vercel.app · **Demo tour:** [2182 Barnes Ave, Bronx, apt 154](https://ghost-tour-rho.vercel.app/tour?bbl=2043220025&bin=2049433&label=2182+BARNES+AVENUE%2C+Bronx&apt=154) · **Video:** [Watch the demo on YouTube](https://www.youtube.com/watch?v=GOkFMkgc_Xs)
 
 | Home (phone) | A stop (phone) | The broker says "That was fixed" |
 |---|---|---|

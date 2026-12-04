@@ -1,6 +1,6 @@
 # Devpost draft: Ghost Tour
 
-Paste each section into the Devpost form. Images are in `docs/screenshots/`. For the architecture image, take a screenshot of the Mermaid diagram as GitHub renders it in the README. The video link is added after task 20.
+Paste each section into the Devpost form. Images are in `docs/screenshots/`. For the architecture image, take a screenshot of the Mermaid diagram as GitHub renders it in the README. The video is at https://www.youtube.com/watch?v=GOkFMkgc_Xs.
 
 **Tagline (max 200 chars):** Before you view a rental flat in NYC, Ghost Tour turns the building's city records into a 10-minute walkthrough script: where to look, what to ask, and the record behind every line.
 
@@ -84,4 +84,4 @@ Tools like Who Owns What, Building X-Ray and Rentlogic already turn these record
 
 - Live: https://ghost-tour-rho.vercel.app
 - Repo: https://github.com/sivaratrisrinivas/ghost-tour
-- Video: _add after task 20_
+- Video: https://www.youtube.com/watch?v=GOkFMkgc_Xs
