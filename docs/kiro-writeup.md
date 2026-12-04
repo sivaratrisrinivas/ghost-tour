@@ -47,7 +47,7 @@ This is why the work stayed the same across many sessions. Each new session star
 Kiro calls these "hooks". Three of them live in `.kiro/hooks/`:
 
 - **Test on save.** When Kiro changes the code that fetches data, applies the rules or builds the tour, all the tests run.
-- **Golden check on rule change.** When Kiro changes a rule, the app rebuilds the tour for 5 real buildings and checks that every card still has the records it should. To prove the check worked, Kiro broke a rule on purpose: it removed the word `PLASTER` from the leak check. The check found 141 lost records across 3 buildings and failed. Once the word was back, it passed again.
+- **Golden check on rule change.** When Kiro changes a rule, the app rebuilds the tour for 4 real buildings and 1 apartment and checks that every card still has the records it should. To prove the check worked, Kiro broke a rule on purpose: it removed the word `PLASTER` from the leak check. The check found 141 lost records across 3 buildings and failed. Once the word was back, it passed again.
 - **Submission guard.** This one blocks a commit if the licence file is missing or the `.kiro` folder is hidden from git. It caught a problem in its very first test. The test command itself contained the words "git commit" before the licence file existed, so the guard blocked it.
 
 One surprise: the save hooks showed their results to me, not to the AI, so Kiro still ran the tests by hand to be sure. A Kiro helper agent looked this up in the Kiro docs and confirmed it. The same answer told us which hook file format was current.
@@ -88,6 +88,6 @@ What I'd do again:
 ## By the numbers
 
 - 20 rules in the plan, and 33 tasks done. I skipped the optional "AI rewording" task, and the app uses no AI at all when it runs.
-- 223 tests, plus a set of 5 real buildings with 14 cards that must keep their records.
+- 223 tests, plus a set of 4 real buildings and 1 apartment with 14 cards that must keep their records.
 - 3 city datasets from 3 city agencies, plus the city's address search, all joined per building. 5 rules, and 0 AI calls.
 - Live: https://ghost-tour-rho.vercel.app · Code: https://github.com/sivaratrisrinivas/ghost-tour · Demo: https://www.youtube.com/watch?v=GOkFMkgc_Xs

@@ -6,7 +6,7 @@ Paste each section into the Devpost form. Images are in `docs/screenshots/`. For
 
 ## Inspiration
 
-Apartment 154 at 2182 Barnes Avenue in the Bronx has 149 housing violations on file with the city, and 137 of them are still listed as open. The oldest dates from July 1996. All of that is public on NYC Open Data. None of it helps the person standing in that flat's kitchen with a broker saying "that was fixed" and three other people waiting in the hall.
+Apartment 154 at 2182 Barnes Avenue in the Bronx has 137 housing violations still listed as open with the city, and the oldest dates from July 1996 ([the records](https://data.cityofnewyork.us/resource/wvxf-dwi5.json?bbl=2043220025&apartment=154&violationstatus=Open)). All of that is public on NYC Open Data. None of it helps the person standing in that flat's kitchen with a broker saying "that was fixed" and three other people waiting in the hall.
 
 Tools like Who Owns What, Building X-Ray and Rentlogic already turn these records into reports to read at home. I wanted the records at the moment they matter: the 10-minute viewing, on a phone, in one hand.
 
@@ -45,7 +45,7 @@ Tools like Who Owns What, Building X-Ray and Rentlogic already turn these record
   - inserting any unrelated number into any field makes a stop fail;
   - the engine never throws on junk records.
 
-  A golden set of 5 real buildings (14 stops) checks the evidence IDs per stop.
+  A golden set of 4 real buildings and 1 apartment (14 stops) checks the evidence IDs per stop.
 
 ## Challenges I ran into
 
