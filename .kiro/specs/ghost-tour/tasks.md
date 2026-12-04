@@ -107,7 +107,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
 - [x] 20. Record the video (target 2:00–2:30, under 3:00) and upload to YouTube — 60 min
   - Problem ≤ 15 s; product on screen by ~0:20; Kiro segment ~45 s; licensed or no music.
   - Keep a full-flow screen recording as a backup.
-  - Done (2026-12-04): built by the user's Codex harness from `docs/demo-video/CODEX-PROMPT.md`, user's own voice-over; https://www.youtube.com/watch?v=GOkFMkgc_Xs
+  - Done (2026-12-04): built by the user's Codex harness from `docs/demo-video/CODEX-PROMPT.md`, no voice-over; https://www.youtube.com/watch?v=GOkFMkgc_Xs
 
 - [x] 21. Submit on Devpost by Dec 4, 10:30 PM IST (30-min buffer before the 11 PM target) — 15 min
   - Run `npm run check:submission` first.

@@ -1,5 +1,7 @@
 # Build the Ghost Tour demo video
 
+> **Note (2026-12-04):** the final video has no voice-over. `VOICEOVER.md`, `VOICEOVER-alternates.md` and `timing.json` were removed, so the voice-over steps below are historical.
+
 You are making the hackathon demo video for Ghost Tour, a live web app. Work in this repo. Do not change app code under `src/`. Do not commit any `.mp4`.
 
 ## What the product is
