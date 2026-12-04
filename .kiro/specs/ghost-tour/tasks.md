@@ -109,7 +109,7 @@ After each task: run tests, tick the box, add one line to `KIRO_USAGE.md`.
   - Keep a full-flow screen recording as a backup.
   - Done (2026-12-04): built by the user's Codex harness from `docs/demo-video/CODEX-PROMPT.md`, user's own voice-over; https://www.youtube.com/watch?v=GOkFMkgc_Xs
 
-- [ ] 21. Submit on Devpost by Dec 4, 10:30 PM IST (30-min buffer before the 11 PM target) — 15 min
+- [x] 21. Submit on Devpost by Dec 4, 10:30 PM IST (30-min buffer before the 11 PM target) — 15 min
   - Run `npm run check:submission` first.
 
 ## Optional (only if every task above is done)
