@@ -58,6 +58,12 @@ const PATHS: Record<string, React.ReactNode> = {
   "chevron-left": <path d="M15 5l-7 7 7 7" />,
   "chevron-right": <path d="M9 5l7 7-7 7" />,
   "chevron-down": <path d="M6 9l6 6 6-6" />,
+  "location": (
+    <>
+      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+      <circle cx="12" cy="10" r="2.3" />
+    </>
+  ),
   speaker: (
     <>
       <path d="M4 10v4h4l5 4V6L8 10H4Z" />

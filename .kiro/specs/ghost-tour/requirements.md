@@ -182,3 +182,12 @@ EARS patterns used: Ubiquitous ("THE SYSTEM SHALL"), Event-driven ("WHEN … THE
 19.3 WHEN a severity colour and `accent`, or the two accents, are placed where they could be confused, THE system SHALL keep them at least 1.3:1 apart in luminance; `proof` SHALL be at least 50 (sRGB distance) from each neutral it sits beside.
 19.4 EVERY text colour pair in `@theme` SHALL meet WCAG AA (4.5:1), including black on `accent`, and `tests/design-rules.test.ts` SHALL assert this by re-deriving the tokens rather than hard-coding expected values.
 19.5 WITHIN a stop card, a rule SHALL separate the Look/Ask instruction from its supporting material (read-aloud, comebacks, records), so none of them reads as part of the Ask line.
+
+## R20. Find the building from my location (task 35, user-requested Dec 3)
+**User story:** As a renter standing outside the building, I want to find it from where I am, so that I don't have to remember or type the address.
+
+20.1 THE home screen SHALL offer "Use my location" as a secondary control under the address field; the address search SHALL stay the primary action.
+20.2 THE SYSTEM SHALL ask for the device location only WHEN the user taps "Use my location", never on load.
+20.3 WHEN a location is found, THE SYSTEM SHALL list up to 5 nearest NYC buildings within 250 m (label and distance, nearest first) as the same suggestions typing produces; it SHALL NOT open a tour without the user picking a building, because GPS can be tens of metres off.
+20.4 THE location SHALL go only to the server's lookup route and on to NYC GeoSearch; it SHALL NOT be stored, logged or put in a URL the user can share. The server SHALL reject coordinates outside the NYC area.
+20.5 IF location is denied, unavailable, times out, or finds no NYC building, THEN THE SYSTEM SHALL say so in one plain sentence and keep the address field ready; where the browser has no geolocation, the control SHALL not render.

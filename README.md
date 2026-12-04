@@ -36,6 +36,7 @@ The one rule that overrides everything else: **no claim without a record.** A va
 - **Broker comebacks:** template replies with no LLM, checked by the same validator.
 - **Honesty built in:** "records as of" dates per dataset, a saved-records banner when the city API is down, a note that old violations may still show as open after a fix, and a short disclaimer (no legal advice).
 - **Made for a phone in a hallway:** one primary action per screen, at most 2 taps on every core path, a sticky Back / "Done, next" bar in thumb reach, read-aloud per stop, a print view, and inputs of at least 16 px instead of disabling zoom.
+- **No address to remember:** "Use my location" lists the nearest NYC buildings (within 250 m, nearest first) to pick from, because GPS between tall buildings can be tens of metres off. The location is sent only in a POST body to the app's own route and on to NYC GeoSearch, never stored, logged or put in a URL.
 - **Desktop for the night before:** a sticky sidebar with the stop navigator, and arrow keys to move between stops.
 - **A ghost guide:** an interactive scratchboard ghost on the home page leans its lantern toward the address field, swings it while you type, shrugs when nothing is found, and drifts off when you pick a building. It is decorative (`aria-hidden`, never blocks a tap), loads after first paint, and falls back to a still image without JavaScript or under reduced motion.
 - **Works without an LLM** and largely without JavaScript: the tour renders as a plain list.
@@ -87,7 +88,7 @@ To try it offline: `DATA_SOURCE=fixtures npm run dev`, then open the demo tour f
 ## Tests
 
 ```bash
-npm test               # 214 unit and property tests (Vitest + fast-check), no network
+npm test               # 223 unit and property tests (Vitest + fast-check), no network
 npm run test:rules     # rule engine and tour only
 npm run golden         # each golden building's stops must keep their evidence IDs
 npm run typecheck

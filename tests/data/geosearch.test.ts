@@ -2,9 +2,12 @@ import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import {
   GeoSearchError,
+  distanceLabel,
+  isInNyc,
   isValidBin,
   parseGeoSearch,
   resolveAddress,
+  reverseGeocode,
 } from "@/lib/data/geosearch";
 
 const sample = (name: string) =>
@@ -77,5 +80,62 @@ describe("resolveAddress", () => {
       throw new TypeError("fetch failed");
     });
     await expect(resolveAddress("1530 grand", down as unknown as typeof fetch)).rejects.toBeInstanceOf(GeoSearchError);
+  });
+});
+
+describe("reverse lookup (R20)", () => {
+  it("keeps the nearest buildings with their distance, one row per BIN, no placeholder BINs (R20.3)", () => {
+    const c = parseGeoSearch(sample("geosearch-reverse-bronx"));
+    expect(c[0]).toEqual({ label: "2180 HOLLAND AVENUE, Bronx", borough: "Bronx", bbl: "2043200014", bin: "2049414", distanceM: 16 });
+    expect(new Set(c.map((x) => x.bin)).size).toBe(c.length);
+    expect(c.some((x) => x.bin === "2000000")).toBe(false);
+    expect(c.length).toBeLessThanOrEqual(5);
+    // distances come back nearest first
+    expect(c.map((x) => x.distanceM)).toEqual([...c.map((x) => x.distanceM)].sort((a, b) => a! - b!));
+  });
+
+  it("typed searches carry no distance", () => {
+    expect(parseGeoSearch(sample("geosearch-1530-grand-concourse"))[0].distanceM).toBeUndefined();
+  });
+
+  it("knows NYC's bounds (R20.4)", () => {
+    expect(isInNyc(40.8558, -73.8656)).toBe(true); // Bronx
+    expect(isInNyc(40.5795, -74.1502)).toBe(true); // Staten Island
+    expect(isInNyc(40.9312, -73.8988)).toBe(false); // Yonkers
+    expect(isInNyc(40.7357, -74.1724)).toBe(true); // Newark is inside the box: the distance cap handles it
+    expect(isInNyc(51.5, -0.12)).toBe(false);
+    for (const [a, b] of [[NaN, -73.9], [40.7, Infinity], ["40.7", -73.9], [null, null]]) expect(isInNyc(a, b)).toBe(false);
+  });
+
+  it("rounds the point, calls GeoSearch reverse and never calls out for points outside NYC", async () => {
+    const f = vi.fn(async () => new Response(JSON.stringify(sample("geosearch-reverse-bronx"))));
+    const c = await reverseGeocode(40.855812345, -73.865612345, f as unknown as typeof fetch);
+    const url = String((f.mock.calls[0] as unknown[])[0]);
+    expect(url).toContain("/v2/reverse?point.lat=40.85581&point.lon=-73.86561");
+    expect(c[0].bin).toBe("2049414");
+    const g = vi.fn();
+    expect(await reverseGeocode(51.5, -0.12, g as unknown as typeof fetch)).toEqual([]);
+    expect(g).not.toHaveBeenCalled();
+  });
+
+  it("drops buildings too far away to be the one you're at (New Jersey, the harbour)", async () => {
+    const far = { features: [{ properties: { label: "1 FAR STREET, Staten Island, NY, USA", borough: "Staten Island", distance: 3.2, addendum: { pad: { bbl: "5000010001", bin: "5000001" } } } }] };
+    const f = vi.fn(async () => new Response(JSON.stringify(far)));
+    expect(await reverseGeocode(40.7357, -74.1724, f as unknown as typeof fetch)).toEqual([]);
+  });
+
+  it("throws GeoSearchError when reverse lookup fails", async () => {
+    const bad = vi.fn(async () => new Response("x", { status: 503 }));
+    await expect(reverseGeocode(40.85, -73.86, bad as unknown as typeof fetch)).rejects.toBeInstanceOf(GeoSearchError);
+  });
+});
+
+describe("distanceLabel", () => {
+  it("rounds to 10 m, never claims under 10 m, and says nothing without a distance", () => {
+    expect(distanceLabel(16)).toBe("about 20 m away");
+    expect(distanceLabel(0)).toBe("about 10 m away");
+    expect(distanceLabel(244)).toBe("about 240 m away");
+    expect(distanceLabel(undefined)).toBeNull();
+    expect(distanceLabel(NaN)).toBeNull();
   });
 });

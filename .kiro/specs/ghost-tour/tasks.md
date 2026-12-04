@@ -193,3 +193,10 @@ Skipped by decision: sound, persistent recent buildings, floorplan/3D/AR, an inv
   - `tests/design-rules.test.ts` grew from 1 check to 6: it parses `@theme` and asserts every text pair ≥ 4.5:1, black-on-accent ≥ 4.5:1, severity/accents ≥ 1.3:1 apart in luminance, and proof ≥ 50 sRGB-distance from each neutral (hence the two different metrics — lightness for the warm family, hue against neutrals). The first draft of that test failed, which is how the metric split got written down.
   - Verified: `npm test` 209 + 6 design checks, `npm run golden` OK, `eslint` and `tsc` clean, and a headless-Chromium audit of home/tour/records/empty/error found **zero** text pairs below their AA threshold and no console errors.
   - _Requirements: 19.1–19.4_
+
+## Less friction (user-requested, Dec 3)
+
+- [x] 35. Find the building from my location — timebox 1.5 h, cut if over
+  - `reverseGeocode` + `isInNyc` in `lib/data/geosearch.ts`, distance kept by the parser; `POST /api/resolve` (point in the body, never in a URL); "Use my location" under the search field; plain errors; nothing stored or logged.
+  - Tap path: home → Use my location → building → tour (2 taps).
+  - _Requirements: 20.1–20.5_

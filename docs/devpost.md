@@ -15,6 +15,7 @@ Tools like Who Owns What, Building X-Ray and Rentlogic already turn these record
 - Type an NYC address (and, if you know it, the apartment). NYC GeoSearch finds the building.
 - Ghost Tour pulls 5 years of HPD housing violations, 311 complaints (HPD and DOHMH) and DOB complaints for that building. It runs a deterministic rule engine over them and returns a short tour, one card per stop: *This flat*, *Bathroom & ceilings*, *Smoke detector & outlets*, *Kitchen sink & cabinets*, *Radiators & hot water*, *Ask the broker*.
 - Each card says what to **Look** at ("look up at the bathroom and kitchen ceilings and under the sink for stains, bubbling paint or soft plaster") and what to **Ask**, with the facts behind it ("391 records, 187 still open, oldest open since Jul 1996").
+- **Use my location** finds the building you're standing outside, so there's no address to remember: it lists the nearest NYC buildings to pick from, since GPS between tall buildings can be off.
 - **If the broker says** gives a polite reply to common deflections. For example, *"That was fixed"* → "Thanks. The city still lists 187 leak or mold records as open, the oldest since Jul 1996. Could you show me the repair paperwork or the HPD dismissal for those?", with the record linked.
 - Every number links to the city's own record.
 - It also shows "records as of" dates per dataset and a note that old violations can stay open after a fix. A building with nothing on record gets an honest empty state: "No ghosts on record. Still check these basics."
@@ -38,7 +39,7 @@ Tools like Who Owns What, Building X-Ray and Rentlogic already turn these record
 - **MCP.** The hackathon-playbook MCP server was consulted at each phase. It moved the deploy to day 1, cut two datasets, set the feature freeze and timeboxed each feature.
 - **Kiro skills.** `mobile-native` (safe areas, 16 px inputs instead of disabling zoom), `choreograph` (one entrance per container), `apple-design` (the card deck), `emil-design-eng` (hover only on hover-capable pointers), `learn-taste` (turned design corrections into steering rules) and `anidoodle` (the ghost guide, reviewed by 3 rounds of fresh critic subagents).
 - **Stack.** Next.js 16 App Router on Vercel, TypeScript (strict), Tailwind CSS 4, Vitest and fast-check. External calls run only on the server, and no API keys are needed.
-- **Tests.** 214 unit and property tests. Among the properties:
+- **Tests.** 223 unit and property tests. Among the properties:
   - every stop has at least one record with an ID and a source URL;
   - every number in stop text is derivable from that stop's facts;
   - inserting any unrelated number into any field makes a stop fail;
